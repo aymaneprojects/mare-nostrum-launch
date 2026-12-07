@@ -52,10 +52,16 @@ const SEOHead = ({
     // Standard meta tags
     updateMetaTag('description', description);
     updateMetaTag('keywords', keywords);
+    // googlebot / bingbot sont plus spécifiques que robots : s'ils restent sur
+    // « index » (valeur du HTML de base), Google indexe quand même une page noindex.
     if (noindex) {
       updateMetaTag('robots', 'noindex, nofollow');
+      updateMetaTag('googlebot', 'noindex, nofollow');
+      updateMetaTag('bingbot', 'noindex, nofollow');
     } else {
       updateMetaTag('robots', 'index, follow, max-image-preview:large');
+      updateMetaTag('googlebot', 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1');
+      updateMetaTag('bingbot', 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1');
     }
 
     // Open Graph

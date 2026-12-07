@@ -17,6 +17,7 @@ const CookieBanner = lazy(() => import("@/components/CookieBanner"));
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import Healthz from "./pages/Healthz";
+import KitBienvenue from "./pages/KitBienvenue";
 
 // Silo 1: Écoles
 
@@ -153,8 +154,10 @@ const AppContent = () => {
   // Pages sans sollicitation : ni chatbot, ni popup promo.
   // Roue de l'événement (/roue) : écran de jeu, comme le live, sans rien par-dessus.
   const isRoue = location.pathname === "/roue";
-  const quiet = isLive || isCard || isRoue || location.pathname === "/equipe";
-  const bare = isLive || isCard || isRoue;
+  // Pont PDF : pas de chrome, la redirection part tout de suite.
+  const isKit = location.pathname === "/kit" || location.pathname === "/kit/" || location.pathname === "/kit.pdf";
+  const quiet = isLive || isCard || isRoue || isKit || location.pathname === "/equipe";
+  const bare = isLive || isCard || isRoue || isKit;
 
   return (
     <>
@@ -199,6 +202,9 @@ const AppContent = () => {
         <Route path="/roue" element={<Roue />} />
         <Route path="/club" element={<Croissance />} />
         <Route path="/bienvenue-club" element={<BienvenuClub />} />
+        <Route path="/kit" element={<KitBienvenue />} />
+        <Route path="/kit/" element={<KitBienvenue />} />
+        <Route path="/kit.pdf" element={<KitBienvenue />} />
         <Route path="/offre-ia" element={<OffreIA />} />
         <Route path="/engagement-rse" element={<EngagementRSE />} />
         <Route path="/a-propos" element={<About />} />

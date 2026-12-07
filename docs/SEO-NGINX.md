@@ -37,3 +37,9 @@ en 301 vers `https://www.marenostrum.tech/niteo-toulouse` si la candidature n'a 
 ## 6. En-têtes utiles
 `X-Robots-Tag: noindex` sur `/live/*`, `/bienvenue-club`, `/roue`, `/unsubscribed`
 (plus fiable que le noindex posé par JavaScript).
+
+## 7. Kit de bienvenue (`/kit`)
+PDF servi à la volée depuis Google Slides, avec `Content-Disposition: inline` et
+`X-Robots-Tag: noindex`. Le bloc est `server/kit.conf`, la procédure
+`server/kit-nginx.md`. Il se place avant `location /` sur le vhost
+`www.marenostrum.tech` seulement. Hors sitemap.
