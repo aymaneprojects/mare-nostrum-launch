@@ -321,6 +321,22 @@ All colors MUST be HSL.
   .mn-lead { font-size: var(--fs-lead); line-height: 1.4; }
   .mn-body { font-size: var(--fs-body); line-height: 1.6; }
   .mn-caption { font-size: var(--fs-micro); line-height: 1.4; }
+
+  /* Lien de secours du kit : absent 4 s, puis présent d'un coup.
+     visibility ne convient pas (le moteur le traite comme visible dès qu'une
+     étape l'est). Durée nulle : pas de fondu. Le délai en !important n'est pas
+     raccourci par le réglage « moins de mouvement ». */
+  .mn-kit-lien {
+    opacity: 0;
+    pointer-events: none;
+    animation: mn-kit-lien 0s linear 4s both;
+    animation-duration: 0s !important;
+    animation-delay: 4s !important;
+  }
+  @keyframes mn-kit-lien {
+    from { opacity: 0; pointer-events: none; }
+    to { opacity: 1; pointer-events: auto; }
+  }
   @media (min-width: 1280px) {
     .mn-lead { line-height: 1.35; }
   }

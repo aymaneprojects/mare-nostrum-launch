@@ -1,5 +1,11 @@
 # `/kit` — le PDF du kit de bienvenue
 
+Depuis le 7 décembre 2026, `www.marenostrum.tech` est servi par Vercel
+(workflow « Publication automatique sur Vercel » à chaque push sur `main`),
+plus par nginx. Ce fichier ne s'applique que si le vhost CloudPanel redevient
+l'hôte du site. Un rewrite Vercel de `/kit` vers Google remplacerait l'écran
+de chargement React et ne peut pas forcer `Content-Disposition: inline`.
+
 URL permanente : `https://www.marenostrum.tech/kit` (aussi `/kit.pdf` et `/kit/`).
 
 Le fichier n'est pas dans le dépôt. L'équipe édite le Google Slides
