@@ -38,8 +38,11 @@ const TYPES = {
   ".vcf": "text/vcard", ".txt": "text/plain", ".xml": "text/xml",
 };
 
-/** Routes qui ne sont pas des pages publiques à livrer en HTML (écrans, jeux, sondes, redirections). */
-const EXCLUES = [/^\/live/, /^\/bienvenue-club$/, /^\/roue$/, /^\/unsubscribed$/, /^\/formation$/, /^\/healthz/];
+/** Routes qui ne sont pas des pages publiques à livrer en HTML (écrans, jeux, sondes, redirections).
+ *  /kit est pré-rendu (noindex + lien) : c'est le repli tant que nginx ne sert pas le PDF.
+ *  /kit/ et /kit.pdf réutilisent le même composant ; les pré-rendre casserait le canonical
+ *  (slash final retiré) ou créerait un second HTML. Nginx les traite à part. */
+const EXCLUES = [/^\/live/, /^\/bienvenue-club$/, /^\/roue$/, /^\/unsubscribed$/, /^\/formation$/, /^\/healthz/, /^\/kit\/$/, /^\/kit\.pdf$/];
 
 /** Pages publiques à pré-rendre, tirées de src/App.tsx (une seule source de vérité). */
 async function routesApp() {
@@ -127,6 +130,11 @@ async function main() {
     const page = await navigateur.newPage();
     try {
       await page.setViewport({ width: 1280, height: 900 });
+      // /kit redirige vers Google dès le montage. Sans ce drapeau, le HTML capturé
+      // serait la page de connexion Google, pas le repli noindex.
+      await page.evaluateOnNewDocument(() => {
+        window.__MN_PRERENDER__ = true;
+      });
       await page.goto(`http://127.0.0.1:${PORT}${route}`, {
         waitUntil: "networkidle0",
         timeout: 30000,
