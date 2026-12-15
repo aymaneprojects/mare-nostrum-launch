@@ -19,7 +19,7 @@ interface LiveShellProps {
 const LiveShell = ({ title, aside, children, className }: LiveShellProps) => (
   <div
     className="relative min-h-dvh overflow-hidden text-primary-foreground"
-    style={{ background: "linear-gradient(135deg, hsl(222 44% 25%) 0%, hsl(228 56% 13%) 100%)" }}
+    style={{ background: "linear-gradient(135deg, hsl(var(--mn-nuit)) 0%, hsl(var(--mn-ink)) 100%)" }}
   >
     <div
       className="pointer-events-none fixed inset-0"

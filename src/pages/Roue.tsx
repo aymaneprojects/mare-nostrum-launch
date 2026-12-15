@@ -642,7 +642,7 @@ const Roue = () => {
                             x={C + R - 22}
                             y={C + 9}
                             textAnchor="end"
-                            style={{ fill: lot.texte, fontFamily: "'DM Sans', sans-serif", fontWeight: 700, fontSize: 28 }}
+                            style={{ fill: lot.texte, fontFamily: "'Ubuntu', sans-serif", fontWeight: 700, fontSize: 28 }}
                           >
                             {vide ? "Épuisé" : lot.roue}
                           </text>

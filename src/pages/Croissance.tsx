@@ -528,7 +528,7 @@ const Croissance = () => {
             </div>
 
             {/* Individualisé - Highlighted */}
-            <div className="text-primary-foreground border-2 border-accent rounded-sm p-6 md:p-8 shadow-[var(--shadow-elegant)] hover:shadow-2xl transition-all hover:-translate-y-2 relative flex flex-col h-full" style={{ background: "linear-gradient(135deg, hsl(222 44% 25%) 0%, hsl(228 56% 13%) 100%)" }}>
+            <div className="text-primary-foreground border-2 border-accent rounded-sm p-6 md:p-8 shadow-[var(--shadow-elegant)] hover:shadow-2xl transition-all hover:-translate-y-2 relative flex flex-col h-full" style={{ background: "linear-gradient(135deg, hsl(var(--mn-nuit)) 0%, hsl(var(--mn-ink)) 100%)" }}>
               <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
                 <span className="bg-accent text-accent-foreground px-4 py-1 rounded-lg text-sm font-semibold">
                   Recommandé
@@ -582,7 +582,7 @@ const Croissance = () => {
                   <th className="text-left py-2 px-2 md:py-3 md:px-4 text-foreground font-medium" style={{ width: '40%' }}></th>
                   <th className="py-2 px-2 md:py-3 md:px-4 text-center font-bold text-foreground">Freemium</th>
                   <th className="py-2 px-2 md:py-3 md:px-4 text-center font-bold text-foreground">Premium</th>
-                  <th className="py-2 px-2 md:py-3 md:px-4 text-center font-bold text-primary-foreground rounded-t-sm" style={{ background: 'hsl(222 44% 25%)' }}>Individualisé</th>
+                  <th className="py-2 px-2 md:py-3 md:px-4 text-center font-bold text-primary-foreground rounded-t-sm" style={{ background: 'hsl(var(--mn-nuit))' }}>Individualisé</th>
                 </tr>
               </thead>
               <tbody>
@@ -627,7 +627,7 @@ const Croissance = () => {
                   <td className="py-3 px-2 md:py-4 md:px-4 text-center font-bold text-primary">
                     {selectedLocation === "france" ? "30€" : "10 000 XOF"}
                   </td>
-                  <td className="py-3 px-2 md:py-4 md:px-4 text-center font-bold text-primary-foreground rounded-b-sm" style={{ background: 'hsl(222 44% 25%)' }}>
+                  <td className="py-3 px-2 md:py-4 md:px-4 text-center font-bold text-primary-foreground rounded-b-sm" style={{ background: 'hsl(var(--mn-nuit))' }}>
                     {selectedLocation === "france" ? "90€" : "30 000 XOF"}
                   </td>
                 </tr>

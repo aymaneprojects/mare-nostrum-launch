@@ -83,9 +83,9 @@ export default function NiteoReservation() {
       <section
         className="relative pt-24 pb-12 md:pt-28 md:pb-16 overflow-hidden"
         style={{
-          background: "linear-gradient(135deg, hsl(222 44% 25%) 0%, hsl(228 56% 13%) 100%)",
+          background: "linear-gradient(135deg, hsl(var(--mn-nuit)) 0%, hsl(var(--mn-ink)) 100%)",
           backgroundImage: [
-            "linear-gradient(135deg, hsl(222 44% 25%) 0%, hsl(228 56% 13%) 100%)",
+            "linear-gradient(135deg, hsl(var(--mn-nuit)) 0%, hsl(var(--mn-ink)) 100%)",
             "repeating-linear-gradient(135deg, transparent 0 22px, hsl(181 67% 54% / 0.055) 22px 23px)",
           ].join(", "),
         }}

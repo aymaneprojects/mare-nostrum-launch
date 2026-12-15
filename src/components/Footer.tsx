@@ -5,7 +5,7 @@ import qualiopiOfficialLogo from "@/assets/qualiopi-logo-officiel.jpg";
 
 const Footer = () => {
   return (
-    <footer className="bg-primary text-primary-foreground">
+    <footer className="mn-zone-sombre bg-primary text-primary-foreground border-t border-primary-foreground/10">
       <div className="container mx-auto px-4 py-12 md:py-20">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 md:gap-16">
           {/* Logo & Description */}

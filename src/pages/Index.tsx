@@ -1,7 +1,8 @@
 import { lazy, Suspense } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, GraduationCap, TrendingUp, Users, Target, Lightbulb, Globe, ShieldCheck, Star, Award, MapPin } from "lucide-react";
+import { ArrowRight, ArrowUpRight, GraduationCap, TrendingUp, Users, Target, Lightbulb, Globe, ShieldCheck, Star, Award, MapPin, Rocket, Compass, Bot } from "lucide-react";
+import photoAtelier from "@/assets/formation-workshop.jpg";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import StatCard from "@/components/StatCard";
@@ -21,11 +22,6 @@ import toulecoLogo from "@/assets/partners/touleco.png";
 import imaginationsFertilesLogo from "@/assets/partners/imaginations-fertiles.png";
 import emergingBusinessLogo from "@/assets/partners/emerging-business.png";
 import moovjeeLogo from "@/assets/partners/moovjee.png";
-import centreFormationIcon from "@/assets/poles/centre-formation.png";
-import poleExpertiseIcon from "@/assets/poles/pole-expertise.png";
-import veluoIcon from "@/assets/poles/veluo.png";
-import niteoIcon from "@/assets/poles/niteo.png";
-import clubIcon from "@/assets/poles/club.png";
 // Carte du héros : 119 Ko de données, chargée après le premier affichage.
 const HeroMap = lazy(() => import("@/components/HeroMap"));
 import PainPoints from "@/components/PainPoints";
@@ -134,13 +130,13 @@ const Index = () => {
         <Suspense fallback={null}><HeroMap /></Suspense>
         <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-5xl mx-auto text-center">
-            <div className="mn-eyebrow-light mb-6 md:mb-8">Structure d'accompagnement à l'entrepreneuriat</div>
+            <div className="mn-eyebrow-light mn-eyebrow-pill mb-6 md:mb-8">Structure d'accompagnement à l'entrepreneuriat</div>
             <p className="mn-body font-medium text-primary-foreground/80 mb-4 md:mb-6 max-w-xl mx-auto" style={{ letterSpacing: '0.01em' }}>
               L'alliance des traversées entrepreneuriales francophones
             </p>
-            <h1 className="font-editorial italic font-medium text-primary-foreground mb-5 md:mb-8 break-words" style={{ letterSpacing: '-0.02em', textWrap: 'balance' }}>
+            <h1 className="mn-titre-heros text-primary-foreground mb-5 md:mb-8 break-words">
               Entre l’idée et les premiers clients, il y a une traversée.
-              <span className="block">Nous la menons avec vous.</span>
+              <span className="block text-turquoise">Nous la menons avec vous.</span>
             </h1>
             <p className="mn-lead text-primary-foreground/75 mb-8 md:mb-12 max-w-2xl mx-auto">
               Mare Nostrum se construit pour celles et ceux qui agissent pour un monde meilleur
@@ -192,6 +188,54 @@ const Index = () => {
         </div>
       </section>
 
+      {/* Services — grille « bento » (direction B) */}
+      <section ref={fadePoles as React.RefObject<HTMLElement>} className="py-16 md:py-32">
+        <div className="container mx-auto px-4">
+          <div className="max-w-6xl mx-auto">
+            <div className="mn-eyebrow-turquoise text-center mb-5">Nos services</div>
+            <h2 className="text-center mb-10 md:mb-16 text-foreground max-w-3xl mx-auto">
+              Nous vous accompagnons à passer de l'idée à l'action.
+            </h2>
+
+            <div className="grid gap-4 md:grid-cols-3 md:grid-rows-2 md:auto-rows-fr">
+              {[
+                { title: "Incubation", description: "Niteo : programme d’accompagnement", Icon: Rocket, href: "https://niteo.marenostrum.tech/", grande: true },
+                { title: "Formation professionnelle", description: "Certifié Qualiopi", Icon: GraduationCap, href: "/education" },
+                { title: "Expertise", description: "Pôle d’expertise et d’ingénierie pour l’enseignement supérieur", Icon: Compass, href: "/expertise" },
+                { title: "Logiciel IA", description: "Veluo : agent IA des chefs de projet et des entrepreneurs", Icon: Bot, href: "https://veluo.marenostrum.tech/" },
+                { title: "Réseau", description: "Club Mare Nostrum : communauté d’entrepreneurs dans la francophonie", Icon: Users, href: "/club" },
+              ].map(({ title, description, Icon, href, grande }) => {
+                const contenu = (
+                  <>
+                    {grande && (
+                      <>
+                        <img src={photoAtelier} alt="" aria-hidden="true" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover opacity-40 transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-105 motion-reduce:transition-none" />
+                        <div aria-hidden="true" className="absolute inset-0" style={{ background: "linear-gradient(180deg, hsl(var(--mn-ink) / 0.1) 0%, hsl(var(--mn-ink) / 0.92) 100%)" }} />
+                      </>
+                    )}
+                    <span className="relative flex h-12 w-12 items-center justify-center rounded-xl bg-turquoise/10 text-turquoise ring-1 ring-turquoise/25 mb-auto">
+                      <Icon className="h-6 w-6" aria-hidden="true" />
+                    </span>
+                    <span className="relative mt-10 block">
+                      <h3 className="mb-2 text-foreground flex items-center gap-2">
+                        {title}
+                        <ArrowUpRight className="h-5 w-5 text-turquoise opacity-0 -translate-x-1 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0 motion-reduce:transition-none" aria-hidden="true" />
+                      </h3>
+                      <p className="mn-body text-muted-foreground">{description}</p>
+                    </span>
+                  </>
+                );
+                const cls = `mn-bento group relative flex flex-col overflow-hidden p-6 md:p-8 text-left ${grande ? "md:row-span-2 min-h-[320px] md:min-h-0" : "min-h-[220px]"}`;
+                const label = `Découvrir ${title}`;
+                return href.startsWith("/")
+                  ? <Link key={title} to={href} className={cls} aria-label={label}>{contenu}</Link>
+                  : <a key={title} href={href} className={cls} aria-label={label}>{contenu}</a>;
+              })}
+            </div>
+          </div>
+        </div>
+      </section>
+
       <PainPoints />
       <ImpactStats />
 
@@ -201,7 +245,7 @@ const Index = () => {
         <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-4xl mx-auto">
             <div className="mn-eyebrow-light text-center mb-5">À propos</div>
-            <h2 className="font-editorial italic text-center mb-6 md:mb-10 text-primary-foreground">
+            <h2 className="text-center mb-6 md:mb-10 text-primary-foreground">
               Qui sommes-nous ?
             </h2>
             <div className="prose prose-lg mx-auto text-center max-w-[65ch]">
@@ -238,57 +282,11 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Services */}
-      <section ref={fadePoles as React.RefObject<HTMLElement>} className="py-12 md:py-24 bg-secondary/30">
-        <div className="container mx-auto px-4">
-          <div className="max-w-6xl mx-auto text-center">
-            <div className="mn-eyebrow-turquoise text-center mb-5">Nos services</div>
-            <h2 className="font-editorial italic mb-8 md:mb-14 text-foreground">
-              Nous vous accompagnons à passer de l'idée à l'action.
-            </h2>
-
-            <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3 md:gap-7">
-              {[
-                { title: "Incubation", description: "Niteo : programme d’accompagnement", icon: niteoIcon, href: "https://niteo.marenostrum.tech/" },
-                { title: "Formation professionnelle", description: "Certifié Qualiopi", icon: centreFormationIcon, href: "/education" },
-                { title: "Expertise", description: "Pôle d’expertise et d’ingénierie pour l’enseignement supérieur", icon: poleExpertiseIcon, href: "/expertise" },
-                { title: "Logiciel IA", description: "Veluo : agent IA des chefs de projet et des entrepreneurs", icon: veluoIcon, href: "https://veluo.marenostrum.tech/" },
-                { title: "Réseau", description: "Club Mare Nostrum : communauté d’entrepreneurs dans la francophonie", icon: clubIcon, href: "/club" },
-              ].map((service) => {
-                const cardContent = (
-                  <>
-                    <img src={service.icon} alt="" aria-hidden="true" width={64} height={64} loading="lazy" decoding="async" className="h-16 w-16 mb-6 object-contain" />
-                    <h3 className="mb-3 text-foreground">{service.title}</h3>
-                    <p className="mn-body text-muted-foreground">{service.description}</p>
-                  </>
-                );
-
-                const carteClass = "mn-card block h-full p-6 text-left hover-lift md:p-7";
-                const carteLabel = `Découvrir ${service.title}`;
-                return service.href?.startsWith("/") ? (
-                  <Link key={service.title} to={service.href} className={carteClass} aria-label={carteLabel}>
-                    {cardContent}
-                  </Link>
-                ) : service.href ? (
-                  <a key={service.title} href={service.href} className={carteClass} aria-label={carteLabel}>
-                    {cardContent}
-                  </a>
-                ) : (
-                  <article key={service.title} className="mn-card p-6 md:p-7 text-left hover-lift">
-                    {cardContent}
-                  </article>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* Testimonials */}
       <section ref={fadeTestimonials as React.RefObject<HTMLElement>} className="py-12 md:py-24 bg-secondary/30">
         <div className="container mx-auto px-4">
           <div className="mn-eyebrow-turquoise text-center mb-5">Témoignages</div>
-          <h2 className="font-editorial italic text-center mb-8 md:mb-12 text-foreground">
+          <h2 className="text-center mb-8 md:mb-12 text-foreground">
             Ils nous font confiance
           </h2>
           <div className="grid lg:grid-cols-2 lg:[&>:last-child]:col-span-2 gap-5 md:gap-8 max-w-6xl mx-auto">
@@ -304,7 +302,7 @@ const Index = () => {
         <DarkLayers halo="50% 0%" vignette="50% 100%" />
         <div className="relative z-10">
           <div className="container mx-auto px-4">
-            <h2 className="font-editorial italic text-center mb-4 md:mb-6 text-primary-foreground">
+            <h2 className="text-center mb-4 md:mb-6 text-primary-foreground">
               Nos Partenaires et Référents
             </h2>
             <p className="mn-body text-center text-primary-foreground/75 mb-8 md:mb-12 max-w-xl mx-auto">
@@ -314,30 +312,30 @@ const Index = () => {
           <div className="mn-marquee mn-marquee-mask overflow-hidden motion-reduce:overflow-x-auto">
             <div className="mn-marquee-track flex w-max animate-scroll motion-reduce:animate-none">
                 <div className="flex shrink-0 gap-4 md:gap-6 pr-4 md:pr-6">
-                  <div className="group flex h-24 w-44 md:w-52 shrink-0 items-center justify-center rounded-lg bg-card p-5"><img src={hufLogo} alt="HUF - Partenaire Mare Nostrum accompagnement entrepreneuriat Toulouse" loading="lazy" decoding="async" className="max-h-14 max-w-full object-contain grayscale transition-[filter] duration-300 group-hover:grayscale-0 group-focus-visible:grayscale-0" /></div>
-                  <div className="group flex h-24 w-44 md:w-52 shrink-0 items-center justify-center rounded-lg bg-card p-5"><img src={bidayaLogo} alt="Bidaya - Partenaire Mare Nostrum entrepreneuriat Maroc Casablanca" loading="lazy" decoding="async" className="max-h-14 max-w-full object-contain grayscale transition-[filter] duration-300 group-hover:grayscale-0 group-focus-visible:grayscale-0" /></div>
-                  <div className="group flex h-24 w-44 md:w-52 shrink-0 items-center justify-center rounded-lg bg-card p-5"><img src={toulouseWayLogo} alt="Toulouse Way - Partenaire écosystème entrepreneurial Toulouse Occitanie" loading="lazy" decoding="async" className="max-h-14 max-w-full object-contain grayscale transition-[filter] duration-300 group-hover:grayscale-0 group-focus-visible:grayscale-0" /></div>
-                  <div className="group flex h-24 w-44 md:w-52 shrink-0 items-center justify-center rounded-lg bg-card p-5"><img src={airbusLogo} alt="Airbus Développement - Partenaire innovation entreprises Toulouse Aerospace" loading="lazy" decoding="async" className="max-h-14 max-w-full object-contain grayscale transition-[filter] duration-300 group-hover:grayscale-0 group-focus-visible:grayscale-0" /></div>
-                  <div className="group flex h-24 w-44 md:w-52 shrink-0 items-center justify-center rounded-lg bg-card p-5"><img src={roseLabLogo} alt="Rose Lab - Partenaire incubateur startups entreprises à impact" loading="lazy" decoding="async" className="max-h-14 max-w-full object-contain grayscale transition-[filter] duration-300 group-hover:grayscale-0 group-focus-visible:grayscale-0" /></div>
-                  <div className="group flex h-24 w-44 md:w-52 shrink-0 items-center justify-center rounded-lg bg-card p-5"><img src={cpme31Logo} alt="CPME 31 Haute-Garonne - Confédération PME entrepreneurs Toulouse" loading="lazy" decoding="async" className="max-h-14 max-w-full object-contain grayscale transition-[filter] duration-300 group-hover:grayscale-0 group-focus-visible:grayscale-0" /></div>
-                  <div className="group flex h-24 w-44 md:w-52 shrink-0 items-center justify-center rounded-lg bg-card p-5"><img src={creditMutuelLogo} alt="Crédit Mutuel - Partenaire financement entrepreneurs PME" loading="lazy" decoding="async" className="max-h-14 max-w-full object-contain grayscale transition-[filter] duration-300 group-hover:grayscale-0 group-focus-visible:grayscale-0" /></div>
-                  <a href="https://www.touleco.fr/" target="_blank" rel="noopener noreferrer" className="group block shrink-0 rounded-lg"><div className="flex h-24 w-44 md:w-52 shrink-0 items-center justify-center rounded-lg bg-card p-5"><img src={toulecoLogo} alt="Touleco - Média économique Toulouse Occitanie partenaire Mare Nostrum" loading="lazy" decoding="async" className="max-h-14 max-w-full object-contain grayscale transition-[filter] duration-300 group-hover:grayscale-0 group-focus-visible:grayscale-0" /></div></a>
-                  <a href="https://www.imaginationsfertiles.fr/" target="_blank" rel="noopener noreferrer" className="group block shrink-0 rounded-lg"><div className="flex h-24 w-44 md:w-52 shrink-0 items-center justify-center rounded-lg bg-card p-5"><img src={imaginationsFertilesLogo} alt="Imaginations Fertiles - Partenaire créativité innovation entrepreneuriale" loading="lazy" decoding="async" className="max-h-14 max-w-full object-contain grayscale transition-[filter] duration-300 group-hover:grayscale-0 group-focus-visible:grayscale-0" /></div></a>
-                  <a href="https://emergingbusinessfactory.com/" target="_blank" rel="noopener noreferrer" className="group block shrink-0 rounded-lg"><div className="flex h-24 w-44 md:w-52 shrink-0 items-center justify-center rounded-lg bg-card p-5"><img src={emergingBusinessLogo} alt="Emerging Business Factory - Accélérateur startups scale-ups Toulouse" loading="lazy" decoding="async" className="max-h-14 max-w-full object-contain grayscale transition-[filter] duration-300 group-hover:grayscale-0 group-focus-visible:grayscale-0" /></div></a>
-                  <a href="https://www.moovjee.fr/" target="_blank" rel="noopener noreferrer" className="group block shrink-0 rounded-lg"><div className="flex h-24 w-44 md:w-52 shrink-0 items-center justify-center rounded-lg bg-card p-5"><img src={moovjeeLogo} alt="Moovjee - Mouvement jeunes entrepreneurs France accompagnement création" loading="lazy" decoding="async" className="max-h-14 max-w-full object-contain grayscale transition-[filter] duration-300 group-hover:grayscale-0 group-focus-visible:grayscale-0" /></div></a>
+                  <div className="group flex h-24 w-44 md:w-52 shrink-0 items-center justify-center rounded-xl bg-ivory p-5"><img src={hufLogo} alt="HUF - Partenaire Mare Nostrum accompagnement entrepreneuriat Toulouse" loading="lazy" decoding="async" className="max-h-14 max-w-full object-contain grayscale transition-[filter] duration-300 group-hover:grayscale-0 group-focus-visible:grayscale-0" /></div>
+                  <div className="group flex h-24 w-44 md:w-52 shrink-0 items-center justify-center rounded-xl bg-ivory p-5"><img src={bidayaLogo} alt="Bidaya - Partenaire Mare Nostrum entrepreneuriat Maroc Casablanca" loading="lazy" decoding="async" className="max-h-14 max-w-full object-contain grayscale transition-[filter] duration-300 group-hover:grayscale-0 group-focus-visible:grayscale-0" /></div>
+                  <div className="group flex h-24 w-44 md:w-52 shrink-0 items-center justify-center rounded-xl bg-ivory p-5"><img src={toulouseWayLogo} alt="Toulouse Way - Partenaire écosystème entrepreneurial Toulouse Occitanie" loading="lazy" decoding="async" className="max-h-14 max-w-full object-contain grayscale transition-[filter] duration-300 group-hover:grayscale-0 group-focus-visible:grayscale-0" /></div>
+                  <div className="group flex h-24 w-44 md:w-52 shrink-0 items-center justify-center rounded-xl bg-ivory p-5"><img src={airbusLogo} alt="Airbus Développement - Partenaire innovation entreprises Toulouse Aerospace" loading="lazy" decoding="async" className="max-h-14 max-w-full object-contain grayscale transition-[filter] duration-300 group-hover:grayscale-0 group-focus-visible:grayscale-0" /></div>
+                  <div className="group flex h-24 w-44 md:w-52 shrink-0 items-center justify-center rounded-xl bg-ivory p-5"><img src={roseLabLogo} alt="Rose Lab - Partenaire incubateur startups entreprises à impact" loading="lazy" decoding="async" className="max-h-14 max-w-full object-contain grayscale transition-[filter] duration-300 group-hover:grayscale-0 group-focus-visible:grayscale-0" /></div>
+                  <div className="group flex h-24 w-44 md:w-52 shrink-0 items-center justify-center rounded-xl bg-ivory p-5"><img src={cpme31Logo} alt="CPME 31 Haute-Garonne - Confédération PME entrepreneurs Toulouse" loading="lazy" decoding="async" className="max-h-14 max-w-full object-contain grayscale transition-[filter] duration-300 group-hover:grayscale-0 group-focus-visible:grayscale-0" /></div>
+                  <div className="group flex h-24 w-44 md:w-52 shrink-0 items-center justify-center rounded-xl bg-ivory p-5"><img src={creditMutuelLogo} alt="Crédit Mutuel - Partenaire financement entrepreneurs PME" loading="lazy" decoding="async" className="max-h-14 max-w-full object-contain grayscale transition-[filter] duration-300 group-hover:grayscale-0 group-focus-visible:grayscale-0" /></div>
+                  <a href="https://www.touleco.fr/" target="_blank" rel="noopener noreferrer" className="group block shrink-0 rounded-lg"><div className="flex h-24 w-44 md:w-52 shrink-0 items-center justify-center rounded-xl bg-ivory p-5"><img src={toulecoLogo} alt="Touleco - Média économique Toulouse Occitanie partenaire Mare Nostrum" loading="lazy" decoding="async" className="max-h-14 max-w-full object-contain grayscale transition-[filter] duration-300 group-hover:grayscale-0 group-focus-visible:grayscale-0" /></div></a>
+                  <a href="https://www.imaginationsfertiles.fr/" target="_blank" rel="noopener noreferrer" className="group block shrink-0 rounded-lg"><div className="flex h-24 w-44 md:w-52 shrink-0 items-center justify-center rounded-xl bg-ivory p-5"><img src={imaginationsFertilesLogo} alt="Imaginations Fertiles - Partenaire créativité innovation entrepreneuriale" loading="lazy" decoding="async" className="max-h-14 max-w-full object-contain grayscale transition-[filter] duration-300 group-hover:grayscale-0 group-focus-visible:grayscale-0" /></div></a>
+                  <a href="https://emergingbusinessfactory.com/" target="_blank" rel="noopener noreferrer" className="group block shrink-0 rounded-lg"><div className="flex h-24 w-44 md:w-52 shrink-0 items-center justify-center rounded-xl bg-ivory p-5"><img src={emergingBusinessLogo} alt="Emerging Business Factory - Accélérateur startups scale-ups Toulouse" loading="lazy" decoding="async" className="max-h-14 max-w-full object-contain grayscale transition-[filter] duration-300 group-hover:grayscale-0 group-focus-visible:grayscale-0" /></div></a>
+                  <a href="https://www.moovjee.fr/" target="_blank" rel="noopener noreferrer" className="group block shrink-0 rounded-lg"><div className="flex h-24 w-44 md:w-52 shrink-0 items-center justify-center rounded-xl bg-ivory p-5"><img src={moovjeeLogo} alt="Moovjee - Mouvement jeunes entrepreneurs France accompagnement création" loading="lazy" decoding="async" className="max-h-14 max-w-full object-contain grayscale transition-[filter] duration-300 group-hover:grayscale-0 group-focus-visible:grayscale-0" /></div></a>
                 </div>
                 <div className="flex shrink-0 gap-4 md:gap-6 pr-4 md:pr-6" aria-hidden="true">
-                  <div className="group flex h-24 w-44 md:w-52 shrink-0 items-center justify-center rounded-lg bg-card p-5"><img src={hufLogo} alt="Hub France IA, partenaire de Mare Nostrum" loading="lazy" decoding="async" className="max-h-14 max-w-full object-contain grayscale transition-[filter] duration-300 group-hover:grayscale-0 group-focus-visible:grayscale-0" /></div>
-                  <div className="group flex h-24 w-44 md:w-52 shrink-0 items-center justify-center rounded-lg bg-card p-5"><img src={bidayaLogo} alt="Bidaya, partenaire de Mare Nostrum" loading="lazy" decoding="async" className="max-h-14 max-w-full object-contain grayscale transition-[filter] duration-300 group-hover:grayscale-0 group-focus-visible:grayscale-0" /></div>
-                  <div className="group flex h-24 w-44 md:w-52 shrink-0 items-center justify-center rounded-lg bg-card p-5"><img src={toulouseWayLogo} alt="Toulouse Way, partenaire de Mare Nostrum" loading="lazy" decoding="async" className="max-h-14 max-w-full object-contain grayscale transition-[filter] duration-300 group-hover:grayscale-0 group-focus-visible:grayscale-0" /></div>
-                  <div className="group flex h-24 w-44 md:w-52 shrink-0 items-center justify-center rounded-lg bg-card p-5"><img src={airbusLogo} alt="Airbus Developpement, partenaire de Mare Nostrum" loading="lazy" decoding="async" className="max-h-14 max-w-full object-contain grayscale transition-[filter] duration-300 group-hover:grayscale-0 group-focus-visible:grayscale-0" /></div>
-                  <div className="group flex h-24 w-44 md:w-52 shrink-0 items-center justify-center rounded-lg bg-card p-5"><img src={roseLabLogo} alt="Rose Lab, partenaire de Mare Nostrum" loading="lazy" decoding="async" className="max-h-14 max-w-full object-contain grayscale transition-[filter] duration-300 group-hover:grayscale-0 group-focus-visible:grayscale-0" /></div>
-                  <div className="group flex h-24 w-44 md:w-52 shrink-0 items-center justify-center rounded-lg bg-card p-5"><img src={cpme31Logo} alt="CPME 31, partenaire de Mare Nostrum" loading="lazy" decoding="async" className="max-h-14 max-w-full object-contain grayscale transition-[filter] duration-300 group-hover:grayscale-0 group-focus-visible:grayscale-0" /></div>
-                  <div className="group flex h-24 w-44 md:w-52 shrink-0 items-center justify-center rounded-lg bg-card p-5"><img src={creditMutuelLogo} alt="Crédit Mutuel, partenaire de Mare Nostrum" loading="lazy" decoding="async" className="max-h-14 max-w-full object-contain grayscale transition-[filter] duration-300 group-hover:grayscale-0 group-focus-visible:grayscale-0" /></div>
-                  <a href="https://www.touleco.fr/" target="_blank" rel="noopener noreferrer" className="group block shrink-0 rounded-lg" tabIndex={-1}><div className="flex h-24 w-44 md:w-52 shrink-0 items-center justify-center rounded-lg bg-card p-5"><img src={toulecoLogo} alt="ToulÉco, partenaire de Mare Nostrum" loading="lazy" decoding="async" className="max-h-14 max-w-full object-contain grayscale transition-[filter] duration-300 group-hover:grayscale-0 group-focus-visible:grayscale-0" /></div></a>
-                  <a href="https://www.imaginationsfertiles.fr/" target="_blank" rel="noopener noreferrer" className="group block shrink-0 rounded-lg" tabIndex={-1}><div className="flex h-24 w-44 md:w-52 shrink-0 items-center justify-center rounded-lg bg-card p-5"><img src={imaginationsFertilesLogo} alt="Les Imaginations Fertiles, partenaire de Mare Nostrum" loading="lazy" decoding="async" className="max-h-14 max-w-full object-contain grayscale transition-[filter] duration-300 group-hover:grayscale-0 group-focus-visible:grayscale-0" /></div></a>
-                  <a href="https://emergingbusinessfactory.com/" target="_blank" rel="noopener noreferrer" className="group block shrink-0 rounded-lg" tabIndex={-1}><div className="flex h-24 w-44 md:w-52 shrink-0 items-center justify-center rounded-lg bg-card p-5"><img src={emergingBusinessLogo} alt="Emerging Business Factory, partenaire de Mare Nostrum" loading="lazy" decoding="async" className="max-h-14 max-w-full object-contain grayscale transition-[filter] duration-300 group-hover:grayscale-0 group-focus-visible:grayscale-0" /></div></a>
-                  <a href="https://www.moovjee.fr/" target="_blank" rel="noopener noreferrer" className="group block shrink-0 rounded-lg" tabIndex={-1}><div className="flex h-24 w-44 md:w-52 shrink-0 items-center justify-center rounded-lg bg-card p-5"><img src={moovjeeLogo} alt="Moovjee, partenaire de Mare Nostrum" loading="lazy" decoding="async" className="max-h-14 max-w-full object-contain grayscale transition-[filter] duration-300 group-hover:grayscale-0 group-focus-visible:grayscale-0" /></div></a>
+                  <div className="group flex h-24 w-44 md:w-52 shrink-0 items-center justify-center rounded-xl bg-ivory p-5"><img src={hufLogo} alt="Hub France IA, partenaire de Mare Nostrum" loading="lazy" decoding="async" className="max-h-14 max-w-full object-contain grayscale transition-[filter] duration-300 group-hover:grayscale-0 group-focus-visible:grayscale-0" /></div>
+                  <div className="group flex h-24 w-44 md:w-52 shrink-0 items-center justify-center rounded-xl bg-ivory p-5"><img src={bidayaLogo} alt="Bidaya, partenaire de Mare Nostrum" loading="lazy" decoding="async" className="max-h-14 max-w-full object-contain grayscale transition-[filter] duration-300 group-hover:grayscale-0 group-focus-visible:grayscale-0" /></div>
+                  <div className="group flex h-24 w-44 md:w-52 shrink-0 items-center justify-center rounded-xl bg-ivory p-5"><img src={toulouseWayLogo} alt="Toulouse Way, partenaire de Mare Nostrum" loading="lazy" decoding="async" className="max-h-14 max-w-full object-contain grayscale transition-[filter] duration-300 group-hover:grayscale-0 group-focus-visible:grayscale-0" /></div>
+                  <div className="group flex h-24 w-44 md:w-52 shrink-0 items-center justify-center rounded-xl bg-ivory p-5"><img src={airbusLogo} alt="Airbus Developpement, partenaire de Mare Nostrum" loading="lazy" decoding="async" className="max-h-14 max-w-full object-contain grayscale transition-[filter] duration-300 group-hover:grayscale-0 group-focus-visible:grayscale-0" /></div>
+                  <div className="group flex h-24 w-44 md:w-52 shrink-0 items-center justify-center rounded-xl bg-ivory p-5"><img src={roseLabLogo} alt="Rose Lab, partenaire de Mare Nostrum" loading="lazy" decoding="async" className="max-h-14 max-w-full object-contain grayscale transition-[filter] duration-300 group-hover:grayscale-0 group-focus-visible:grayscale-0" /></div>
+                  <div className="group flex h-24 w-44 md:w-52 shrink-0 items-center justify-center rounded-xl bg-ivory p-5"><img src={cpme31Logo} alt="CPME 31, partenaire de Mare Nostrum" loading="lazy" decoding="async" className="max-h-14 max-w-full object-contain grayscale transition-[filter] duration-300 group-hover:grayscale-0 group-focus-visible:grayscale-0" /></div>
+                  <div className="group flex h-24 w-44 md:w-52 shrink-0 items-center justify-center rounded-xl bg-ivory p-5"><img src={creditMutuelLogo} alt="Crédit Mutuel, partenaire de Mare Nostrum" loading="lazy" decoding="async" className="max-h-14 max-w-full object-contain grayscale transition-[filter] duration-300 group-hover:grayscale-0 group-focus-visible:grayscale-0" /></div>
+                  <a href="https://www.touleco.fr/" target="_blank" rel="noopener noreferrer" className="group block shrink-0 rounded-lg" tabIndex={-1}><div className="flex h-24 w-44 md:w-52 shrink-0 items-center justify-center rounded-xl bg-ivory p-5"><img src={toulecoLogo} alt="ToulÉco, partenaire de Mare Nostrum" loading="lazy" decoding="async" className="max-h-14 max-w-full object-contain grayscale transition-[filter] duration-300 group-hover:grayscale-0 group-focus-visible:grayscale-0" /></div></a>
+                  <a href="https://www.imaginationsfertiles.fr/" target="_blank" rel="noopener noreferrer" className="group block shrink-0 rounded-lg" tabIndex={-1}><div className="flex h-24 w-44 md:w-52 shrink-0 items-center justify-center rounded-xl bg-ivory p-5"><img src={imaginationsFertilesLogo} alt="Les Imaginations Fertiles, partenaire de Mare Nostrum" loading="lazy" decoding="async" className="max-h-14 max-w-full object-contain grayscale transition-[filter] duration-300 group-hover:grayscale-0 group-focus-visible:grayscale-0" /></div></a>
+                  <a href="https://emergingbusinessfactory.com/" target="_blank" rel="noopener noreferrer" className="group block shrink-0 rounded-lg" tabIndex={-1}><div className="flex h-24 w-44 md:w-52 shrink-0 items-center justify-center rounded-xl bg-ivory p-5"><img src={emergingBusinessLogo} alt="Emerging Business Factory, partenaire de Mare Nostrum" loading="lazy" decoding="async" className="max-h-14 max-w-full object-contain grayscale transition-[filter] duration-300 group-hover:grayscale-0 group-focus-visible:grayscale-0" /></div></a>
+                  <a href="https://www.moovjee.fr/" target="_blank" rel="noopener noreferrer" className="group block shrink-0 rounded-lg" tabIndex={-1}><div className="flex h-24 w-44 md:w-52 shrink-0 items-center justify-center rounded-xl bg-ivory p-5"><img src={moovjeeLogo} alt="Moovjee, partenaire de Mare Nostrum" loading="lazy" decoding="async" className="max-h-14 max-w-full object-contain grayscale transition-[filter] duration-300 group-hover:grayscale-0 group-focus-visible:grayscale-0" /></div></a>
                 </div>
             </div>
           </div>
@@ -349,12 +347,12 @@ const Index = () => {
       <FAQSection faqs={faqs} />
 
       {/* CTA Section */}
-      <section ref={fadeCTA as React.RefObject<HTMLElement>} className="relative overflow-hidden py-16 md:py-28" style={{ background: 'linear-gradient(135deg, hsl(222 44% 25%) 0%, hsl(228 56% 13%) 100%)' }}>
+      <section ref={fadeCTA as React.RefObject<HTMLElement>} className="relative overflow-hidden py-16 md:py-28" style={{ background: 'linear-gradient(135deg, hsl(var(--mn-nuit)) 0%, hsl(var(--mn-ink)) 100%)' }}>
         <div className="absolute inset-0 pointer-events-none" style={{ backgroundImage: 'repeating-linear-gradient(135deg, transparent 0 22px, hsl(181 67% 54% / 0.055) 22px 23px)' }}></div>
         <div className="absolute inset-0 pointer-events-none" style={{ background: 'radial-gradient(ellipse at 70% 30%, hsl(181 67% 54% / 0.18) 0%, transparent 52%), radial-gradient(ellipse at 15% 80%, hsl(228 56% 8% / 0.65) 0%, transparent 55%)' }}></div>
         <div className="container mx-auto px-4 text-center relative z-10">
           <div className="mn-eyebrow-light mb-6">Travaillons ensemble</div>
-          <h2 className="font-editorial italic mb-5 md:mb-8 text-primary-foreground break-words" style={{ letterSpacing: '-0.02em', textWrap: 'balance' }}>
+          <h2 className="mb-5 md:mb-8 text-primary-foreground break-words" style={{ letterSpacing: '-0.02em', textWrap: 'balance' }}>
             Prêt à construire l'avenir ensemble ?
           </h2>
           <p className="mn-lead text-primary-foreground/75 mb-8 md:mb-10 max-w-2xl mx-auto">

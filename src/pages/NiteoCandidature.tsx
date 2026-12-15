@@ -61,7 +61,7 @@ function NiteoNotify() {
   return (
     <section
       className="py-16 md:py-20 relative overflow-hidden"
-      style={{ background: "linear-gradient(135deg, hsl(222 44% 25%) 0%, hsl(228 56% 13%) 100%)" }}
+      style={{ background: "linear-gradient(135deg, hsl(var(--mn-nuit)) 0%, hsl(var(--mn-ink)) 100%)" }}
     >
       {/* Glow */}
       <div className="absolute inset-0 pointer-events-none"
@@ -107,7 +107,7 @@ function NiteoNotify() {
               size="sm"
               disabled={status === "loading"}
               className="shrink-0 cursor-pointer"
-              style={{ background: "hsl(var(--mn-turquoise))", color: "hsl(228 56% 13%)", minHeight: "44px" }}
+              style={{ background: "hsl(var(--mn-turquoise))", color: "hsl(var(--mn-ink))", minHeight: "44px" }}
             >
               {status === "loading" ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -638,7 +638,7 @@ const NiteoCandidature = () => {
       <section className="py-16 md:py-20 bg-background">
         <div className="container mx-auto px-4">
           <div className="max-w-3xl mx-auto rounded-sm border border-border overflow-hidden shadow-sm">
-            <div className="p-8 md:p-10" style={{ background: "linear-gradient(135deg, hsl(222 44% 25%) 0%, hsl(228 56% 13%) 100%)" }}>
+            <div className="p-8 md:p-10" style={{ background: "linear-gradient(135deg, hsl(var(--mn-nuit)) 0%, hsl(var(--mn-ink)) 100%)" }}>
               <div className="mn-eyebrow-light mb-3">Mardi 16 juin 2026</div>
               <h2 className="font-editorial italic text-primary-foreground mb-3">
                 Venez assister au Demo Day en tant qu'invité

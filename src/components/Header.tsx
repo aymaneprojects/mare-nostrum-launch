@@ -81,14 +81,14 @@ const Header = () => {
           className={`mn-header-surface pointer-events-auto mx-auto flex max-w-7xl items-center justify-between px-3 md:px-5 rounded-2xl ${scrolled ? "h-11 md:h-12" : "h-14 md:h-16"}`}
         >
           {/* Logo */}
-          <Link to="/" className="flex items-center group shrink-0">
+          <Link to="/" className="mn-logo-pastille flex items-center group shrink-0">
             <img
               src={logo}
               alt="Mare Nostrum"
               width={400}
               height={156}
               decoding="async"
-              className={`w-auto transition-transform duration-200 motion-reduce:transition-none group-hover:scale-105 ${scrolled ? "h-8 md:h-8" : "h-9 md:h-11"}`}
+              className={`w-auto transition-[height] duration-200 motion-reduce:transition-none ${scrolled ? "h-7 md:h-8" : "h-8 md:h-9"}`}
             />
           </Link>
 
@@ -199,7 +199,7 @@ const Header = () => {
       >
         {/* Panel header */}
         <div className="flex items-center justify-between px-5 py-4 border-b border-border shrink-0">
-          <img src={logo} alt="Mare Nostrum" width={400} height={156} className="h-9 w-auto" />
+          <span className="mn-logo-pastille"><img src={logo} alt="Mare Nostrum" width={400} height={156} className="h-8 w-auto" /></span>
           <button
             onClick={() => setIsMenuOpen(false)}
             className="w-11 h-11 flex items-center justify-center rounded-[10px] bg-muted active:scale-90 transition-transform duration-150"
