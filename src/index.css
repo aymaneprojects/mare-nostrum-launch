@@ -424,30 +424,155 @@ All colors MUST be HSL.
   }
 
 
-  /* ── Refonte déc. 2026 (direction B) ─────────────────────────────── */
-  /* Titre de héros : grand, serré, police du logo. */
+  /* ══ Refonte déc. 2026 — boîte à outils (direction B, relevé docs/REFONTE-2026-12-REFERENCES.md) ══ */
+
+  /* Grille de page : marges égales, largeur max 1216 px (multiples de 4). */
+  .mn-cadre { width: 100%; max-width: 1280px; margin-inline: auto; padding-inline: clamp(20px, 4vw, 32px); }
+  .mn-section { padding-block: clamp(80px, 10vw, 160px); position: relative; }
+  .mn-section-serree { padding-block: clamp(56px, 7vw, 96px); position: relative; }
+
+  /* Titres. Héros : grand et serré. Section : aligné à gauche, 32–56 px. */
   .mn-titre-heros {
-    font-size: clamp(38px, 14px + 5vw, 84px);
-    line-height: 1.02;
+    font-size: clamp(38px, 16px + 4.4vw, 76px);
+    line-height: 1.0;
+    letter-spacing: -0.035em;
+    font-weight: 700;
+    text-wrap: balance;
+  }
+  .mn-titre-section {
+    font-size: clamp(30px, 18px + 2.6vw, 56px);
+    line-height: 1.05;
     letter-spacing: -0.03em;
     font-weight: 700;
     text-wrap: balance;
   }
-  /* Carte « bento » : verre sombre, filet clair, halo turquoise au survol. */
+  .mn-titre-carte { font-size: clamp(20px, 17px + 0.6vw, 24px); line-height: 1.2; letter-spacing: -0.015em; font-weight: 700; }
+  /* Deuxième ton d'un titre (façon Linear) : même phrase, gris clair. */
+  .mn-ton-2 { color: hsl(var(--mn-ivory) / 0.55); }
+  .mn-chapo { font-size: clamp(18px, 16px + 0.45vw, 21px); line-height: 1.5; color: hsl(var(--muted-foreground)); max-width: 62ch; }
+
+  /* Pastille d'annonce (Vercel, Linear). */
+  .mn-annonce {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 6px 14px 6px 6px; border-radius: 10px;
+    font-size: 14px; font-weight: 500; color: hsl(var(--mn-ivory) / 0.85);
+    background: hsl(var(--mn-ivory) / 0.06); border: 1px solid hsl(var(--mn-ivory) / 0.12);
+    transition: background-color .25s var(--ease-mn), border-color .25s var(--ease-mn);
+  }
+  .mn-annonce > :first-child:not([aria-hidden]) { padding: 3px 8px; border-radius: 6px; background: hsl(var(--mn-turquoise) / 0.16); color: hsl(var(--mn-turquoise)); font-weight: 700; }
+  a.mn-annonce:hover { background: hsl(var(--mn-ivory) / 0.1); border-color: hsl(var(--mn-turquoise) / 0.4); }
+
+  /* Fond de héros : halo turquoise qui respire, faisceaux en diagonale, grille fine. */
+  .mn-fond-heros { position: absolute; inset: 0; overflow: hidden; pointer-events: none; isolation: isolate; }
+  .mn-fond-heros::before {
+    content: ""; position: absolute; inset: -20% -10% auto -10%; height: 120%;
+    background:
+      radial-gradient(ellipse 50% 45% at 30% 20%, hsl(var(--mn-turquoise) / 0.22), transparent 70%),
+      radial-gradient(ellipse 40% 40% at 85% 10%, hsl(var(--mn-nuit) / 0.9), transparent 70%);
+    animation: mn-respire 12s var(--ease-mn) infinite alternate;
+  }
+  .mn-fond-heros::after {
+    content: ""; position: absolute; inset: 0;
+    background-image:
+      linear-gradient(hsl(var(--mn-ivory) / 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--mn-ivory) / 0.045) 1px, transparent 1px);
+    background-size: 64px 64px;
+    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 20%, transparent 75%);
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 20%, transparent 75%);
+  }
+  .mn-faisceau {
+    position: absolute; top: -30%; width: 2px; height: 160%;
+    background: linear-gradient(180deg, transparent, hsl(var(--mn-turquoise) / 0.9) 45%, hsl(var(--mn-ivory) / 0.9) 50%, transparent);
+    filter: blur(0.5px); opacity: 0.55; transform: rotate(32deg);
+    box-shadow: 0 0 24px 4px hsl(var(--mn-turquoise) / 0.35);
+    animation: mn-faisceau 9s var(--ease-mn) infinite;
+  }
+  .mn-faisceau:nth-child(2) { animation-delay: -3s; animation-duration: 11s; opacity: .35; }
+  .mn-faisceau:nth-child(3) { animation-delay: -6s; animation-duration: 13s; opacity: .25; width: 1px; }
+  @keyframes mn-respire { from { transform: translate3d(0,0,0) scale(1); } to { transform: translate3d(4%, 3%, 0) scale(1.08); } }
+  @keyframes mn-faisceau { 0% { transform: translateX(-30vw) rotate(32deg); } 100% { transform: translateX(130vw) rotate(32deg); } }
+
+  /* Entrée au chargement (héros) : CSS seul, finie en 1,2 s, jamais bloquante. */
+  .mn-entree { animation: mn-entree 0.9s var(--ease-out-expo) both; animation-delay: calc(var(--i, 0) * 90ms + 60ms); }
+  @keyframes mn-entree { from { opacity: 0; transform: translateY(20px); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+
+  /* Apparitions au défilement (src/hooks/useReveal.ts). */
+  .mn-anim [data-r]:not([data-in]) { opacity: 0; transform: translateY(28px); }
+  .mn-anim [data-r="echelle"]:not([data-in]) { transform: scale(0.96); }
+  .mn-anim [data-r="masque"]:not([data-in]) { opacity: 1; transform: none; clip-path: inset(12% 12% 12% 12% round 18px); }
+  .mn-anim [data-r] {
+    transition: opacity .8s var(--ease-out-expo), transform .9s var(--ease-out-expo), clip-path 1.2s var(--ease-out-expo);
+    transition-delay: calc(var(--i, 0) * 80ms);
+  }
+  [data-r="masque"] { clip-path: inset(0 0 0 0 round 18px); }
+
+  /* Carte à halo qui suit la souris (useSpotlight pose --mx / --my). */
+  .mn-spot { position: relative; isolation: isolate; }
+  .mn-spot::before {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: -1; pointer-events: none;
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), hsl(var(--mn-turquoise) / 0.14), transparent 60%);
+    opacity: 0; transition: opacity .35s var(--ease-mn);
+  }
+  .mn-spot:hover::before { opacity: 1; }
+
+  /* Carte « bento » : verre sombre, filet clair qui s'allume au survol. */
   .mn-bento {
     border-radius: 18px;
-    background: linear-gradient(160deg, hsl(var(--mn-nuit) / 0.55), hsl(var(--mn-ink) / 0.6));
-    border: 1px solid hsl(var(--mn-ivory) / 0.1);
-    transition: border-color 0.3s var(--ease-mn), transform 0.3s var(--ease-mn), box-shadow 0.3s var(--ease-mn);
+    background: linear-gradient(160deg, hsl(var(--mn-nuit) / 0.5), hsl(var(--mn-ink) / 0.55));
+    border: 1px solid hsl(var(--mn-ivory) / 0.09);
+    transition: border-color .3s var(--ease-mn), transform .3s var(--ease-mn), box-shadow .3s var(--ease-mn);
   }
   @media (hover: hover) and (pointer: fine) {
-    .mn-bento:hover {
-      border-color: hsl(var(--mn-turquoise) / 0.45);
-      transform: translateY(-3px);
-      box-shadow: 0 24px 60px -24px hsl(var(--mn-turquoise) / 0.35);
-    }
+    .mn-bento:hover { border-color: hsl(var(--mn-turquoise) / 0.4); transform: translateY(-3px); box-shadow: 0 24px 60px -24px hsl(var(--mn-turquoise) / 0.3); }
   }
   .mn-bento:active { transform: scale(0.99); }
+  /* Panneau plein (Linear) : grande surface, sans survol. */
+  .mn-panneau { border-radius: 20px; background: hsl(var(--mn-ivory) / 0.03); border: 1px solid hsl(var(--mn-ivory) / 0.08); }
+
+  /* Bordure dégradée qui tourne : réservée à LA carte mise en avant d'une section. */
+  @property --mn-angle { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+  .mn-bord-vivant { position: relative; border: 1px solid transparent; background:
+      linear-gradient(hsl(var(--card)), hsl(var(--card))) padding-box,
+      conic-gradient(from var(--mn-angle), hsl(var(--mn-turquoise) / 0.15), hsl(var(--mn-turquoise)), hsl(var(--mn-ivory) / 0.6), hsl(var(--mn-turquoise) / 0.15) 40%) border-box;
+    animation: mn-tourne 6s linear infinite; }
+  @keyframes mn-tourne { to { --mn-angle: 360deg; } }
+
+  /* Bouton rond à flèche en bas de carte (Linear). */
+  .mn-fleche-ronde {
+    display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; flex: none;
+    border-radius: 999px; border: 1px solid hsl(var(--mn-ivory) / 0.18); color: hsl(var(--mn-ivory));
+    transition: background-color .25s var(--ease-mn), color .25s var(--ease-mn), border-color .25s var(--ease-mn), transform .25s var(--ease-mn);
+  }
+  .group:hover .mn-fleche-ronde { background: hsl(var(--mn-turquoise)); color: hsl(var(--mn-nuit)); border-color: transparent; transform: translateX(2px); }
+
+  /* Chiffre géant en dégradé (Stripe). */
+  .mn-chiffre {
+    font-size: clamp(44px, 24px + 4vw, 80px); line-height: 1; font-weight: 700; letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+    background: linear-gradient(180deg, hsl(var(--mn-ivory)) 20%, hsl(var(--mn-turquoise)) 120%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+
+  /* Filets de grille entre cartes (Vercel) : la grille a un fond filet, les cases le fond de page. */
+  .mn-grille-filets { display: grid; gap: 1px; background: hsl(var(--mn-ivory) / 0.08); border: 1px solid hsl(var(--mn-ivory) / 0.08); border-radius: 20px; overflow: hidden; }
+  .mn-grille-filets > * { background: hsl(var(--background)); }
+
+  /* Fondu en bas d'un mur (témoignages). */
+  .mn-fondu-bas { -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent); mask-image: linear-gradient(180deg, #000 70%, transparent); }
+
+  /* Zone claire : rend les jetons clairs d'origine (tuiles de logos, bandeau ivoire). */
+  .mn-zone-claire {
+    --background: 40 38% 94%; --foreground: 228 56% 13%; --card: 0 0% 100%; --card-foreground: 228 56% 13%;
+    --primary: 222 44% 25%; --primary-foreground: 40 38% 94%; --secondary: 40 30% 90%; --secondary-foreground: 222 44% 25%;
+    --muted: 40 25% 92%; --muted-foreground: 224 14% 42%; --border: 222 44% 25% / 0.14; --mn-turquoise-texte: 181 90% 22%;
+    background: hsl(var(--background)); color: hsl(var(--foreground));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mn-fond-heros::before, .mn-faisceau, .mn-bord-vivant { animation: none !important; }
+    .mn-faisceau { display: none; }
+    .mn-entree { animation: none; }
+  }
 
   /* ── Hover effects uniquement sur devices avec pointeur précis ────── */
   @media (hover: hover) and (pointer: fine) {

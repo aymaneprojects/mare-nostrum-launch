@@ -5,21 +5,24 @@ interface TestimonialCardProps {
   organization?: string;
 }
 
-const TestimonialCard = ({ text, author, role, organization }: TestimonialCardProps) => {
-  return (
-    <div className="mn-quote-mark relative h-full overflow-hidden bg-card border border-border border-t-2 border-t-accent rounded-lg p-6 md:p-10 shadow-soft text-left">
-      <p className="relative text-[17px] md:text-xl text-foreground/90 mb-4 leading-[1.6] font-editorial italic">
-        « {text} »
-      </p>
-      <div className="mn-hairline pt-5 mt-6">
-        <p className="font-semibold text-primary text-base">{author}</p>
-        <p className="mn-eyebrow-muted mt-1">
+const TestimonialCard = ({ text, author, role, organization }: TestimonialCardProps) => (
+  <figure className="mn-bento mn-spot flex h-full flex-col justify-between gap-8 p-7 md:p-9 text-left" data-r>
+    <blockquote className="text-[17px] md:text-[19px] leading-[1.55] text-foreground">
+      « {text} »
+    </blockquote>
+    <figcaption className="flex items-center gap-4">
+      <span aria-hidden="true" className="flex h-11 w-11 flex-none items-center justify-center rounded-full bg-turquoise/15 text-turquoise font-bold ring-1 ring-turquoise/30">
+        {author.charAt(0)}
+      </span>
+      <span>
+        <span className="block font-bold text-foreground">{author}</span>
+        <span className="block text-sm text-muted-foreground mt-0.5">
           {role}
           {organization && ` · ${organization}`}
-        </p>
-      </div>
-    </div>
-  );
-};
+        </span>
+      </span>
+    </figcaption>
+  </figure>
+);
 
 export default TestimonialCard;

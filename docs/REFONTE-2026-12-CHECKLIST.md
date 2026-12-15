@@ -13,6 +13,17 @@ Branche de travail : `refonte/etape-1-2`. Ancien site archivé : branche
 - [ ] Pages juridiques (CGV, CGU, mentions, confidentialité, RSE) jamais écrites : le thème passe par le CSS.
 - [ ] Rien n'est mis en ligne sans validation d'Aymane.
 
+## Méthode (relancée le 15 déc. au soir : « tout refaire de A à Z »)
+
+- [x] Relevé des grands sites (captures + mesures) → `docs/REFONTE-2026-12-REFERENCES.md`.
+- [x] Boîte à outils commune (`src/index.css`, bloc « Refonte déc. 2026 — boîte à outils ») :
+      `.mn-cadre` `.mn-section` `.mn-titre-heros` `.mn-titre-section` `.mn-ton-2` `.mn-chapo`
+      `.mn-annonce` `.mn-fond-heros` + `.mn-faisceau` `.mn-entree` `.mn-bento` `.mn-spot`
+      `.mn-panneau` `.mn-bord-vivant` `.mn-fleche-ronde` `.mn-chiffre` `.mn-grille-filets`
+      `.mn-fondu-bas` `.mn-zone-claire` ; attributs `data-r` (apparition) et `data-compte` (compteur).
+- [x] Boutons mesurés : 36 / 44 / 52 px, coins 8 px, variante `verre`.
+- [x] Composants communs refaits : PageHero, FAQSection, TestimonialCard, ImpactStats, PainPoints, Footer.
+
 ## Étape 1 — Fondations
 
 - [x] Police Ubuntu auto-hébergée (`@fontsource/ubuntu`), plus de Google Fonts.
@@ -25,7 +36,7 @@ Branche de travail : `refonte/etape-1-2`. Ancien site archivé : branche
 
 ## Étape 2 — Accueil
 
-- [x] Héros grand titre, 2e ligne turquoise, surtitre en pastille.
+- [x] Accueil refait de zéro : héros à faisceaux + carte, bandeau de preuves à compteurs, bento à flèches rondes, diagnostic à filets, chiffres géants, photo qui s'ouvre, mur de témoignages, partenaires, FAQ en deux colonnes, appel final.
 - [x] Services en grille bento, nouvelles icônes (lucide), photo sur la grande carte.
 - [x] Ordre : héros → preuves → services → diagnostic → résultats → qui sommes-nous → témoignages → partenaires → FAQ → appel final.
 - [x] Logos partenaires sur tuiles ivoire.

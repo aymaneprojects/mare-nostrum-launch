@@ -5,9 +5,11 @@ import qualiopiOfficialLogo from "@/assets/qualiopi-logo-officiel.jpg";
 
 const Footer = () => {
   return (
-    <footer className="mn-zone-sombre bg-primary text-primary-foreground border-t border-primary-foreground/10">
-      <div className="container mx-auto px-4 py-12 md:py-20">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 md:gap-16">
+    <footer className="mn-zone-sombre relative overflow-hidden text-primary-foreground border-t border-primary-foreground/10 bg-ink">
+      {/* Halo bas de page, comme le héros : la page se referme sur la même lumière. */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-[70%]" style={{ background: "radial-gradient(ellipse 60% 70% at 50% 120%, hsl(var(--mn-turquoise) / 0.16), transparent 70%)" }} />
+      <div className="mn-cadre relative py-16 md:py-24">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-10 md:gap-16" data-r>
           {/* Logo & Description */}
           <div className="md:col-span-2">
             <img
@@ -30,7 +32,7 @@ const Footer = () => {
                 height={214}
                 loading="lazy"
                 decoding="async"
-                className="h-12 md:h-14 w-auto rounded-sm bg-card"
+                className="h-12 md:h-14 w-auto rounded-lg bg-ivory p-1"
               />
               <p className="mt-2 max-w-md text-xs md:text-sm leading-relaxed text-primary-foreground/75">
                 La certification qualité a été délivrée au titre de la catégorie d'action suivante : actions de formation.
@@ -147,6 +149,19 @@ const Footer = () => {
             </div>
           </div>
         </div>
+
+        {/* Signature de fin (Vercel, Linear) : le logo revient en grand, effacé. */}
+        <img
+          src={logo}
+          alt=""
+          aria-hidden="true"
+          width={400}
+          height={156}
+          loading="lazy"
+          decoding="async"
+          data-r="echelle"
+          className="mt-12 md:mt-20 w-full h-auto select-none brightness-0 invert opacity-[0.07]"
+        />
       </div>
     </footer>
   );

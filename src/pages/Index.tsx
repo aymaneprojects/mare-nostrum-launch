@@ -1,16 +1,15 @@
 import { lazy, Suspense } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, ArrowUpRight, GraduationCap, TrendingUp, Users, Target, Lightbulb, Globe, ShieldCheck, Star, Award, MapPin, Rocket, Compass, Bot } from "lucide-react";
+import { ArrowRight, GraduationCap, TrendingUp, Users, Target, Lightbulb, Globe, ShieldCheck, Star, Award, MapPin, Rocket, Compass, Bot } from "lucide-react";
+import photoFresque from "@/assets/fresque-1.jpg";
 import photoAtelier from "@/assets/formation-workshop.jpg";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import StatCard from "@/components/StatCard";
 import TestimonialCard from "@/components/TestimonialCard";
 import EnhancedSEOHead from "@/components/EnhancedSEOHead";
 import FAQSection from "@/components/FAQSection";
 
-import { useFadeIn } from "@/hooks/useFadeIn";
 import hufLogo from "@/assets/partners/huf.png";
 import bidayaLogo from "@/assets/partners/bidaya.png";
 import toulouseWayLogo from "@/assets/partners/toulouse-way.png";
@@ -26,19 +25,7 @@ import moovjeeLogo from "@/assets/partners/moovjee.png";
 const HeroMap = lazy(() => import("@/components/HeroMap"));
 import PainPoints from "@/components/PainPoints";
 import ImpactStats from "@/components/ImpactStats";
-const DarkLayers =({ halo, vignette }: { halo: string; vignette: string }) => (
-  <>
-    <div aria-hidden="true" className="absolute inset-0 pointer-events-none" style={{ backgroundImage: 'repeating-linear-gradient(135deg, transparent 0 22px, hsl(var(--mn-turquoise) / 0.055) 22px 23px)' }}></div>
-    <div aria-hidden="true" className="absolute inset-0 pointer-events-none" style={{ background: `radial-gradient(ellipse at ${halo}, hsl(var(--mn-turquoise) / 0.18) 0%, transparent 52%), radial-gradient(ellipse at ${vignette}, hsl(var(--mn-ink) / 0.7) 0%, transparent 58%)` }}></div>
-  </>
-);
-
 const Index = () => {
-  const fadeHero        = useFadeIn(0);
-  const fadeServices    = useFadeIn(0);
-  const fadeTestimonials= useFadeIn(100);
-  const fadeCTA         = useFadeIn(0);
-  const fadePoles       = useFadeIn(0);
 
   const homePageSchema = [
     {
@@ -120,38 +107,41 @@ const Index = () => {
       <Header />
       <main id="contenu" className="flex-1">
 
-
-      <section className="relative overflow-hidden flex flex-col justify-center min-h-[80svh] md:min-h-[80vh] py-14 md:py-28" style={{ background: 'linear-gradient(135deg, hsl(var(--mn-nuit)) 0%, hsl(var(--mn-ink)) 100%)' }}>
-        <DarkLayers halo="22% 18%" vignette="80% 88%" />
-        {/* Halo turquoise très lent (transform uniquement) */}
-        <div aria-hidden="true" className="mn-hero-halo absolute -top-[25%] -left-[20%] h-[75vmax] w-[75vmax] rounded-full pointer-events-none" style={{ background: 'radial-gradient(circle, hsl(var(--mn-turquoise) / 0.16) 0%, transparent 62%)' }}></div>
-        {/* Grain fin en CSS pur */}
-        <div aria-hidden="true" className="mn-grain absolute inset-0 pointer-events-none"></div>
-        <Suspense fallback={null}><HeroMap /></Suspense>
-        <div className="container mx-auto px-4 relative z-10">
-          <div className="max-w-5xl mx-auto text-center">
-            <div className="mn-eyebrow-light mn-eyebrow-pill mb-6 md:mb-8">Structure d'accompagnement à l'entrepreneuriat</div>
-            <p className="mn-body font-medium text-primary-foreground/80 mb-4 md:mb-6 max-w-xl mx-auto" style={{ letterSpacing: '0.01em' }}>
-              L'alliance des traversées entrepreneuriales francophones
-            </p>
-            <h1 className="mn-titre-heros text-primary-foreground mb-5 md:mb-8 break-words">
-              Entre l’idée et les premiers clients, il y a une traversée.
-              <span className="block text-turquoise">Nous la menons avec vous.</span>
+      {/* ── 1. Héros : titre à gauche en deux tons, carte des traversées à droite, faisceaux turquoise ── */}
+      <section className="relative overflow-hidden -mt-24 pt-24 md:-mt-28 md:pt-28">
+        <div className="mn-fond-heros" aria-hidden="true">
+          <span className="mn-faisceau" style={{ left: "10%" }} />
+          <span className="mn-faisceau" style={{ left: "40%" }} />
+          <span className="mn-faisceau" style={{ left: "70%" }} />
+        </div>
+        <div className="mn-grain absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+        <div className="hidden lg:block"><Suspense fallback={null}><HeroMap /></Suspense></div>
+        <div className="mn-cadre relative z-10 grid min-h-[86svh] items-center py-16 md:py-24">
+          <div className="max-w-4xl">
+            <div className="mn-annonce mn-entree mb-8" style={{ ["--i" as string]: 0 }}>
+              <span aria-hidden="true" className="relative ml-2 flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-turquoise opacity-60 motion-reduce:animate-none" /><span className="relative inline-flex h-2 w-2 rounded-full bg-turquoise" /></span>
+              Structure d'accompagnement à l'entrepreneuriat
+            </div>
+            <h1 className="mn-titre-heros text-foreground mb-6 md:mb-8 break-words">
+              <span className="mn-entree block" style={{ ["--i" as string]: 1 }}>Entre l’idée et les premiers clients, il y a une traversée.</span>
+              <span className="mn-entree block text-turquoise" style={{ ["--i" as string]: 2 }}>Nous la menons avec vous.</span>
             </h1>
-            <p className="mn-lead text-primary-foreground/75 mb-8 md:mb-12 max-w-2xl mx-auto">
+            <p className="mn-chapo mn-entree mb-3" style={{ ["--i" as string]: 3 }}>
               Mare Nostrum se construit pour celles et ceux qui agissent pour un monde meilleur
             </p>
-
-            <div className="mn-cta-row mn-cta-row--center">
-              <Button asChild size="lg" variant="secondary" className="w-full sm:w-auto" style={{ boxShadow: 'var(--shadow-cta)' }}>
+            <p className="mn-entree text-[15px] font-medium text-turquoise/90 mb-10" style={{ ["--i" as string]: 3 }}>
+              L'alliance des traversées entrepreneuriales francophones
+            </p>
+            <div className="mn-cta-row mn-entree" style={{ ["--i" as string]: 4 }}>
+              <Button asChild size="lg">
                 <Link to="/expertise">
-                  <GraduationCap className="mr-2 h-4 md:h-5 w-4 md:w-5" />
+                  <GraduationCap aria-hidden="true" />
                   Je suis une institution
                 </Link>
               </Button>
-              <Button asChild size="lg" variant="outline" className="bg-primary-foreground/10 border-primary-foreground text-primary-foreground hover:bg-primary-foreground hover:text-primary w-full sm:w-auto">
+              <Button asChild size="lg" variant="verre">
                 <Link to="/education">
-                  <TrendingUp className="mr-2 h-4 md:h-5 w-4 md:w-5" />
+                  <TrendingUp aria-hidden="true" />
                   Je suis un entrepreneur
                 </Link>
               </Button>
@@ -160,17 +150,10 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Trust Strip */}
-      {/* Bande de preuves. Elle était en ivoire translucide et chevauchait le héros :
-          entre deux sections sombres, cela donnait une barre grise à l'arête dure.
-          Elle est désormais sombre, séparée par deux filets fins - la continuité
-          du héros, pas une rupture. */}
-      <section
-        className="relative z-10 border-y border-primary-foreground/10 py-4 md:py-5"
-        style={{ background: 'hsl(var(--mn-ink))' }}
-      >
-        <div className="container mx-auto px-4">
-          <div className="flex flex-wrap justify-center items-center gap-x-6 md:gap-x-10 gap-y-2.5">
+      {/* ── 2. Preuves : bandeau à filets (Linear), chiffres qui défilent ── */}
+      <section className="relative z-10 border-y border-border bg-[hsl(var(--mn-ink))]">
+        <div className="mn-cadre">
+          <ul className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6">
             {[
               { icon: ShieldCheck, label: "Société à Mission" },
               { icon: Users, label: "100+ entrepreneurs accompagnés" },
@@ -179,136 +162,127 @@ const Index = () => {
               { icon: MapPin, label: "11 pays d'intervention" },
               { icon: Award, label: "Depuis 2023" },
             ].map(({ icon: Icon, label }) => (
-              <div key={label} className="mn-caption flex items-center gap-2 font-medium text-primary-foreground/75">
-                <Icon className="h-4 w-4 flex-shrink-0 text-turquoise" />
-                <span>{label}</span>
-              </div>
+              <li key={label} className="flex items-center gap-3 py-5 pr-4 text-sm font-medium text-foreground/80 lg:border-l lg:border-border lg:pl-5 lg:first:border-l-0 lg:first:pl-0" data-r>
+                <Icon className="h-4 w-4 flex-none text-turquoise" aria-hidden="true" />
+                <span data-compte>{label}</span>
+              </li>
             ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* ── 3. Services : grille bento, légende « Titre. description » + flèche ronde (Linear) ── */}
+      <section className="mn-section">
+        <div className="mn-cadre">
+          <div className="mn-eyebrow-turquoise mb-4" data-r>Nos services</div>
+          <h2 className="mn-titre-section text-foreground max-w-3xl mb-12 md:mb-16" data-r>
+            Nous vous accompagnons à passer de l'idée à l'action.
+          </h2>
+
+          <div className="grid gap-4 md:grid-cols-6 md:auto-rows-[minmax(240px,auto)]">
+            {[
+              { title: "Incubation", description: "Niteo : programme d’accompagnement", Icon: Rocket, href: "https://niteo.marenostrum.tech/", place: "md:col-span-4 md:row-span-2", photo: photoAtelier },
+              { title: "Formation professionnelle", description: "Certifié Qualiopi", Icon: GraduationCap, href: "/education", place: "md:col-span-2" },
+              { title: "Expertise", description: "Pôle d’expertise et d’ingénierie pour l’enseignement supérieur", Icon: Compass, href: "/expertise", place: "md:col-span-2" },
+              { title: "Logiciel IA", description: "Veluo : agent IA des chefs de projet et des entrepreneurs", Icon: Bot, href: "https://veluo.marenostrum.tech/", place: "md:col-span-3" },
+              { title: "Réseau", description: "Club Mare Nostrum : communauté d’entrepreneurs dans la francophonie", Icon: Users, href: "/club", place: "md:col-span-3" },
+            ].map(({ title, description, Icon, href, place, photo }) => {
+              const contenu = (
+                <>
+                  {photo && (
+                    <>
+                      <img src={photo} alt="" aria-hidden="true" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover opacity-50 transition-transform duration-[1.2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105 motion-reduce:transition-none" />
+                      <div aria-hidden="true" className="absolute inset-0" style={{ background: "linear-gradient(180deg, hsl(var(--mn-ink) / 0.05) 0%, hsl(var(--mn-ink) / 0.95) 100%)" }} />
+                    </>
+                  )}
+                  <span className="relative flex h-12 w-12 items-center justify-center rounded-xl bg-turquoise/10 text-turquoise ring-1 ring-turquoise/25 transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none">
+                    <Icon className="h-6 w-6" aria-hidden="true" />
+                  </span>
+                  <span className="relative mt-auto flex items-end justify-between gap-6 pt-12">
+                    <span>
+                      <span className={`block font-bold text-foreground ${photo ? "text-2xl md:text-4xl tracking-tight mb-2" : "text-lg md:text-xl mb-1"}`}>{title}</span>
+                      <span className="block text-muted-foreground">{description}</span>
+                    </span>
+                    <span className="mn-fleche-ronde" aria-hidden="true"><ArrowRight className="h-4 w-4" /></span>
+                  </span>
+                </>
+              );
+              const cls = `mn-bento mn-spot group relative flex flex-col overflow-hidden p-6 md:p-8 text-left ${place} ${photo ? "min-h-[360px]" : ""}`;
+              const label = `Découvrir ${title}`;
+              return href.startsWith("/")
+                ? <Link key={title} to={href} className={cls} aria-label={label} data-r>{contenu}</Link>
+                : <a key={title} href={href} className={cls} aria-label={label} data-r>{contenu}</a>;
+            })}
           </div>
         </div>
       </section>
 
-      {/* Services — grille « bento » (direction B) */}
-      <section ref={fadePoles as React.RefObject<HTMLElement>} className="py-16 md:py-32">
-        <div className="container mx-auto px-4">
-          <div className="max-w-6xl mx-auto">
-            <div className="mn-eyebrow-turquoise text-center mb-5">Nos services</div>
-            <h2 className="text-center mb-10 md:mb-16 text-foreground max-w-3xl mx-auto">
-              Nous vous accompagnons à passer de l'idée à l'action.
-            </h2>
-
-            <div className="grid gap-4 md:grid-cols-3 md:grid-rows-2 md:auto-rows-fr">
-              {[
-                { title: "Incubation", description: "Niteo : programme d’accompagnement", Icon: Rocket, href: "https://niteo.marenostrum.tech/", grande: true },
-                { title: "Formation professionnelle", description: "Certifié Qualiopi", Icon: GraduationCap, href: "/education" },
-                { title: "Expertise", description: "Pôle d’expertise et d’ingénierie pour l’enseignement supérieur", Icon: Compass, href: "/expertise" },
-                { title: "Logiciel IA", description: "Veluo : agent IA des chefs de projet et des entrepreneurs", Icon: Bot, href: "https://veluo.marenostrum.tech/" },
-                { title: "Réseau", description: "Club Mare Nostrum : communauté d’entrepreneurs dans la francophonie", Icon: Users, href: "/club" },
-              ].map(({ title, description, Icon, href, grande }) => {
-                const contenu = (
-                  <>
-                    {grande && (
-                      <>
-                        <img src={photoAtelier} alt="" aria-hidden="true" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover opacity-40 transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-105 motion-reduce:transition-none" />
-                        <div aria-hidden="true" className="absolute inset-0" style={{ background: "linear-gradient(180deg, hsl(var(--mn-ink) / 0.1) 0%, hsl(var(--mn-ink) / 0.92) 100%)" }} />
-                      </>
-                    )}
-                    <span className="relative flex h-12 w-12 items-center justify-center rounded-xl bg-turquoise/10 text-turquoise ring-1 ring-turquoise/25 mb-auto">
-                      <Icon className="h-6 w-6" aria-hidden="true" />
-                    </span>
-                    <span className="relative mt-10 block">
-                      <h3 className="mb-2 text-foreground flex items-center gap-2">
-                        {title}
-                        <ArrowUpRight className="h-5 w-5 text-turquoise opacity-0 -translate-x-1 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0 motion-reduce:transition-none" aria-hidden="true" />
-                      </h3>
-                      <p className="mn-body text-muted-foreground">{description}</p>
-                    </span>
-                  </>
-                );
-                const cls = `mn-bento group relative flex flex-col overflow-hidden p-6 md:p-8 text-left ${grande ? "md:row-span-2 min-h-[320px] md:min-h-0" : "min-h-[220px]"}`;
-                const label = `Découvrir ${title}`;
-                return href.startsWith("/")
-                  ? <Link key={title} to={href} className={cls} aria-label={label}>{contenu}</Link>
-                  : <a key={title} href={href} className={cls} aria-label={label}>{contenu}</a>;
-              })}
-            </div>
-          </div>
-        </div>
-      </section>
-
+      {/* ── 4. Le diagnostic ── */}
       <PainPoints />
+
+      {/* ── 5. Chiffres ── */}
       <ImpactStats />
 
-      {/* Who We Are */}
-      <section ref={fadeServices as React.RefObject<HTMLElement>} className="relative overflow-hidden py-12 md:py-24" style={{ background: 'linear-gradient(135deg, hsl(var(--mn-nuit)) 0%, hsl(var(--mn-ink)) 100%)' }}>
-        <DarkLayers halo="78% 20%" vignette="15% 90%" />
-        <div className="container mx-auto px-4 relative z-10">
-          <div className="max-w-4xl mx-auto">
-            <div className="mn-eyebrow-light text-center mb-5">À propos</div>
-            <h2 className="text-center mb-6 md:mb-10 text-primary-foreground">
+      {/* ── 6. Qui sommes-nous : photo qui s'ouvre à gauche, texte à droite, valeurs en liste ── */}
+      <section className="mn-section">
+        <div className="mn-cadre grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
+          <figure className="relative aspect-[4/5] overflow-hidden rounded-[18px]" data-r="masque">
+            <img src={photoFresque} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" />
+          </figure>
+          <div>
+            <div className="mn-eyebrow-turquoise mb-4" data-r>À propos</div>
+            <h2 className="mn-titre-section text-foreground mb-8" data-r>
               Qui sommes-nous ?
             </h2>
-            <div className="prose prose-lg mx-auto text-center max-w-[65ch]">
-              <p className="mn-body text-primary-foreground/75 mb-5 md:mb-8">
-                Mare Nostrum est une structure d'accompagnement à l'entrepreneuriat, fondée en 2023. Plusieurs services sont proposés pour accompagner celles et ceux qui veulent lancer une nouvelle activité, dans la francophonie.
-              </p>
-              <p className="mn-body text-primary-foreground/75 mb-5 md:mb-8">
-                Notre raison d'être est de renforcer les capacités des entreprises à devenir des acteurs plus efficaces de la coopération territoriale, de la protection du vivant et de l’inclusion de publics vulnérables.
-              </p>
-              <div className="flex flex-wrap justify-center gap-2 md:gap-3 mt-10 md:mt-14 pt-8 md:pt-10 border-t border-primary-foreground/15">
-                <div className="flex items-center space-x-2 bg-secondary text-secondary-foreground px-3 py-2 md:px-4 md:py-2 rounded-lg text-sm md:text-base">
-                  <Target className="h-5 w-5 text-primary" />
-                  <span className="font-medium">Respect</span>
-                </div>
-                <div className="flex items-center space-x-2 bg-secondary text-secondary-foreground px-4 py-2 rounded-lg">
-                  <Lightbulb className="h-5 w-5 text-accent" />
-                  <span className="font-medium">Enthousiasme</span>
-                </div>
-                <div className="flex items-center space-x-2 bg-secondary text-secondary-foreground px-4 py-2 rounded-lg">
-                  <Users className="h-5 w-5 text-primary" />
-                  <span className="font-medium">Fiabilité</span>
-                </div>
-                <div className="flex items-center space-x-2 bg-secondary text-secondary-foreground px-4 py-2 rounded-lg">
-                  <TrendingUp className="h-5 w-5 text-accent" />
-                  <span className="font-medium">Impact</span>
-                </div>
-                <div className="flex items-center space-x-2 bg-secondary text-secondary-foreground px-4 py-2 rounded-lg">
-                  <Globe className="h-5 w-5 text-primary" />
-                  <span className="font-medium">Co-apprentissage</span>
-                </div>
-              </div>
-            </div>
+            <p className="mn-chapo text-foreground/85 mb-5" data-r>
+              Mare Nostrum est une structure d'accompagnement à l'entrepreneuriat, fondée en 2023. Plusieurs services sont proposés pour accompagner celles et ceux qui veulent lancer une nouvelle activité, dans la francophonie.
+            </p>
+            <p className="mn-chapo mb-10" data-r>
+              Notre raison d'être est de renforcer les capacités des entreprises à devenir des acteurs plus efficaces de la coopération territoriale, de la protection du vivant et de l’inclusion de publics vulnérables.
+            </p>
+            <ul className="flex flex-wrap gap-2.5" data-r>
+              {[
+                { Icon: Target, label: "Respect" },
+                { Icon: Lightbulb, label: "Enthousiasme" },
+                { Icon: Users, label: "Fiabilité" },
+                { Icon: TrendingUp, label: "Impact" },
+                { Icon: Globe, label: "Co-apprentissage" },
+              ].map(({ Icon, label }) => (
+                <li key={label} className="inline-flex items-center gap-2 rounded-lg border border-border bg-[hsl(var(--mn-ivory)/0.04)] px-4 py-2.5 font-medium text-foreground transition-colors hover:border-turquoise/50 hover:text-turquoise">
+                  <Icon className="h-4 w-4 text-turquoise" aria-hidden="true" />
+                  <span>{label}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
 
-      {/* Testimonials */}
-      <section ref={fadeTestimonials as React.RefObject<HTMLElement>} className="py-12 md:py-24 bg-secondary/30">
-        <div className="container mx-auto px-4">
-          <div className="mn-eyebrow-turquoise text-center mb-5">Témoignages</div>
-          <h2 className="text-center mb-8 md:mb-12 text-foreground">
+      {/* ── 7. Témoignages : mur en colonnes décalées (Supabase) ── */}
+      <section className="mn-section">
+        <div className="mn-cadre">
+          <div className="mn-eyebrow-turquoise mb-4" data-r>Témoignages</div>
+          <h2 className="mn-titre-section text-foreground mb-12 md:mb-16" data-r>
             Ils nous font confiance
           </h2>
-          <div className="grid lg:grid-cols-2 lg:[&>:last-child]:col-span-2 gap-5 md:gap-8 max-w-6xl mx-auto">
+          <div className="grid gap-4 lg:grid-cols-3 lg:items-start">
             <TestimonialCard text="Quelque chose qui était présent à chaque instant (du Programme) c'est l'échange d'expérience et d'opinion. Ce qui permettait un retour permanent, constructif et pointilleux tout ça dans la bienveillance et la bonne humeur" author="Annabel" role="Etudiante et néo-entrepreneure accompagnée par Mare Nostrum" />
-            <TestimonialCard text="Un acteur efficace, engagé et authentique, qui accompagne réellement les établissements dans leur transformation." author="Géraldine" role="Directrice d'établissement d'enseignement partenaire" />
-            <TestimonialCard text="Être ici aux côtés de l'ensemble des porteurs de projet, pour moi, c'était important. Parce que ce sont des jeunes audacieux, persévérants, et parce qu'on a besoin d'un entrepreneuriat qui est en capacité de pouvoir changer le monde. Ils mettent leurs convictions au service de solutions. Ce sont des solutions concrètes et performantes. Faites leur confiance, aidez-les, accompagnez-les !" author="Nadia Pellefigue" role="Vice-présidente de la région Occitanie (France)" />
+            <div className="lg:mt-16"><TestimonialCard text="Un acteur efficace, engagé et authentique, qui accompagne réellement les établissements dans leur transformation." author="Géraldine" role="Directrice d'établissement d'enseignement partenaire" /></div>
+            <div className="lg:-mt-0"><TestimonialCard text="Être ici aux côtés de l'ensemble des porteurs de projet, pour moi, c'était important. Parce que ce sont des jeunes audacieux, persévérants, et parce qu'on a besoin d'un entrepreneuriat qui est en capacité de pouvoir changer le monde. Ils mettent leurs convictions au service de solutions. Ce sont des solutions concrètes et performantes. Faites leur confiance, aidez-les, accompagnez-les !" author="Nadia Pellefigue" role="Vice-présidente de la région Occitanie (France)" /></div>
           </div>
         </div>
       </section>
 
-      {/* Partners - bandeau continu */}
-      <section className="relative overflow-hidden py-12 md:py-24" style={{ background: 'linear-gradient(135deg, hsl(var(--mn-nuit)) 0%, hsl(var(--mn-ink)) 100%)' }}>
-        <DarkLayers halo="50% 0%" vignette="50% 100%" />
-        <div className="relative z-10">
-          <div className="container mx-auto px-4">
-            <h2 className="text-center mb-4 md:mb-6 text-primary-foreground">
-              Nos Partenaires et Référents
-            </h2>
-            <p className="mn-body text-center text-primary-foreground/75 mb-8 md:mb-12 max-w-xl mx-auto">
-              Ils nous font confiance et contribuent à notre mission
-            </p>
-          </div>
+      {/* ── 8. Partenaires : titre à gauche, bandeau continu de tuiles ivoire ── */}
+      <section className="mn-section-serree overflow-hidden border-y border-border">
+        <div className="mn-cadre mb-10 md:mb-14 grid gap-4 md:grid-cols-2 md:items-end">
+          <h2 className="mn-titre-section text-foreground" data-r>
+            Nos Partenaires et Référents
+          </h2>
+          <p className="mn-chapo md:justify-self-end md:text-right" data-r>
+            Ils nous font confiance et contribuent à notre mission
+          </p>
+        </div>
           <div className="mn-marquee mn-marquee-mask overflow-hidden motion-reduce:overflow-x-auto">
             <div className="mn-marquee-track flex w-max animate-scroll motion-reduce:animate-none">
                 <div className="flex shrink-0 gap-4 md:gap-6 pr-4 md:pr-6">
@@ -339,31 +313,32 @@ const Index = () => {
                 </div>
             </div>
           </div>
-        </div>
       </section>
-
-
 
       <FAQSection faqs={faqs} />
 
-      {/* CTA Section */}
-      <section ref={fadeCTA as React.RefObject<HTMLElement>} className="relative overflow-hidden py-16 md:py-28" style={{ background: 'linear-gradient(135deg, hsl(var(--mn-nuit)) 0%, hsl(var(--mn-ink)) 100%)' }}>
-        <div className="absolute inset-0 pointer-events-none" style={{ backgroundImage: 'repeating-linear-gradient(135deg, transparent 0 22px, hsl(181 67% 54% / 0.055) 22px 23px)' }}></div>
-        <div className="absolute inset-0 pointer-events-none" style={{ background: 'radial-gradient(ellipse at 70% 30%, hsl(181 67% 54% / 0.18) 0%, transparent 52%), radial-gradient(ellipse at 15% 80%, hsl(228 56% 8% / 0.65) 0%, transparent 55%)' }}></div>
-        <div className="container mx-auto px-4 text-center relative z-10">
-          <div className="mn-eyebrow-light mb-6">Travaillons ensemble</div>
-          <h2 className="mb-5 md:mb-8 text-primary-foreground break-words" style={{ letterSpacing: '-0.02em', textWrap: 'balance' }}>
+      {/* ── 9. Appel final : faisceaux et halo, grand titre centré (seul moment centré de la page) ── */}
+      <section className="relative overflow-hidden mn-section text-center">
+        <div className="mn-fond-heros" aria-hidden="true">
+          <span className="mn-faisceau" style={{ left: "20%" }} />
+          <span className="mn-faisceau" style={{ left: "60%" }} />
+        </div>
+        <div className="mn-cadre relative z-10">
+          <div className="mn-eyebrow-light mb-6" data-r>Travaillons ensemble</div>
+          <h2 className="mn-titre-heros text-foreground mx-auto max-w-4xl mb-6 md:mb-8 break-words" data-r>
             Prêt à construire l'avenir ensemble ?
           </h2>
-          <p className="mn-lead text-primary-foreground/75 mb-8 md:mb-10 max-w-2xl mx-auto">
+          <p className="mn-chapo mx-auto mb-10" data-r>
             Rejoignez les écoles et entrepreneurs qui transforment leurs ambitions en réalité
           </p>
-          <Button asChild size="lg" variant="secondary" className="w-full sm:w-auto" style={{ boxShadow: 'var(--shadow-cta)' }}>
-            <Link to="/contact">
-              Contactez-nous maintenant
-              <ArrowRight className="ml-2 h-5 w-5" />
-            </Link>
-          </Button>
+          <div data-r>
+            <Button asChild size="lg" variant="secondary" style={{ boxShadow: 'var(--shadow-cta)' }}>
+              <Link to="/contact">
+                Contactez-nous maintenant
+                <ArrowRight aria-hidden="true" />
+              </Link>
+            </Button>
+          </div>
         </div>
       </section>
 
@@ -371,4 +346,5 @@ const Index = () => {
       <Footer />
     </div>;
 };
+
 export default Index;

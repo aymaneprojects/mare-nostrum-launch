@@ -20,7 +20,7 @@ import { cn } from "@/lib/utils";
  * - link     : underline editorial
  */
 const buttonVariants = cva(
-  "mn-btn inline-flex items-center justify-center gap-2 text-center leading-tight rounded-[10px] text-[15px] font-medium ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  "mn-btn inline-flex items-center justify-center gap-2 text-center leading-tight rounded-lg text-[15px] font-medium active:scale-[0.98] motion-reduce:active:scale-100 ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
@@ -32,15 +32,18 @@ const buttonVariants = cva(
           "mn-btn-lift border-[1.5px] border-primary bg-transparent text-primary hover:bg-primary hover:text-primary-foreground",
         secondary:
           "mn-btn-lift bg-accent text-accent-foreground hover:bg-accent/90 shadow-soft",
+        // Verre (Linear, Vercel) : bouton secondaire translucide sur fond sombre.
+        verre:
+          "bg-[hsl(var(--mn-ivory)/0.06)] text-foreground border border-[hsl(var(--mn-ivory)/0.14)] hover:bg-[hsl(var(--mn-ivory)/0.12)] hover:border-[hsl(var(--mn-ivory)/0.28)] backdrop-blur",
         ghost:
           "bg-transparent text-primary hover:bg-primary/5 hover:text-primary",
         link:
           "text-primary underline-offset-4 hover:underline text-[15px]",
       },
       size: {
-        default: "h-11 px-6",
-        sm: "h-11 px-5 md:h-10",
-        lg: "h-12 px-6",
+        default: "h-11 px-5",
+        sm: "h-11 px-4 md:h-9 text-sm",
+        lg: "h-[52px] px-6 text-base",
         icon: "h-10 w-10",
       },
     },
