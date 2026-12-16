@@ -171,7 +171,7 @@ const TransformationEntrepreneuriale = () => {
                 {photo && (
                   <>
                     <img src={photo} alt="" aria-hidden="true" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover opacity-40 transition-transform duration-[1.2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105 motion-reduce:transition-none" />
-                    <div aria-hidden="true" className="absolute inset-0" style={{ background: "linear-gradient(180deg, hsl(var(--mn-ink) / 0.1) 0%, hsl(var(--mn-ink) / 0.95) 100%)" }} />
+                    <div aria-hidden="true" className="absolute inset-0" style={{ background: "linear-gradient(180deg, hsl(var(--mn-ink) / 0.1) 0.0%, hsl(var(--mn-ink) / 0.163) 16.7%, hsl(var(--mn-ink) / 0.32) 33.3%, hsl(var(--mn-ink) / 0.525) 50.0%, hsl(var(--mn-ink) / 0.73) 66.7%, hsl(var(--mn-ink) / 0.887) 83.3%, hsl(var(--mn-ink) / 0.95) 100.0%)" }} />
                   </>
                 )}
                 <span className="relative flex h-12 w-12 items-center justify-center rounded-xl bg-turquoise/10 text-turquoise ring-1 ring-turquoise/25 transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none">

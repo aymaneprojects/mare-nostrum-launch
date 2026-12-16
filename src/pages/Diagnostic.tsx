@@ -196,7 +196,7 @@ const Diagnostic = () => {
       <Header />
       <main id="contenu" className="flex-1">
 
-      <div className="min-h-[calc(100vh-80px)] flex flex-col">
+      <div className="min-h-[calc(100svh-80px)] flex flex-col">
 
         {/* ── cover ─────────────────────────────────────────── */}
         {step === -1 && (

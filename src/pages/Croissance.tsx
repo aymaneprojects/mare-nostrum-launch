@@ -377,7 +377,7 @@ const Croissance = () => {
       <main id="contenu" className="flex-1">
 
       {/* Hero Section : le fond s'estompe vers le bas au lieu de se couper net */}
-      <div className="[&_.mn-fond-heros]:[mask-image:linear-gradient(180deg,#000_45%,transparent_100%)] [&_.mn-fond-heros]:[-webkit-mask-image:linear-gradient(180deg,#000_45%,transparent_100%)]">
+      <div className="mn-fondu-heros">
       <PageHero
         eyebrow="Le Quai des Entrepreneurs · depuis Toulouse, dans tout l'espace francophone"
         title="Plongez dans Mare Nostrum"
@@ -694,7 +694,7 @@ const Croissance = () => {
           </div>
           <div className="group relative overflow-hidden rounded-[18px] border border-border" data-r="masque">
             <img src={atelierRose} alt="Atelier d'accompagnement entrepreneur Mare Nostrum à Toulouse avec experts et participants" loading="lazy" width="600" height="400" className="w-full h-[280px] md:h-[460px] object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105 motion-reduce:transition-none" />
-            <div className="absolute inset-0 flex items-end" style={{ background: "linear-gradient(180deg, transparent 40%, hsl(var(--mn-ink) / 0.92) 100%)" }}>
+            <div className="absolute inset-0 flex items-end" style={{ background: "linear-gradient(180deg, hsl(var(--mn-ink) / 0.0) 40.0%, hsl(var(--mn-ink) / 0.068) 50.0%, hsl(var(--mn-ink) / 0.239) 60.0%, hsl(var(--mn-ink) / 0.46) 70.0%, hsl(var(--mn-ink) / 0.681) 80.0%, hsl(var(--mn-ink) / 0.852) 90.0%, hsl(var(--mn-ink) / 0.92) 100.0%)" }}>
               <div className="p-6 md:p-8 text-foreground">
                 <h3 className="text-xl md:text-2xl font-bold mb-1">Ateliers thématiques</h3>
                 <p className="text-sm text-foreground/80">Workshops et masterclasses avec nos experts</p>

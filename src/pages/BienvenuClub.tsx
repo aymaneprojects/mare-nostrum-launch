@@ -77,8 +77,8 @@ const BienvenuClub = () => {
                 </p>
 
                 <figure className="mn-entree border-l-2 border-turquoise pl-6" style={{ ["--i" as string]: 3 }}>
-                  <blockquote className="text-xl md:text-2xl font-semibold leading-snug tracking-tight text-foreground">
-                    "L'entrepreneuriat est un sport d'équipe. Tu viens de choisir la bonne équipe."
+                  <blockquote className="relative text-xl md:text-2xl font-semibold leading-snug tracking-tight text-foreground">
+                    <span className="mn-guillemet-suspendu">"</span>L'entrepreneuriat est un sport d'équipe. Tu viens de choisir la bonne équipe."
                   </blockquote>
                   <figcaption className="text-sm text-foreground/60 mt-3">- L'équipe Mare Nostrum</figcaption>
                 </figure>
