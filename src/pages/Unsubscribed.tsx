@@ -79,9 +79,6 @@ const Unsubscribed = () => {
 
               {/* proof strip */}
               <div className="mn-panneau mb-6 px-6 py-5">
-                <div className="mn-eyebrow mb-3">
-                  Ce que tu rates
-                </div>
                 <div className="flex justify-around gap-2">
                   {[["12", "étapes actionnables"], ["70+", "entrepreneurs actifs"], ["100%", "gratuit"]].map(([num, label]) => (
                     <div key={label} className="flex-1">
