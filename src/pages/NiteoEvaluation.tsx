@@ -21,6 +21,7 @@ const AXES = [
 
 const TURQUOISE = "hsl(var(--mn-turquoise))";
 const INK       = "hsl(var(--mn-ink))";
+const TEXTE     = "hsl(var(--foreground))";
 const NUIT      = "hsl(var(--mn-nuit))";
 
 function StarRating({ value, onChange }: { value: number; onChange: (v: number) => void }) {
@@ -40,7 +41,7 @@ function StarRating({ value, onChange }: { value: number; onChange: (v: number) 
           <Star
             className="h-10 w-10 transition-colors duration-100"
             fill={(hover || value) >= star ? TURQUOISE : "none"}
-            stroke={(hover || value) >= star ? TURQUOISE : "hsl(224 14% 75%)"}
+            stroke={(hover || value) >= star ? TURQUOISE : "hsl(var(--mn-ivory) / 0.2)"}
             strokeWidth={1.5}
           />
         </button>
@@ -60,7 +61,7 @@ function StarDisplay({ value }: { value: number }) {
       {[1, 2, 3, 4, 5].map((star) => (
         <Star key={star} className="h-3.5 w-3.5"
           fill={value >= star ? TURQUOISE : "none"}
-          stroke={value >= star ? TURQUOISE : "hsl(224 14% 70%)"}
+          stroke={value >= star ? TURQUOISE : "hsl(var(--mn-ivory) / 0.2)"}
           strokeWidth={1.5} />
       ))}
       <span className="ml-1 text-xs font-bold tabular-nums" style={{ color: TURQUOISE }}>{value}/5</span>
@@ -75,7 +76,7 @@ function StepDots({ current }: { current: number }) {
         <div key={s} className="rounded-full transition-all duration-300"
           style={{
             width: s === current ? 20 : 8, height: 8,
-            background: s === current ? TURQUOISE : "hsl(224 14% 80%)",
+            background: s === current ? TURQUOISE : "hsl(var(--mn-ivory) / 0.2)",
           }} />
       ))}
     </div>
@@ -204,21 +205,20 @@ export default function NiteoEvaluation() {
 
       {/* ── Navbar style NiteoHeader */}
       {/* ── Navbar style NiteoHeader */}
-      <div className="sticky top-0 z-50 backdrop-blur-xl border-b border-primary-foreground/5 shadow-[var(--shadow-medium)]"
-        style={{ background: "hsl(222 44% 20%)" }}>
+      <div className="sticky top-0 z-50 backdrop-blur-xl border-b border-border bg-[hsl(var(--mn-ink)/0.72)]">
         <div className="h-16 px-4 flex items-center justify-between relative">
           <img src={logoNiteo} alt="Niteo" className="h-12" />
 
           <div className="absolute left-1/2 -translate-x-1/2">
-            <span className="text-primary-foreground/80 text-sm font-semibold">Jury</span>
+            <span className="text-foreground/80 text-sm font-semibold">Jury</span>
           </div>
 
           {nomJure ? (
             <div className="text-right">
-              <p className="text-xs font-semibold text-primary-foreground/90 truncate max-w-[110px]">
+              <p className="text-xs font-semibold text-foreground/90 truncate max-w-[110px]">
                 {nomJure.split(" ")[0]}
               </p>
-              <p className="mn-caption text-primary-foreground/70">
+              <p className="mn-caption text-foreground/70">
                 {projetsEvalues.length}/{projets.length || "?"} évalué{projetsEvalues.length !== 1 ? "s" : ""}
               </p>
             </div>
@@ -238,7 +238,7 @@ export default function NiteoEvaluation() {
           {/* ── CODE */}
           {phase === "code" && (
             <div className="bg-card border border-border rounded-2xl p-6 shadow-sm">
-              <h1 className="text-2xl font-bold mb-1" style={{ color: INK }}>
+              <h1 className="text-2xl font-bold mb-1" style={{ color: TEXTE }}>
                 Grille d'évaluation
               </h1>
               <p className="text-muted-foreground mb-7 text-sm leading-relaxed">
@@ -280,7 +280,7 @@ export default function NiteoEvaluation() {
             );
             return (
               <div className="bg-card border border-border rounded-2xl p-6 shadow-sm">
-                <h1 className="text-2xl font-bold mb-1" style={{ color: INK }}>Qui êtes-vous ?</h1>
+                <h1 className="text-2xl font-bold mb-1" style={{ color: TEXTE }}>Qui êtes-vous ?</h1>
                 <p className="text-muted-foreground mb-5 text-sm">
                   Recherchez et sélectionnez votre nom.
                 </p>
@@ -327,10 +327,10 @@ export default function NiteoEvaluation() {
                         style={{
                           height: 52,
                           borderColor: isSelected ? TURQUOISE : "hsl(var(--border))",
-                          background: isSelected ? "hsl(181 67% 54% / 0.10)" : "transparent",
+                          background: isSelected ? "hsl(var(--mn-turquoise) / 0.10)" : "transparent",
                         }}
                       >
-                        <span className="font-medium text-sm" style={{ color: isSelected ? TURQUOISE : INK }}>
+                        <span className="font-medium text-sm" style={{ color: isSelected ? TURQUOISE : TEXTE }}>
                           {j.nom}
                         </span>
                         {isSelected && (
@@ -371,7 +371,7 @@ export default function NiteoEvaluation() {
           {/* ── REGISTER */}
           {phase === "register" && (
             <div className="bg-card border border-border rounded-2xl p-6 shadow-sm">
-              <h1 className="text-2xl font-bold mb-1" style={{ color: INK }}>Vos informations</h1>
+              <h1 className="text-2xl font-bold mb-1" style={{ color: TEXTE }}>Vos informations</h1>
               <p className="text-muted-foreground mb-6 text-sm leading-relaxed">
                 Renseignez vos coordonnées - le code <strong className="font-mono">{juryCode}</strong> vous sera attribué.
               </p>
@@ -435,7 +435,7 @@ export default function NiteoEvaluation() {
               <div className="bg-card border border-border rounded-2xl px-5 py-4">
                 <div className="flex items-center justify-between">
                   <div>
-                    <h1 className="text-lg font-bold" style={{ color: INK }}>
+                    <h1 className="text-lg font-bold" style={{ color: TEXTE }}>
                       Bonjour, {nomJure.split(" ")[0]} !
                     </h1>
                     <p className="text-xs text-muted-foreground mt-0.5">
@@ -449,7 +449,7 @@ export default function NiteoEvaluation() {
                       <div className="flex gap-1">
                         {projets.map((p) => (
                           <div key={p} className="h-2 w-2 rounded-full"
-                            style={{ background: projetsEvalues.includes(p) ? TURQUOISE : "hsl(224 14% 82%)" }} />
+                            style={{ background: projetsEvalues.includes(p) ? TURQUOISE : "hsl(var(--mn-ivory) / 0.2)" }} />
                         ))}
                       </div>
                     )}
@@ -459,7 +459,7 @@ export default function NiteoEvaluation() {
 
               {/* Sélection projet */}
               <div className="bg-card border border-border rounded-2xl p-4 space-y-2">
-                <Label htmlFor="projet" className="text-sm font-semibold" style={{ color: INK }}>
+                <Label htmlFor="projet" className="text-sm font-semibold" style={{ color: TEXTE }}>
                   Projet à évaluer *
                 </Label>
                 <select id="projet" value={projet} onChange={(e) => setProjet(e.target.value)} required
@@ -482,10 +482,10 @@ export default function NiteoEvaluation() {
                     <div className="flex-1">
                       <div className="flex items-center gap-2 mb-0.5">
                         <span className="mn-caption font-bold rounded-lg px-1.5 py-0.5 tabular-nums"
-                          style={{ background: "hsl(181 67% 54% / 0.15)", color: TURQUOISE }}>
+                          style={{ background: "hsl(var(--mn-turquoise) / 0.15)", color: TURQUOISE }}>
                           {String(i + 1).padStart(2, "0")}
                         </span>
-                        <h3 className="font-semibold text-sm" style={{ color: INK }}>{axe.label}</h3>
+                        <h3 className="font-semibold text-sm" style={{ color: TEXTE }}>{axe.label}</h3>
                       </div>
                       <p className="text-xs text-muted-foreground leading-snug">{axe.desc}</p>
                     </div>
@@ -543,14 +543,14 @@ export default function NiteoEvaluation() {
                     <div className="flex gap-1 flex-wrap justify-end shrink-0" style={{ maxWidth: 96 }}>
                       {AXES.map((a) => (
                         <div key={a.key} className="h-1.5 w-1.5 rounded-full transition-colors duration-200"
-                          style={{ background: (notes[a.key] ?? 0) > 0 ? TURQUOISE : "hsl(224 14% 82%)" }} />
+                          style={{ background: (notes[a.key] ?? 0) > 0 ? TURQUOISE : "hsl(var(--mn-ivory) / 0.2)" }} />
                       ))}
                     </div>
                   </div>
 
                   {/* Ligne 2 : recontact */}
                   <div className="flex items-center gap-2 border-t border-border pt-2.5">
-                    <p className="text-xs font-medium leading-snug min-w-0 flex-1" style={{ color: INK }}>
+                    <p className="text-xs font-medium leading-snug min-w-0 flex-1" style={{ color: TEXTE }}>
                       Souhaitez-vous être recontacté(e) par ce candidat ?
                     </p>
                     <div className="flex gap-1.5 shrink-0">
@@ -564,7 +564,7 @@ export default function NiteoEvaluation() {
                             width: 52,
                             flexShrink: 0,
                             borderColor: accepteRecontact === val ? TURQUOISE : "hsl(var(--border))",
-                            background: accepteRecontact === val ? "hsl(181 67% 54% / 0.12)" : "transparent",
+                            background: accepteRecontact === val ? "hsl(var(--mn-turquoise) / 0.12)" : "transparent",
                             color: accepteRecontact === val ? TURQUOISE : "hsl(var(--muted-foreground))",
                           }}
                         >
@@ -603,14 +603,14 @@ export default function NiteoEvaluation() {
             <div className="space-y-3">
               <div className="bg-card border border-border rounded-2xl p-5 shadow-sm">
                 <div className="mn-eyebrow-turquoise mb-2 text-xs">Récapitulatif</div>
-                <h2 className="font-editorial italic mb-1" style={{ color: INK }}>Êtes-vous sûr(e) ?</h2>
+                <h2 className="mn-titre-carte mb-1" style={{ color: TEXTE }}>Êtes-vous sûr(e) ?</h2>
                 <p className="text-muted-foreground text-sm leading-relaxed">
                   Une fois envoyées, les notes ne peuvent plus être modifiées.
                 </p>
                 <div className="mt-4 flex flex-wrap gap-4">
                   <div>
                     <p className="text-xs text-muted-foreground">Projet</p>
-                    <p className="font-semibold text-sm" style={{ color: INK }}>{projet}</p>
+                    <p className="font-semibold text-sm" style={{ color: TEXTE }}>{projet}</p>
                   </div>
                   <div>
                     <p className="text-xs text-muted-foreground">Note totale</p>
@@ -618,7 +618,7 @@ export default function NiteoEvaluation() {
                   </div>
                   <div>
                     <p className="text-xs text-muted-foreground">Recontact candidat</p>
-                    <p className="font-semibold text-sm" style={{ color: accepteRecontact ? TURQUOISE : INK }}>
+                    <p className="font-semibold text-sm" style={{ color: accepteRecontact ? TURQUOISE : TEXTE }}>
                       {accepteRecontact ? "Oui" : "Non"}
                     </p>
                   </div>
@@ -628,7 +628,7 @@ export default function NiteoEvaluation() {
               {AXES.map((axe) => (
                 <div key={axe.key} className="bg-card border border-border rounded-2xl px-4 py-3">
                   <div className="flex items-center justify-between gap-2 mb-1">
-                    <p className="font-semibold text-sm truncate flex-1" style={{ color: INK }}>{axe.label}</p>
+                    <p className="font-semibold text-sm truncate flex-1" style={{ color: TEXTE }}>{axe.label}</p>
                     <StarDisplay value={notes[axe.key] ?? 0} />
                   </div>
                   {comments[axe.key]?.positif && (
@@ -663,10 +663,10 @@ export default function NiteoEvaluation() {
             <div className="space-y-4">
               <div className="bg-card border border-border rounded-2xl p-6 shadow-sm text-center">
                 <div className="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4"
-                  style={{ background: "hsl(181 67% 54% / 0.12)" }}>
+                  style={{ background: "hsl(var(--mn-turquoise) / 0.12)" }}>
                   <CheckCircle2 className="h-8 w-8" style={{ color: TURQUOISE }} />
                 </div>
-                <h2 className="font-editorial italic mb-1" style={{ color: INK }}>Évaluation envoyée !</h2>
+                <h2 className="mn-titre-carte mb-1" style={{ color: TEXTE }}>Évaluation envoyée !</h2>
                 <p className="text-muted-foreground text-sm">
                   <strong>« {lastProjet} »</strong> bien transmis. Merci {nomJure.split(" ")[0]} !
                 </p>
@@ -674,7 +674,7 @@ export default function NiteoEvaluation() {
 
               {projetsRestants.length > 0 ? (
                 <div className="bg-card border border-border rounded-2xl p-5 shadow-sm">
-                  <h3 className="font-semibold mb-1" style={{ color: INK }}>
+                  <h3 className="font-semibold mb-1" style={{ color: TEXTE }}>
                     Projets restants à évaluer
                   </h3>
                   <p className="text-sm text-muted-foreground mb-4">
@@ -694,7 +694,7 @@ export default function NiteoEvaluation() {
               ) : (
                 <div className="bg-card border border-border rounded-2xl p-8 text-center shadow-sm">
                   <div className="text-4xl mb-4">🎉</div>
-                  <h3 className="font-bold text-lg mb-2" style={{ color: INK }}>
+                  <h3 className="font-bold text-lg mb-2" style={{ color: TEXTE }}>
                     Tous les projets évalués !
                   </h3>
                   <p className="text-sm text-muted-foreground leading-relaxed">

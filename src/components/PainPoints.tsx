@@ -29,76 +29,55 @@ function ClubCounter() {
   if (count === null) return null;
 
   return (
-    <p className="mt-4 text-sm font-medium text-accent">
+    <p className="mt-6 md:mt-0 md:text-right text-sm font-medium text-accent md:max-w-[220px] flex-none">
       Aujourd'hui, le Club compte <span className="text-lg font-bold tabular-nums">{displayed}</span> entrepreneur{displayed > 1 ? "s" : ""} actif{displayed > 1 ? "s" : ""}
     </p>
   );
 }
 
-/** Diagnostic (ce qui freine les entrepreneurs), partagé entre /club et l'accueil. Texte inchangé. */
+/** Diagnostic (ce qui freine les entrepreneurs), partagé entre /club et l'accueil. Texte inchangé.
+ *  Mise en scène façon Linear : titre à gauche, quatre cases séparées par des filets,
+ *  puis la réponse dans un panneau à bordure vivante. */
+const FREINS = [
+  { Icon: Clock, ton: "turquoise", titre: "Tu manques de temps", texte: "Ton agenda ne reflète plus tes vrais objectifs ? Tu travailles 60 heures par semaine, mais ton chiffre d'affaires ne bouge pas ? Tu sens que ton énergie ne se transforme pas en résultats concrets ?" },
+  { Icon: Brain, ton: "ocre", titre: "Tu décides seul(e)", texte: "Tu prends toutes les décisions stratégiques seul(e) ? Tu doutes, tu tournes en rond, tu n'as personne pour challenger ou clarifier tes choix stratégiques ? Tu es en stress permanent ?" },
+  { Icon: Target, ton: "turquoise", titre: "Tu ne sais plus par quoi commencer", texte: "Ton offre manque de structure, ta prospection stagne ? Tu as du mal à prioriser tes actions ? Tu confonds urgence et importance ?" },
+  { Icon: Flame, ton: "ocre", titre: "Tu t'épuises sans résultat", texte: "Tu n'as pas le temps de faire de la veille ou du réseau ? Chaque journée se termine avec la sensation de n'avoir rien fait d'utile ?" },
+];
+
 const PainPoints = () => (
-      <section className="py-12 md:py-24 bg-background" aria-label="Problèmes courants des entrepreneurs">
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto">
-            <div className="mn-eyebrow-turquoise text-center mb-3">Le diagnostic</div>
-            <h2 className="font-editorial italic font-semibold text-center mb-8 md:mb-12 text-foreground">
-              Ce qui freine 90% des entrepreneurs (et comment en sortir)
-            </h2>
+  <section className="mn-section" aria-label="Problèmes courants des entrepreneurs">
+    <div className="mn-cadre">
+      <div className="mn-eyebrow-turquoise mb-4" data-r>Le diagnostic</div>
+      <h2 className="mn-titre-section text-foreground max-w-4xl mb-12 md:mb-16" data-r>
+        Ce qui freine 90% des entrepreneurs (et comment en sortir)
+      </h2>
 
-            <div className="grid md:grid-cols-2 gap-6 md:gap-8 mb-10">
-              <div className="bg-card border border-border rounded-sm p-6 hover-lift hover:border-accent/40">
-                <div className="bg-destructive/10 w-12 h-12 shape-hex flex items-center justify-center mb-4">
-                  <Clock className="h-6 w-6 text-destructive" />
-                </div>
-                <h3 className="font-semibold mb-3 text-foreground">Tu manques de temps</h3>
-                <p className="text-sm text-muted-foreground">
-                  Ton agenda ne reflète plus tes vrais objectifs ? Tu travailles 60 heures par semaine, mais ton chiffre d'affaires ne bouge pas ? Tu sens que ton énergie ne se transforme pas en résultats concrets ?
-                </p>
-              </div>
-
-              <div className="bg-card border border-border rounded-sm p-6 hover-lift hover:border-accent/40">
-                <div className="bg-destructive/10 w-12 h-12 shape-hex flex items-center justify-center mb-4">
-                  <Brain className="h-6 w-6 text-destructive" />
-                </div>
-                <h3 className="font-semibold mb-3 text-foreground">Tu décides seul(e)</h3>
-                <p className="text-sm text-muted-foreground">
-                  Tu prends toutes les décisions stratégiques seul(e) ? Tu doutes, tu tournes en rond, tu n'as personne pour challenger ou clarifier tes choix stratégiques ? Tu es en stress permanent ?
-                </p>
-              </div>
-
-              <div className="bg-card border border-border rounded-sm p-6 hover-lift hover:border-accent/40">
-                <div className="bg-destructive/10 w-12 h-12 shape-hex flex items-center justify-center mb-4">
-                  <Target className="h-6 w-6 text-destructive" />
-                </div>
-                <h3 className="font-semibold mb-3 text-foreground">Tu ne sais plus par quoi commencer</h3>
-                <p className="text-sm text-muted-foreground">
-                  Ton offre manque de structure, ta prospection stagne ? Tu as du mal à prioriser tes actions ? Tu confonds urgence et importance ?
-                </p>
-              </div>
-
-              <div className="bg-card border border-border rounded-sm p-6 hover-lift hover:border-accent/40">
-                <div className="bg-destructive/10 w-12 h-12 shape-hex flex items-center justify-center mb-4">
-                  <Flame className="h-6 w-6 text-destructive" />
-                </div>
-                <h3 className="font-semibold mb-3 text-foreground">Tu t'épuises sans résultat</h3>
-                <p className="text-sm text-muted-foreground">
-                  Tu n'as pas le temps de faire de la veille ou du réseau ? Chaque journée se termine avec la sensation de n'avoir rien fait d'utile ?
-                </p>
-              </div>
-            </div>
-
-            <div className="text-center mn-card mn-card-left shadow-soft p-6 md:p-8">
-              <p className="text-lg md:text-xl text-foreground font-semibold">
-                Bonne nouvelle : tu n'es pas seul.
-              </p>
-              <p className="text-muted-foreground mt-2">
-                Le Club Mare Nostrum est là pour t'aider à passer TES caps et à renforcer la performance de ton modèle économique.
-              </p>
-              <ClubCounter />
-            </div>
+      <div className="mn-grille-filets md:grid-cols-2">
+        {FREINS.map(({ Icon, ton, titre, texte }) => (
+          <div key={titre} className="mn-spot group p-7 md:p-10" data-r>
+            <span className={`mb-8 flex h-11 w-11 items-center justify-center rounded-xl ${ton === "ocre" ? "bg-ocre/15 text-ocre ring-ocre/30" : "bg-turquoise/10 text-turquoise ring-turquoise/25"} ring-1 transition-transform duration-300 group-hover:-rotate-6 motion-reduce:transition-none`}>
+              <Icon className="h-5 w-5" aria-hidden="true" />
+            </span>
+            <h3 className="mn-titre-carte mb-3 text-foreground">{titre}</h3>
+            <p className="text-[15px] leading-relaxed text-muted-foreground">{texte}</p>
           </div>
+        ))}
+      </div>
+
+      <div className="mn-bord-vivant mt-6 rounded-[20px] p-8 md:p-12 md:flex md:items-center md:justify-between md:gap-12" data-r>
+        <div>
+          <p className="mn-titre-carte text-foreground">
+            Bonne nouvelle : tu n'es pas seul.
+          </p>
+          <p className="text-muted-foreground mt-2 max-w-2xl">
+            Le Club Mare Nostrum est là pour t'aider à passer TES caps et à renforcer la performance de ton modèle économique.
+          </p>
         </div>
-      </section>
+        <ClubCounter />
+      </div>
+    </div>
+  </section>
 );
 
 export default PainPoints;

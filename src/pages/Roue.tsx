@@ -570,7 +570,7 @@ const Roue = () => {
           />
           <h1
             className={cn(
-              "font-editorial italic font-medium text-primary-foreground",
+              "font-semibold tracking-tight text-primary-foreground",
               presentation && "text-[clamp(1.6rem,4.2vh,3.4rem)] leading-tight",
             )}
             style={{ textWrap: "balance" } as React.CSSProperties}>
@@ -642,7 +642,7 @@ const Roue = () => {
                             x={C + R - 22}
                             y={C + 9}
                             textAnchor="end"
-                            style={{ fill: lot.texte, fontFamily: "'DM Sans', sans-serif", fontWeight: 700, fontSize: 28 }}
+                            style={{ fill: lot.texte, fontFamily: "'Ubuntu', sans-serif", fontWeight: 700, fontSize: 28 }}
                           >
                             {vide ? "Épuisé" : lot.roue}
                           </text>
@@ -858,7 +858,7 @@ const Roue = () => {
               /* ── Fin de parcours (ou parcours déjà terminé) ── */
               <>
                 <p className="mn-eyebrow-turquoise mb-3">{resultat.deja ? "Déjà joué" : "Merci"}</p>
-                <h2 id="titre-gain" className="font-editorial italic mb-3" style={{ textWrap: "balance" } as React.CSSProperties}>
+                <h2 id="titre-gain" className="font-semibold tracking-tight mb-3" style={{ textWrap: "balance" } as React.CSSProperties}>
                   {resultat.decision === "refusé"
                     ? "C'est noté, merci d'avoir joué !"
                     : resultat.decision === "accepté"
@@ -884,7 +884,7 @@ const Roue = () => {
               resultat.lot && (
                 <>
                   <p className="mn-eyebrow-turquoise mb-3">Félicitations</p>
-                  <h2 id="titre-gain" className="font-editorial italic mb-2" style={{ textWrap: "balance" } as React.CSSProperties}>
+                  <h2 id="titre-gain" className="font-semibold tracking-tight mb-2" style={{ textWrap: "balance" } as React.CSSProperties}>
                     {resultat.lot.titre}
                   </h2>
                   <p className="text-muted-foreground">{resultat.lot.detail}</p>

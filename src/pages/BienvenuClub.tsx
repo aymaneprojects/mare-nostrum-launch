@@ -1,4 +1,3 @@
-import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { CheckCircle2, ArrowRight, Mail, Users, Calendar, BookOpen, Sparkles, Download, MessageSquare } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -29,13 +28,7 @@ const steps = [
 ];
 
 const BienvenuClub = () => {
-  const [visible, setVisible] = useState(false);
   const isFree = useSearchParams()[0].get("offre") === "freemium";
-
-  useEffect(() => {
-    const t = setTimeout(() => setVisible(true), 80);
-    return () => clearTimeout(t);
-  }, []);
 
   return (
     <>
@@ -44,152 +37,143 @@ const BienvenuClub = () => {
         description="Félicitations, tu fais partie du Club Mare Nostrum."
         noindex={true}
       />
-      <div className="min-h-dvh flex flex-col bg-background">
+      <div className="min-h-dvh flex flex-col">
         <Header />
 
-        <main id="contenu" className="flex-1 flex flex-col items-center px-4 py-16 md:py-24">
+        <main id="contenu" className="flex-1">
 
-          {/* ── Hero ─────────────────────────────────────────── */}
-          <div
-            className={`text-center max-w-xl mx-auto transition-all duration-700 ease-out ${
-              visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
-            }`}
-          >
-            <div className="flex items-center justify-center mb-6">
-              <div className="relative">
-                <div className="w-20 h-20 rounded-full bg-accent/15 flex items-center justify-center">
-                  <CheckCircle2 className="h-10 w-10 text-accent" strokeWidth={1.8} />
-                </div>
-                <Sparkles className="absolute -top-1 -right-1 h-5 w-5 text-accent animate-pulse" />
-              </div>
+          {/* ── Hero : faisceaux, coche, citation ─────────────── */}
+          <section className="relative overflow-hidden -mt-24 md:-mt-28 pt-24 md:pt-28">
+            <div className="mn-fond-heros" aria-hidden="true">
+              <span className="mn-faisceau" style={{ left: "15%" }} />
+              <span className="mn-faisceau" style={{ left: "55%" }} />
             </div>
-
-            {!isFree && (
-              <p className="text-sm font-semibold text-primary mb-3">
-                Paiement confirmé
-              </p>
-            )}
-
-            <h1 className="font-editorial italic text-4xl md:text-5xl text-primary mb-4 leading-tight">
-              Bienvenue au Club<br />Mare Nostrum
-            </h1>
-
-            <p className="text-muted-foreground text-base md:text-lg leading-relaxed mb-8">
-              Nous sommes ravis de vous compter parmi nos abonnés.
-              Voici vos prochaines étapes pour intégrer la communauté.
-            </p>
-
-            <div className="bg-primary/5 border border-primary/15 rounded-sm px-6 py-5 mb-10 text-left">
-              <p className="font-editorial italic text-xl text-primary leading-snug">
-                "L'entrepreneuriat est un sport d'équipe. Tu viens de choisir la bonne équipe."
-              </p>
-              <p className="text-sm text-muted-foreground mt-2">- L'équipe Mare Nostrum</p>
-            </div>
-          </div>
-
-          {/* ── Étapes ───────────────────────────────────────── */}
-          <div
-            className={`w-full max-w-2xl mx-auto transition-all duration-700 delay-200 ease-out ${
-              visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
-            }`}
-          >
-            <h2 className="text-center text-sm font-semibold text-muted-foreground mb-6">
-              Par où commencer
-            </h2>
-
-            <div className="grid gap-4 md:grid-cols-3 mb-10">
-              {steps.map(({ icon: Icon, title, desc }, i) => (
-                <div
-                  key={i}
-                  className="mn-card p-5 flex flex-col gap-3"
-                >
-                  <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
-                    <Icon className="h-5 w-5 text-primary" />
+            <div className="mn-cadre relative z-10 pt-16 pb-12 md:pt-28 md:pb-16">
+              <div className="max-w-3xl">
+                <div className="mn-entree mb-8 flex items-center gap-4" style={{ ["--i" as string]: 0 }}>
+                  <div className="relative">
+                    <div className="flex h-16 w-16 items-center justify-center rounded-full bg-turquoise/15 ring-1 ring-turquoise/30">
+                      <CheckCircle2 className="h-8 w-8 text-turquoise" strokeWidth={1.8} aria-hidden="true" />
+                    </div>
+                    <Sparkles className="absolute -top-1 -right-1 h-5 w-5 text-turquoise animate-pulse motion-reduce:animate-none" aria-hidden="true" />
                   </div>
-                  <div>
-                    <p className="font-semibold text-sm text-foreground mb-1">
-                      <span className="text-muted-foreground mr-1.5">0{i + 1}.</span>
-                      {title}
+                  {!isFree && (
+                    <p className="mn-annonce">
+                      Paiement confirmé
                     </p>
-                    <p className="text-sm text-muted-foreground leading-relaxed">{desc}</p>
-                  </div>
+                  )}
                 </div>
-              ))}
+
+                <h1 className="mn-titre-heros text-foreground mb-6 md:mb-8 mn-entree" style={{ ["--i" as string]: 1 }}>
+                  Bienvenue au Club<br /><span className="text-turquoise">Mare Nostrum</span>
+                </h1>
+
+                <p className="mn-chapo mn-entree mb-10" style={{ ["--i" as string]: 2 }}>
+                  Nous sommes ravis de vous compter parmi nos abonnés.
+                  Voici vos prochaines étapes pour intégrer la communauté.
+                </p>
+
+                <figure className="mn-entree border-l-2 border-turquoise pl-6" style={{ ["--i" as string]: 3 }}>
+                  <blockquote className="text-xl md:text-2xl font-semibold leading-snug tracking-tight text-foreground">
+                    "L'entrepreneuriat est un sport d'équipe. Tu viens de choisir la bonne équipe."
+                  </blockquote>
+                  <figcaption className="text-sm text-foreground/60 mt-3">- L'équipe Mare Nostrum</figcaption>
+                </figure>
+              </div>
             </div>
-          </div>
+          </section>
 
-          {/* ── CTAs principaux ───────────────────────────────── */}
-          <div
-            className={`w-full max-w-2xl mx-auto transition-all duration-700 delay-300 ease-out ${
-              visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
-            }`}
-          >
-            {/* Slack - CTA principal */}
-            <a
-              href={SLACK_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex items-center gap-4 w-full bg-primary text-primary-foreground rounded-sm px-6 py-5 mb-4 hover:bg-primary/90 transition-colors"
-            >
-              <div className="w-12 h-12 rounded-full bg-primary-foreground/10 flex items-center justify-center flex-shrink-0">
-                <MessageSquare className="h-6 w-6" />
-              </div>
-              <div className="flex-1 text-left">
-                <p className="font-semibold text-base">Rejoindre l'espace digital du Club</p>
-                <p className="text-sm text-primary-foreground/70 mt-0.5">Commence à échanger avec la communauté sur Slack</p>
-              </div>
-              <ArrowRight className="h-5 w-5 opacity-70 group-hover:translate-x-1 transition-transform" />
-            </a>
+          {/* ── Étapes : grille à filets, numéros ─────────────── */}
+          <section className="mn-section-serree">
+            <div className="mn-cadre">
+              <h2 className="mn-eyebrow-turquoise mb-6" data-r>
+                Par où commencer
+              </h2>
+              <ol className="mn-grille-filets md:grid-cols-3 mb-14">
+                {steps.map(({ icon: Icon, title, desc }, i) => (
+                  <li key={i} className="mn-spot group flex flex-col gap-5 p-6 md:p-8" data-r>
+                    <div className="flex items-center justify-between">
+                      <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-turquoise/10 text-turquoise ring-1 ring-turquoise/25 transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none">
+                        <Icon className="h-6 w-6" aria-hidden="true" />
+                      </span>
+                      <span className="text-sm font-bold text-foreground/65" aria-hidden="true">0{i + 1}</span>
+                    </div>
+                    <div>
+                      <p className="text-lg font-bold text-foreground mb-2">
+                        <span className="sr-only">0{i + 1}. </span>
+                        {title}
+                      </p>
+                      <p className="text-foreground/70 leading-relaxed">{desc}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
 
-            {/* Kit de bienvenue */}
-            <a
-              href={KIT_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex items-center gap-4 w-full mn-card px-6 py-5 mb-8 hover:border-primary/40 hover:bg-primary/5 transition-all"
-            >
-              <div className="w-12 h-12 rounded-full bg-muted flex items-center justify-center flex-shrink-0">
-                <Download className="h-6 w-6 text-primary" />
-              </div>
-              <div className="flex-1 text-left">
-                <p className="font-semibold text-base text-foreground">Télécharger le kit de bienvenue</p>
-                <p className="text-sm text-muted-foreground mt-0.5">Guide pratique : fonctionnement du Club, espace digital, rendez-vous</p>
-              </div>
-              <ArrowRight className="h-5 w-5 text-muted-foreground opacity-70 group-hover:translate-x-1 transition-transform" />
-            </a>
+              {/* ── CTAs principaux ─────────────────────────────── */}
+              <div className="grid gap-4 md:grid-cols-2">
+                <a
+                  href={SLACK_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mn-bento mn-spot group flex items-center gap-4 p-6 md:p-8 !border-turquoise/40"
+                  data-r
+                >
+                  <span className="flex h-12 w-12 flex-none items-center justify-center rounded-xl bg-turquoise text-nuit">
+                    <MessageSquare className="h-6 w-6" aria-hidden="true" />
+                  </span>
+                  <span className="flex-1 text-left">
+                    <span className="block font-bold text-lg text-foreground">Rejoindre l'espace digital du Club</span>
+                    <span className="block text-sm text-foreground/70 mt-0.5">Commence à échanger avec la communauté sur Slack</span>
+                  </span>
+                  <span className="mn-fleche-ronde" aria-hidden="true"><ArrowRight className="h-4 w-4" /></span>
+                </a>
 
-            {/* Secondaires */}
-            <div className="mn-cta-row mn-cta-row--center">
-              <Button asChild variant="outline" size="default" className="w-full sm:w-auto">
-                <Link to="/blog">
-                  <BookOpen className="mr-2 h-4 w-4" />
-                  Explorer le blog
-                </Link>
-              </Button>
-              <Button asChild variant="ghost" size="default" className="w-full sm:w-auto text-muted-foreground">
-                <Link to="/contact">
-                  Une question ? Contactez-nous
-                  <ArrowRight className="ml-2 h-4 w-4" />
-                </Link>
-              </Button>
+                <a
+                  href={KIT_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mn-bento mn-spot group flex items-center gap-4 p-6 md:p-8"
+                  data-r
+                >
+                  <span className="flex h-12 w-12 flex-none items-center justify-center rounded-xl bg-turquoise/10 text-turquoise ring-1 ring-turquoise/25">
+                    <Download className="h-6 w-6" aria-hidden="true" />
+                  </span>
+                  <span className="flex-1 text-left">
+                    <span className="block font-bold text-lg text-foreground">Télécharger le kit de bienvenue</span>
+                    <span className="block text-sm text-foreground/70 mt-0.5">Guide pratique : fonctionnement du Club, espace digital, rendez-vous</span>
+                  </span>
+                  <span className="mn-fleche-ronde" aria-hidden="true"><ArrowRight className="h-4 w-4" /></span>
+                </a>
+              </div>
+
+              {/* Secondaires */}
+              <div className="mn-cta-row mt-8" data-r>
+                <Button asChild variant="verre" size="lg" className="w-full sm:w-auto">
+                  <Link to="/blog">
+                    <BookOpen aria-hidden="true" />
+                    Explorer le blog
+                  </Link>
+                </Button>
+                <Button asChild variant="verre" size="lg" className="w-full sm:w-auto">
+                  <Link to="/contact">
+                    Une question ? Contactez-nous
+                    <ArrowRight aria-hidden="true" />
+                  </Link>
+                </Button>
+              </div>
+
+              {/* Note équipe */}
+              <div className="mt-16 flex flex-col gap-6 border-t border-border pt-10 md:flex-row md:items-center md:justify-between" data-r>
+                <p className="max-w-xl text-foreground/70 leading-relaxed">
+                  N'hésitez pas à nous solliciter via la messagerie interne pour toute question.<br />
+                  Au plaisir de vous retrouver très bientôt - <strong className="text-foreground">L'équipe Mare Nostrum</strong>
+                </p>
+                <span className="flex h-14 w-fit items-center rounded-xl bg-ivory px-4">
+                  <img src={logo} alt="Mare Nostrum" className="h-8" />
+                </span>
+              </div>
             </div>
-          </div>
-
-          {/* Note équipe */}
-          <div
-            className={`mt-12 max-w-md mx-auto text-center transition-all duration-700 delay-500 ease-out ${
-              visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
-            }`}
-          >
-            <p className="text-sm text-muted-foreground leading-relaxed">
-              N'hésitez pas à nous solliciter via la messagerie interne pour toute question.<br />
-              Au plaisir de vous retrouver très bientôt - <strong>L'équipe Mare Nostrum</strong>
-            </p>
-          </div>
-
-          <div className="mt-12 opacity-30">
-            <img src={logo} alt="Mare Nostrum" className="h-8 mx-auto" />
-          </div>
+          </section>
         </main>
 
         <Footer />

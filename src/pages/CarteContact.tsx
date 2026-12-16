@@ -79,33 +79,32 @@ const CarteContact = () => {
           le QR code doit voir la carte de visite, rien d'autre. */}
       <main className="flex-1">
         {/* Bandeau sombre - pattern hero du design system */}
-        <section
-          className="relative overflow-hidden pt-10 pb-24 md:pt-14 md:pb-28"
-          style={{ background: "linear-gradient(135deg, hsl(222 44% 25%) 0%, hsl(228 56% 13%) 100%)" }}
-        >
-          <div className="absolute inset-0 pointer-events-none" style={{ backgroundImage: "repeating-linear-gradient(135deg, transparent 0 22px, hsl(181 67% 54% / 0.055) 22px 23px)" }} />
-          <div className="absolute inset-0 pointer-events-none" style={{ background: "radial-gradient(ellipse at 22% 18%, hsl(181 67% 54% / 0.18) 0%, transparent 52%), radial-gradient(ellipse at 80% 85%, hsl(228 56% 8% / 0.65) 0%, transparent 55%)" }} />
+        <section className="relative overflow-hidden pt-10 pb-24 md:pt-14 md:pb-28">
+          <div className="mn-fond-heros" aria-hidden="true">
+            <span className="mn-faisceau" style={{ left: "20%" }} />
+            <span className="mn-faisceau" style={{ left: "65%" }} />
+          </div>
 
-          <div className="container mx-auto px-4 relative z-10 text-center">
-            <Link to="/equipe" className="inline-flex items-center gap-1.5 text-xs text-primary-foreground/60 hover:text-primary-foreground transition-colors mb-6">
+          <div className="mn-cadre relative z-10 text-center">
+            <Link to="/equipe" className="inline-flex items-center gap-1.5 min-h-11 text-sm text-foreground/60 hover:text-turquoise transition-colors mb-4 mn-entree">
               <ArrowLeft className="h-3.5 w-3.5" />
               Toute l'équipe
             </Link>
 
-            <Avatar className="w-28 h-28 md:w-36 md:h-36 mx-auto ring-4 ring-accent/70 shadow-[var(--shadow-medium)]">
+            <Avatar className="mn-entree w-28 h-28 md:w-36 md:h-36 mx-auto ring-2 ring-turquoise shadow-[0_0_60px_-10px_hsl(var(--mn-turquoise)/0.5)]" style={{ ["--i" as string]: 1 }}>
               {portrait && <AvatarImage src={portrait} alt={name} className="object-cover" />}
               <AvatarFallback className="text-2xl md:text-3xl bg-primary text-primary-foreground">{initials(member)}</AvatarFallback>
             </Avatar>
 
-            <div className="mn-eyebrow-light mt-6 mb-2">Mare Nostrum</div>
+            <div className="mn-eyebrow-turquoise mn-entree mt-6 mb-2" style={{ ["--i" as string]: 2 }}>Mare Nostrum</div>
             <h1
-              className="font-editorial italic text-3xl md:text-5xl font-semibold text-primary-foreground leading-[1.05]"
-              style={{ letterSpacing: "-0.02em", textWrap: "balance" } as React.CSSProperties}
+              className="mn-titre-heros mn-entree !text-[clamp(34px,20px+3vw,56px)] text-foreground"
+              style={{ ["--i" as string]: 3, textWrap: "balance" } as React.CSSProperties}
             >
               {name}
             </h1>
-            <p className="text-base md:text-lg text-primary-foreground/80 mt-3">{member.titre}</p>
-            <p className="inline-flex items-center gap-1.5 text-sm text-primary-foreground/60 mt-2">
+            <p className="text-base md:text-lg text-foreground/80 mt-3">{member.titre}</p>
+            <p className="inline-flex items-center gap-1.5 text-sm text-foreground/60 mt-2">
               <MapPin className="h-3.5 w-3.5" />
               {member.bureau}
             </p>
@@ -113,8 +112,8 @@ const CarteContact = () => {
         </section>
 
         {/* Carte - chevauche le bandeau */}
-        <section className="container mx-auto px-4 -mt-14 md:-mt-16 relative z-10 pb-16 md:pb-24">
-          <div className="max-w-lg mx-auto bg-card border border-border rounded-lg shadow-[var(--shadow-medium)] p-5 md:p-7 space-y-6">
+        <section className="mn-cadre -mt-14 md:-mt-16 relative z-10 pb-16 md:pb-24">
+          <div className="max-w-lg mx-auto mn-panneau mn-bord-vivant backdrop-blur-xl p-5 md:p-7 space-y-6">
             <div>
               {/* Pas d'attribut download : iOS ouvre alors la fiche contact directement. */}
               <Button asChild size="lg" className="w-full">
@@ -131,7 +130,7 @@ const CarteContact = () => {
             {quickActions.length > 0 && (
               <div className={`grid gap-2 ${quickActions.length >= 4 ? "grid-cols-4" : quickActions.length === 3 ? "grid-cols-3" : "grid-cols-2"}`}>
                 {quickActions.map(({ label, Icon, href, external }) => (
-                  <Button key={label} asChild variant="outline" className="h-auto py-3 flex-col gap-1.5">
+                  <Button key={label} asChild variant="verre" className="h-auto min-h-16 py-3 flex-col gap-1.5">
                     <a href={href} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})} aria-label={`${label} ${name}${external ? " (nouvel onglet)" : ""}`}>
                       <Icon className="h-5 w-5" />
                       <span className="text-xs">{label}</span>
@@ -145,19 +144,19 @@ const CarteContact = () => {
               {member.telephone && (
                 <div className="flex items-start gap-3 py-3">
                   <dt className="w-24 shrink-0 text-muted-foreground">Mobile</dt>
-                  <dd><a href={telHref(member.telephone)} className="text-foreground hover:text-primary transition-colors">{formatPhone(member.telephone)}</a></dd>
+                  <dd><a href={telHref(member.telephone)} className="text-foreground hover:text-turquoise transition-colors">{formatPhone(member.telephone)}</a></dd>
                 </div>
               )}
               {member.email && (
                 <div className="flex items-start gap-3 py-3">
                   <dt className="w-24 shrink-0 text-muted-foreground">E-mail</dt>
-                  <dd className="break-all"><a href={`mailto:${member.email}`} className="text-foreground hover:text-primary transition-colors">{member.email}</a></dd>
+                  <dd className="break-all"><a href={`mailto:${member.email}`} className="text-foreground hover:text-turquoise transition-colors">{member.email}</a></dd>
                 </div>
               )}
               {member.linkedin && (
                 <div className="flex items-start gap-3 py-3">
                   <dt className="w-24 shrink-0 text-muted-foreground">LinkedIn</dt>
-                  <dd className="break-all"><a href={member.linkedin} target="_blank" rel="noopener noreferrer" className="text-foreground hover:text-primary transition-colors">{member.linkedin.replace(/^https?:\/\/(www\.)?/, "")}<span className="sr-only"> (nouvel onglet)</span></a></dd>
+                  <dd className="break-all"><a href={member.linkedin} target="_blank" rel="noopener noreferrer" className="text-foreground hover:text-turquoise transition-colors">{member.linkedin.replace(/^https?:\/\/(www\.)?/, "")}<span className="sr-only"> (nouvel onglet)</span></a></dd>
                 </div>
               )}
               <div className="flex items-start gap-3 py-3">
@@ -166,37 +165,37 @@ const CarteContact = () => {
               </div>
               <div className="flex items-start gap-3 py-3">
                 <dt className="w-24 shrink-0 text-muted-foreground">Site</dt>
-                <dd><a href={SITE_URL} className="inline-flex items-center gap-1.5 text-foreground hover:text-primary transition-colors"><Globe className="h-3.5 w-3.5" />marenostrum.tech</a></dd>
+                <dd><a href={SITE_URL} className="inline-flex items-center gap-1.5 text-foreground hover:text-turquoise transition-colors"><Globe className="h-3.5 w-3.5" />marenostrum.tech</a></dd>
               </div>
             </dl>
 
             {member.bio && <p className="text-sm text-muted-foreground leading-relaxed">{member.bio}</p>}
 
-            <Button variant="outline" className="w-full" onClick={share}>
+            <Button variant="verre" className="w-full" onClick={share}>
               <Share2 className="mr-2 h-4 w-4" />
               Partager cette fiche
             </Button>
           </div>
 
           {/* QR - à montrer sur son propre écran ou à imprimer */}
-          <div className="max-w-lg mx-auto mt-6 bg-card border border-border rounded-lg p-5 md:p-7 text-center">
+          <div className="max-w-lg mx-auto mt-6 mn-panneau p-5 md:p-7 text-center">
             <div className="mn-eyebrow mb-4">Mon QR code</div>
             <img
               src={qrPath(member)}
               alt={`QR code vers la fiche contact de ${name}`}
               width={200}
               height={200}
-              className="mx-auto rounded-sm"
+              className="mx-auto rounded-xl bg-ivory p-3"
             />
             <p className="text-sm text-muted-foreground mt-4">
               À scanner avec l'appareil photo du téléphone : la fiche s'ouvre, le contact s'enregistre.
             </p>
             <p className="font-mono text-sm text-foreground mt-2 break-all">{url.replace(/^https?:\/\/(www\.)?/, "")}</p>
             <div className="flex flex-col sm:flex-row gap-2 justify-center mt-4">
-              <Button asChild variant="outline" size="sm">
+              <Button asChild variant="verre" size="sm">
                 <a href={qrPath(member, "png")} download={`qr-${member.slug}.png`}>Télécharger en PNG</a>
               </Button>
-              <Button asChild variant="outline" size="sm">
+              <Button asChild variant="verre" size="sm">
                 <a href={qrPath(member, "svg")} download={`qr-${member.slug}.svg`}>SVG pour impression</a>
               </Button>
             </div>
@@ -210,7 +209,7 @@ const CarteContact = () => {
               </a>
             </Button>
             <div>
-              <Link to="/equipe" tabIndex={-1} className="text-sm text-primary underline underline-offset-4 hover:text-primary/80 transition-colors">
+              <Link to="/equipe" tabIndex={-1} className="inline-flex min-h-11 items-center text-sm text-turquoise underline underline-offset-4 hover:text-foreground transition-colors">
                 Voir toute l'équipe
               </Link>
             </div>
@@ -219,7 +218,7 @@ const CarteContact = () => {
       </main>
 
       <footer className="border-t border-border py-6 text-center">
-        <a href={SITE_URL} tabIndex={-1} className="text-xs text-muted-foreground hover:text-primary transition-colors">
+        <a href={SITE_URL} tabIndex={-1} className="text-xs text-muted-foreground hover:text-turquoise transition-colors">
           marenostrum.tech
         </a>
       </footer>

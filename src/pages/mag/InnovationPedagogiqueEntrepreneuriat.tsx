@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, Calendar, User, Clock, BookOpen, Lightbulb, Users, Target, Zap } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import PageHero from "@/components/PageHero";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -54,7 +55,7 @@ const InnovationPedagogiqueEntrepreneuriat = () => {
         eyebrow="Thought Leadership"
         title="Innovation Pédagogique et Entrepreneuriat : Les Nouvelles Approches qui Transforment l'Enseignement"
         meta={
-          <div className="flex flex-wrap items-center gap-6 text-primary-foreground/80">
+          <div className="flex flex-wrap items-center gap-6 text-foreground/75">
                         <div className="flex items-center gap-2">
                           <User className="h-4 w-4" />
                           <span>Mare Nostrum</span>
@@ -73,10 +74,10 @@ const InnovationPedagogiqueEntrepreneuriat = () => {
       />
 
       {/* Article Content */}
-      <article className="py-12 md:py-20 bg-background">
-        <div className="container mx-auto px-4">
-          <div className="max-w-3xl mx-auto">
-            <div className="blog-article-content">
+      <article className="mn-section-serree">
+        <div className="mn-cadre">
+          <div className="mx-auto max-w-[68ch]">
+            <div className="blog-article-content [&_p]:!text-foreground/85 [&_p]:!leading-[1.8] [&_li]:text-foreground/85 [&_h2]:!border-border [&_h2::before]:!bg-turquoise [&_h3]:!text-foreground [&_em]:!text-turquoise [&_a]:!text-turquoise [&_a]:!underline [&_a]:decoration-turquoise/50 [&_a]:underline-offset-4">
               
               <p>
                 L'enseignement de l'entrepreneuriat connaît une révolution silencieuse. Partout dans le monde, les méthodes traditionnelles cèdent la place à des approches innovantes qui placent l'apprenant au cœur du processus éducatif. Cette transformation répond à une évidence : on n'apprend pas à entreprendre dans les livres, mais en entreprenant.
@@ -86,7 +87,7 @@ const InnovationPedagogiqueEntrepreneuriat = () => {
                 Dans cet article, nous explorons les innovations pédagogiques qui redéfinissent l'enseignement de l'entrepreneuriat et préparent les entrepreneurs de demain à relever les défis d'un monde en constante mutation.
               </p>
 
-              <h2 className="font-editorial italic">Les limites de l'enseignement traditionnel</h2>
+              <h2>Les limites de l'enseignement traditionnel</h2>
 
               <p>
                 Pendant des décennies, l'enseignement de l'entrepreneuriat s'est largement inspiré des méthodes académiques classiques : cours magistraux, études de cas, rédaction de business plans. Ces approches, bien que structurantes, présentent des limites significatives lorsqu'il s'agit de former des entrepreneurs opérationnels.
@@ -112,7 +113,7 @@ const InnovationPedagogiqueEntrepreneuriat = () => {
                 Les entrepreneurs qui réussissent ont généralement appris de leurs échecs, les ont intégrés dans leur parcours comme autant d'étapes vers la réussite. Comment former à cette résilience si l'erreur reste taboue dans l'espace éducatif ?
               </p>
 
-              <h2 className="font-editorial italic">Le design thinking : penser comme un designer</h2>
+              <h2>Le design thinking : penser comme un designer</h2>
 
               <p>
                 Parmi les innovations pédagogiques qui transforment l'enseignement de l'entrepreneuriat, le design thinking occupe une place centrale. Cette méthodologie, issue du monde du design, propose une approche structurée de la créativité et de la résolution de problèmes.
@@ -148,7 +149,7 @@ const InnovationPedagogiqueEntrepreneuriat = () => {
                 </p>
               </blockquote>
 
-              <h2 className="font-editorial italic">Learning by doing : apprendre en faisant</h2>
+              <h2>Learning by doing : apprendre en faisant</h2>
 
               <p>
                 Le "learning by doing", ou apprentissage par la pratique, constitue le second pilier de la révolution pédagogique en entrepreneuriat. Cette approche part d'un constat simple : on retient mieux ce que l'on fait que ce que l'on entend ou lit.
@@ -178,7 +179,7 @@ const InnovationPedagogiqueEntrepreneuriat = () => {
                 <li><strong>Les stages immersifs</strong> : expériences au sein de startups ou d'entreprises innovantes</li>
               </ol>
 
-              <h2 className="font-editorial italic">L'intelligence collective au service de l'apprentissage</h2>
+              <h2>L'intelligence collective au service de l'apprentissage</h2>
 
               <p>
                 L'entrepreneuriat est rarement une aventure solitaire. Les équipes performantes combinent des compétences et des perspectives diverses pour résoudre des problèmes complexes. L'enseignement de l'entrepreneuriat doit refléter cette réalité en développant les compétences collaboratives des apprenants.
@@ -204,7 +205,7 @@ const InnovationPedagogiqueEntrepreneuriat = () => {
                 Le coaching, quant à lui, aide l'apprenant à développer sa propre réflexion, à clarifier ses objectifs, à surmonter ses blocages. Ces approches reconnaissent que chaque parcours entrepreneurial est unique et mérite un accompagnement personnalisé.
               </p>
 
-              <h2 className="font-editorial italic">Le rôle des technologies éducatives</h2>
+              <h2>Le rôle des technologies éducatives</h2>
 
               <p>
                 Les technologies numériques offrent de nouvelles possibilités pour enrichir l'enseignement de l'entrepreneuriat. Elles permettent de dépasser les contraintes de temps et d'espace, de personnaliser les parcours, de multiplier les simulations et les expérimentations.
@@ -230,7 +231,7 @@ const InnovationPedagogiqueEntrepreneuriat = () => {
                 Cette personnalisation permet d'optimiser le temps d'apprentissage en se concentrant sur les compétences à développer. Elle respecte également les rythmes individuels, chacun pouvant progresser à son propre rythme.
               </p>
 
-              <h2 className="font-editorial italic">Évaluer autrement : au-delà des notes</h2>
+              <h2>Évaluer autrement : au-delà des notes</h2>
 
               <p>
                 L'innovation pédagogique en entrepreneuriat implique également de repenser les modalités d'évaluation. Comment évaluer des compétences entrepreneuriales qui ne se réduisent pas à des connaissances mémorisables ?
@@ -248,7 +249,7 @@ const InnovationPedagogiqueEntrepreneuriat = () => {
                 Le portfolio de compétences permet de documenter le parcours d'apprentissage de manière dynamique. L'apprenant y collecte les preuves de ses réalisations, réfléchit à ses apprentissages, identifie ses axes de progression. Cette approche développe la métacognition et prépare à l'apprentissage tout au long de la vie.
               </p>
 
-              <h2 className="font-editorial italic">Les défis de la transformation pédagogique</h2>
+              <h2>Les défis de la transformation pédagogique</h2>
 
               <p>
                 La mise en œuvre de ces innovations pédagogiques ne va pas sans défis. Les établissements d'enseignement doivent surmonter plusieurs obstacles pour transformer leurs pratiques.
@@ -266,7 +267,7 @@ const InnovationPedagogiqueEntrepreneuriat = () => {
                 Les pédagogies actives nécessitent des espaces adaptés : salles modulables, espaces de prototypage, lieux de convivialité. L'architecture même des établissements doit évoluer pour favoriser la collaboration, la créativité et l'expérimentation.
               </p>
 
-              <h2 className="font-editorial italic">Conclusion : former les entrepreneurs de demain</h2>
+              <h2>Conclusion : former les entrepreneurs de demain</h2>
 
               <p>
                 L'innovation pédagogique en entrepreneuriat n'est pas un effet de mode mais une nécessité. Dans un monde où le changement s'accélère, où les métiers se transforment, où l'entrepreneuriat devient une compétence clé pour tous, les méthodes d'enseignement doivent évoluer.
@@ -284,18 +285,15 @@ const InnovationPedagogiqueEntrepreneuriat = () => {
 
             {/* Author / CTA */}
             <div className="mt-12 pt-8 border-t border-border">
-              <div className="bg-secondary/50 rounded-sm p-8">
+              <div className="mn-panneau mn-spot p-8" data-r>
                 <h3 className="font-bold text-foreground mb-4">À propos de Mare Nostrum</h3>
-                <p className="text-muted-foreground mb-6">
+                <p className="text-foreground/70 mb-6">
                   Mare Nostrum conçoit et déploie des programmes d'éducation entrepreneuriale innovants pour les écoles et universités. Nos méthodes : fresques collaboratives, ateliers d'intelligence collective, hackathons et accompagnement premium.
                 </p>
-                <Link 
-                  to="/contact"
-                  className="text-primary font-medium inline-flex items-center hover:text-primary/80"
-                >
-                  Découvrir nos programmes pour écoles
-                  <ArrowRight className="ml-2 h-4 w-4" />
-                </Link>
+                <Button asChild variant="secondary" size="lg" className="w-full sm:w-auto">
+                  <Link to="/contact">Découvrir nos programmes pour écoles
+                  <ArrowRight aria-hidden="true" /></Link>
+                </Button>
               </div>
             </div>
           </div>

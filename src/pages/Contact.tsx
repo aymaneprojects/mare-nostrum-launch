@@ -44,9 +44,17 @@ const Contact = () => {
   // Signature de la dernière ligne déjà enregistrée : un nouvel essai après échec
   // de l'envoi ne réinsère pas le même message en base.
   const dejaInsere = useRef<string | null>(null);
+  const premierPole = useRef<HTMLInputElement | null>(null);
+  const [essaye, setEssaye] = useState(false);
+  const polesManquants = essaye && poles.length === 0;
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (isSubmitting || poles.length === 0) return;
+    if (isSubmitting) return;
+    if (poles.length === 0) {
+      setEssaye(true);
+      premierPole.current?.focus();
+      return;
+    }
     setIsSubmitting(true);
     try {
       const {
@@ -164,51 +172,32 @@ const Contact = () => {
         size="sm"
       />
 
-      {/* Trust Strip */}
-      <section className="py-5 md:py-6 bg-secondary/40 border-b border-border">
-        <div className="container mx-auto px-4">
-          <div className="flex flex-wrap justify-center gap-x-8 gap-y-3 max-w-4xl mx-auto">
-            {[
-              { value: "24", label: "entreprises accompagnées" },
-              { value: "135+", label: "experts actifs" },
-              { value: "95%", label: "satisfaction clients" },
-              { value: "48h", label: "délai de réponse max" },
-            ].map(({ value, label }) => (
-              <div key={label} className="flex items-center gap-2">
-                <span className="font-editorial font-semibold text-lg text-primary">{value}</span>
-                <span className="text-sm text-muted-foreground">{label}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* Contact Section */}
-      <section className="py-16 md:py-24 bg-background">
-        <div className="container mx-auto px-4">
-          <div className="grid md:grid-cols-2 gap-8 md:gap-12 max-w-6xl mx-auto">
+      <section className="mn-section-serree">
+        <div className="mn-cadre">
+          <div className="grid lg:grid-cols-12 gap-10 lg:gap-14">
             {/* Contact Info */}
-            <div>
-              <div className="mn-eyebrow-turquoise mb-3">Nos bureaux</div>
-              <h2 className="font-editorial italic mb-6 md:mb-8 text-foreground">Nous contacter</h2>
-              <p className="text-base md:text-lg text-muted-foreground mb-6 md:mb-8">
+            <div className="lg:col-span-5 lg:sticky lg:top-28 lg:self-start">
+              <div className="mn-eyebrow-turquoise mb-4" data-r>Nos bureaux</div>
+              <h2 className="mb-4 text-sm font-medium text-muted-foreground" data-r>Nous contacter</h2>
+              <p className="mn-chapo mb-8" data-r>
                 Que vous soyez une école, une université, un entrepreneur ou un dirigeant d'entreprise à impact, 
                 nous sommes là pour vous accompagner.
               </p>
 
-              <div className="space-y-6 md:space-y-8 mb-6 md:mb-8">
+              <div className="space-y-4 mb-6 md:mb-8">
                 {/* Bureau de Toulouse */}
-                <div className="border-l-4 border-primary pl-4 md:pl-6">
+                <div className="mn-bento mn-spot p-5 md:p-6" data-r>
                   <h3 className="font-semibold text-foreground mb-3 flex items-center gap-2 text-sm md:text-base">
-                    <MapPin className="h-5 w-5 text-primary" />
+                    <MapPin className="h-5 w-5 text-turquoise" />
                     Bureau de Toulouse (France)
                   </h3>
                   <div className="space-y-2">
-                    <a href="mailto:contact@marenostrum.tech" className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors text-sm md:text-base">
+                    <a href="mailto:contact@marenostrum.tech" className="flex min-h-11 items-center gap-2 text-muted-foreground hover:text-turquoise transition-colors text-sm md:text-base">
                       <Mail className="h-4 w-4 flex-shrink-0" />
                       <span className="break-all">contact@marenostrum.tech</span>
                     </a>
-                    <a href="tel:+33617358167" className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors text-sm md:text-base">
+                    <a href="tel:+33617358167" className="flex min-h-11 items-center gap-2 text-muted-foreground hover:text-turquoise transition-colors text-sm md:text-base">
                       <Phone className="h-4 w-4 flex-shrink-0" />
                       +33 6 17 35 81 67
                     </a>
@@ -216,13 +205,13 @@ const Contact = () => {
                 </div>
 
                 {/* Bureau de Casablanca */}
-                <div className="border-l-4 border-accent pl-4 md:pl-6">
+                <div className="mn-bento mn-spot p-5 md:p-6" data-r>
                   <h3 className="font-semibold text-foreground mb-3 flex items-center gap-2 text-sm md:text-base">
-                    <MapPin className="h-5 w-5 text-accent" />
+                    <MapPin className="h-5 w-5 text-turquoise" />
                     Bureau de Casablanca (Maroc)
                   </h3>
                   <div className="space-y-2">
-                    <a href="mailto:maroc@marenostrum.tech" className="flex items-center gap-2 text-muted-foreground hover:text-accent transition-colors text-sm md:text-base">
+                    <a href="mailto:maroc@marenostrum.tech" className="flex min-h-11 items-center gap-2 text-muted-foreground hover:text-turquoise transition-colors text-sm md:text-base">
                       <Mail className="h-4 w-4 flex-shrink-0" />
                       <span className="break-all">maroc@marenostrum.tech</span>
                     </a>
@@ -232,15 +221,15 @@ const Contact = () => {
                 {/* Bureau de Tunis */}
                 
 
-                <div className="flex items-start space-x-3 md:space-x-4">
-                  <div className="bg-accent/10 w-10 h-10 md:w-12 md:h-12 shape-hex flex items-center justify-center flex-shrink-0">
-                    <Calendar className="h-5 w-5 md:h-6 md:w-6 text-accent" />
+                <div className="mn-bento mn-spot flex items-start gap-4 p-5 md:p-6" data-r>
+                  <div className="bg-turquoise/15 text-turquoise w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0">
+                    <Calendar className="h-5 w-5 md:h-6 md:w-6 text-turquoise" />
                   </div>
                   <div className="flex-1">
                     <h3 className="font-semibold text-foreground mb-1 text-sm md:text-base">Prendre rendez-vous</h3>
                     <p className="text-muted-foreground mb-3 text-xs md:text-sm">Réservez un créneau directement avec notre équipe</p>
                     <div className="flex flex-col gap-2">
-                      <Button asChild variant="outline" size="sm" className="w-full">
+                      <Button asChild variant="verre" className="w-full">
                         <a href="https://meet.marenostrum.tech/rdv-equipe" target="_blank" rel="noopener noreferrer">
                           <Calendar className="mr-2 h-3 w-3 md:h-4 md:w-4" />
                           Prendre rendez-vous
@@ -251,9 +240,9 @@ const Contact = () => {
                 </div>
               </div>
 
-              <div className="bg-accent/8 border border-accent/20 rounded-sm p-4 md:p-6" style={{ background: "hsl(181 67% 54% / 0.07)" }}>
+              <div className="mn-panneau p-5 md:p-6" data-r>
                 <div className="flex items-center gap-2 mb-2">
-                  <div className="w-2 h-2 rounded-full bg-accent animate-pulse" />
+                  <div className="w-2 h-2 rounded-full bg-turquoise animate-pulse motion-reduce:animate-none" />
                   <h3 className="font-semibold text-foreground text-sm md:text-base">Réponse garantie sous 48h</h3>
                 </div>
                 <p className="text-xs md:text-sm text-muted-foreground">
@@ -263,20 +252,20 @@ const Contact = () => {
             </div>
 
             {/* Contact Form */}
-            <div className="mn-card p-6 md:p-8">
+            <div className="lg:col-span-7 mn-panneau mn-bord-vivant p-6 md:p-10 self-start" data-r>
               {!isSuccess && (
                 <div className="mb-6 pb-6 border-b border-border">
                   <div className="mn-eyebrow-turquoise mb-2">Formulaire de contact</div>
-                  <h3 className="font-editorial italic text-xl font-semibold text-foreground">Décrivez votre projet</h3>
+                  <h3 className="mn-titre-carte text-foreground">Décrivez votre projet</h3>
                   <p className="text-sm text-muted-foreground mt-1">Réponse garantie sous 48h ouvrées</p>
                 </div>
               )}
               {isSuccess ? (
                 <div className="text-center py-12">
-                  <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-primary/10 mb-6">
-                    <CheckCircle2 className="w-10 h-10 text-primary" />
+                  <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-turquoise/15 mb-6">
+                    <CheckCircle2 className="w-10 h-10 text-turquoise" />
                   </div>
-                  <h2 className="font-editorial italic mb-4 text-foreground">Merci !</h2>
+                  <h2 className="mn-titre-section mb-4 text-foreground">Merci !</h2>
                   <p className="text-lg text-muted-foreground mb-2">
                     Votre message a bien été envoyé.
                   </p>
@@ -290,29 +279,29 @@ const Contact = () => {
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-6">
                 {/* Honeypot anti-bot - ne pas modifier */}
-                <div style={{ position: "absolute", left: "-9999px", top: "-9999px", width: "1px", height: "1px", overflow: "hidden" }} aria-hidden="true">
+                <div style={{ position: "fixed", left: "-9999px", top: "0", width: "1px", height: "1px", overflow: "hidden", clipPath: "inset(50%)", pointerEvents: "none" }} aria-hidden="true">
                   <label htmlFor="website">Ne pas remplir</label>
-                  <input id="website" name="website" type="text" value={formData.website} onChange={e => handleChange("website", e.target.value)} tabIndex={-1} autoComplete="off" />
+                  <input id="website" name="website" type="text" value={formData.website} onChange={e => handleChange("website", e.target.value)} tabIndex={-1} autoComplete="off" aria-hidden="true" />
                 </div>
                 <div>
                   <Label htmlFor="name">Nom complet *</Label>
-                  <Input id="name" type="text" required value={formData.name} onChange={e => handleChange("name", e.target.value)} placeholder="Votre nom" className="mt-2" />
+                  <Input id="name" type="text" required value={formData.name} onChange={e => handleChange("name", e.target.value)} placeholder="Votre nom" className="mt-2 h-11" />
                 </div>
 
                 <div>
                   <Label htmlFor="email">Email *</Label>
-                  <Input id="email" type="email" required value={formData.email} onChange={e => handleChange("email", e.target.value)} placeholder="votre@email.com" className="mt-2" />
+                  <Input id="email" type="email" required value={formData.email} onChange={e => handleChange("email", e.target.value)} placeholder="votre@email.com" className="mt-2 h-11" />
                 </div>
 
                 <div>
                   <Label htmlFor="phone">Téléphone</Label>
-                  <Input id="phone" type="tel" value={formData.phone} onChange={e => handleChange("phone", e.target.value)} placeholder="+33 X XX XX XX XX" className="mt-2" />
+                  <Input id="phone" type="tel" value={formData.phone} onChange={e => handleChange("phone", e.target.value)} placeholder="+33 X XX XX XX XX" className="mt-2 h-11" />
                 </div>
 
                 <div>
                   <Label htmlFor="country">Pays *</Label>
                   <Select required value={formData.country} onValueChange={value => handleChange("country", value)}>
-                    <SelectTrigger className="mt-2">
+                    <SelectTrigger className="mt-2 h-11">
                       <SelectValue placeholder="Sélectionnez votre pays" />
                     </SelectTrigger>
                     <SelectContent>
@@ -334,7 +323,7 @@ const Contact = () => {
                 <div>
                   <Label htmlFor="type">Vous êtes... *</Label>
                   <Select required value={formData.type} onValueChange={value => handleChange("type", value)}>
-                    <SelectTrigger className="mt-2">
+                    <SelectTrigger className="mt-2 h-11">
                       <SelectValue placeholder="Sélectionnez votre profil" />
                     </SelectTrigger>
                     <SelectContent>
@@ -357,14 +346,16 @@ const Contact = () => {
                       return (
                         <label
                           key={p.cle}
-                          className={`flex min-h-11 cursor-pointer items-start gap-3 rounded-[10px] border p-3 transition-[border-color,background-color,box-shadow] duration-150 focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2 ${
-                            actif ? "border-accent bg-accent/10 shadow-soft" : "border-border hover:border-accent/50"
+                          className={`flex min-h-12 w-full cursor-pointer items-center gap-3 rounded-[10px] border p-3 transition-[border-color,background-color,box-shadow] duration-150 focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2 ${
+                            actif ? "border-turquoise bg-turquoise/10 shadow-soft" : "border-foreground/10 hover:border-turquoise/50 hover:-translate-y-0.5"
                           }`}
                         >
                           <input
                             type="checkbox"
-                            className="mt-0.5 h-5 w-5 shrink-0 accent-[hsl(var(--mn-turquoise))]"
+                            className="h-5 w-5 shrink-0 accent-[hsl(var(--mn-turquoise))]"
                             checked={actif}
+                            aria-invalid={polesManquants || undefined}
+                            ref={el => { if (p.cle === POLES[0].cle) premierPole.current = el; }}
                             onChange={() => basculerPole(p.cle)}
                           />
                           <span>
@@ -376,7 +367,7 @@ const Contact = () => {
                     })}
                   </div>
                   {poles.length === 0 && (
-                    <p className="mn-caption text-muted-foreground mt-2">Choisissez au moins un pôle.</p>
+                    <p className={`mn-caption mt-2 ${polesManquants ? "text-destructive" : "text-muted-foreground"}`} role={polesManquants ? "alert" : undefined}>Choisissez au moins un pôle.</p>
                   )}
                 </fieldset>
 
@@ -385,7 +376,7 @@ const Contact = () => {
                   <Textarea id="message" required value={formData.message} onChange={e => handleChange("message", e.target.value)} placeholder="Parlez-nous de votre projet, vos besoins, vos objectifs..." rows={6} className="mt-2" />
                 </div>
 
-                <Button type="submit" size="lg" className="w-full" disabled={isSubmitting || poles.length === 0}>
+                <Button type="submit" size="lg" className="w-full" disabled={isSubmitting}>
                   {isSubmitting ? (
                     <>
                       <Loader2 className="mr-2 h-5 w-5 animate-spin" />
@@ -407,6 +398,23 @@ const Contact = () => {
               )}
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Trust Strip */}
+      <section className="mn-cadre pt-4 pb-12 md:pb-20">
+        <div className="mn-grille-filets grid-cols-2 md:grid-cols-4">
+          {[
+            { value: "24", label: "entreprises accompagnées" },
+            { value: "135+", label: "experts actifs" },
+            { value: "95%", label: "satisfaction clients" },
+            { value: "48h", label: "délai de réponse max" },
+          ].map(({ value, label }) => (
+            <div key={label} className="p-5 md:p-7" data-r>
+              <div className="mn-chiffre !text-[clamp(32px,20px+2.4vw,52px)] mb-2" data-compte>{value}</div>
+              <span className="text-sm text-muted-foreground">{label}</span>
+            </div>
+          ))}
         </div>
       </section>
 

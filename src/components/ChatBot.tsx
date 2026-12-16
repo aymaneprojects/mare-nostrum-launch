@@ -429,10 +429,10 @@ const ChatBot = () => {
         <button
           ref={ctaRef}
           onClick={() => setIsOpen(false)}
-          className="mn-flottant fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] right-4 sm:bottom-6 sm:right-6 z-50 w-14 h-14 rounded-[10px] shadow-[var(--shadow-medium)] flex items-center justify-center bg-muted-foreground transition-colors duration-200"
+          className="mn-flottant fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] right-4 sm:bottom-6 sm:right-6 z-50 w-14 h-14 rounded-[10px] shadow-[var(--shadow-medium)] flex items-center justify-center bg-primary hover:bg-primary/90 transition-colors duration-200"
           aria-label="Fermer le chat"
         >
-          <X className="h-6 w-6 text-primary-foreground" />
+          <X className="h-6 w-6 text-primary-foreground" aria-hidden="true" />
         </button>
       ) : (
         <button
@@ -493,16 +493,16 @@ const ChatBot = () => {
           /* Desktop: fixed width */
           sm:bottom-24 sm:right-6 sm:w-[360px] sm:max-w-[calc(100vw-3rem)]`}
       >
-        <div className="mn-card rounded-2xl shadow-[var(--shadow-lift)] overflow-hidden flex flex-col h-[60vh] sm:h-[480px] max-h-[600px]">
+        <div className="rounded-2xl border border-foreground/15 bg-background/85 backdrop-blur-2xl shadow-[0_32px_100px_-20px_hsl(var(--mn-ink))] overflow-hidden flex flex-col h-[60vh] sm:h-[480px] max-h-[600px]">
           {/* Header */}
-          <div className="bg-primary p-4 flex items-center justify-between">
+          <div className="bg-foreground/[0.06] border-b border-foreground/10 p-4 flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-primary-foreground/20 flex items-center justify-center">
-                <MessageCircle className="h-5 w-5 text-primary-foreground" />
+              <div className="w-10 h-10 rounded-xl bg-turquoise/15 flex items-center justify-center">
+                <MessageCircle className="h-5 w-5 text-turquoise" />
               </div>
               <div>
-                <h3 className="font-semibold text-primary-foreground">Inès</h3>
-                <p className="text-sm text-primary-foreground/70">Assistante virtuelle</p>
+                <p className="font-semibold text-foreground">Inès</p>
+                <p className="text-sm text-foreground/70">Assistante virtuelle</p>
               </div>
             </div>
             <div className="flex items-center gap-2">
@@ -510,7 +510,7 @@ const ChatBot = () => {
                 variant="ghost"
                 size="sm"
                 onClick={resetChat}
-                className="text-primary-foreground/70 hover:text-primary-foreground hover:bg-primary-foreground/10 h-8 px-2 flex items-center gap-1.5"
+                className="text-foreground/70 hover:text-foreground hover:bg-foreground/10 min-h-11 rounded-lg px-3 flex items-center gap-1.5"
                 title="Réinitialiser la conversation"
               >
                 <RotateCcw className="h-4 w-4" />
@@ -575,7 +575,7 @@ const ChatBot = () => {
           </div>
 
           {/* Input */}
-          <div className="p-3 bg-card border-t border-border">
+          <div className="p-3 bg-foreground/[0.04] border-t border-foreground/10">
             <div className="flex items-center gap-2">
               <Input
                 ref={inputRef}

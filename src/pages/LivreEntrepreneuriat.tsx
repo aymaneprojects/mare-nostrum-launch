@@ -139,29 +139,31 @@ const LivreEntrepreneuriat = () => {
       <Header />
       
       <main id="contenu" className="flex-1">
-        {/* Hero Section with Form */}
-        <section className="relative py-12 md:py-20 bg-gradient-to-br from-primary/10 via-background to-background">
-          <div className="container mx-auto px-4">
-            <div className="max-w-7xl mx-auto">
-              <div className="grid lg:grid-cols-2 gap-12 items-start">
+        {/* ── Héros : titre et couverture à gauche, formulaire à droite ── */}
+        <section className="relative overflow-hidden -mt-24 pt-24 md:-mt-28 md:pt-28">
+          <div className="mn-fond-heros" aria-hidden="true">
+            <span className="mn-faisceau" style={{ left: "12%" }} />
+            <span className="mn-faisceau" style={{ left: "58%" }} />
+          </div>
+          <div className="mn-cadre relative z-10 py-14 md:py-24">
+              <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
                 {/* Left Column - Text Content */}
                 <div className="flex flex-col justify-center">
-                  
-                  <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-foreground lg:text-left text-center">
+                  <h1 className="mn-titre-heros !text-[clamp(34px,14px+3.2vw,60px)] mn-entree text-foreground mb-6 break-words" style={{ ["--i" as string]: 1 }}>
                     Livre Blanc
-                    <span className="block text-primary mt-2">Pédagogie Entrepreneuriale 2025</span>
+                    <span className="block text-turquoise mt-2">Pédagogie Entrepreneuriale 2025</span>
                   </h1>
-                  <p className="text-xl text-muted-foreground mb-12 lg:text-left text-center">
+                  <p className="mn-chapo mn-entree mb-12" style={{ ["--i" as string]: 2 }}>
                     Découvrez les clés pour intégrer l'esprit entrepreneurial dans vos programmes éducatifs
                   </p>
-                  <div className="lg:text-left text-center mb-8">
-                    <div className="inline-block perspective-1000">
-                      <img fetchPriority="high" decoding="async" width={794} height={1106} 
-                        src={livreBlancCover} 
-                        alt="Couverture du Livre Blanc - Former à l'entrepreneuriat responsable" 
-                        className="rounded-sm w-full max-w-[18rem] transform transition-transform duration-300"
+                  <div className="mn-entree mb-8" style={{ ["--i" as string]: 3 }}>
+                    <div className="inline-block rounded-[22px] p-5 md:p-8" style={{ background: "radial-gradient(ellipse 80% 70% at 50% 40%, hsl(var(--mn-turquoise) / 0.18), transparent 75%)" }}>
+                      <img fetchPriority="high" decoding="async" width={794} height={1106}
+                        src={livreBlancCover}
+                        alt="Couverture du Livre Blanc - Former à l'entrepreneuriat responsable"
+                        className="rounded-md w-full max-w-[18rem] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-rotate-1 hover:scale-[1.03] motion-reduce:transition-none"
                         style={{
-                          boxShadow: '0 20px 60px -15px hsl(228 56% 13% / 0.3), 8px 0 20px -5px hsl(228 56% 13% / 0.2), -2px 0 10px -2px hsl(228 56% 13% / 0.1)',
+                          boxShadow: '0 30px 80px -20px hsl(var(--mn-turquoise) / 0.35), 0 10px 30px -10px hsl(var(--mn-ink) / 0.8)',
                         }}
                       />
                     </div>
@@ -170,22 +172,22 @@ const LivreEntrepreneuriat = () => {
 
                 {/* Right Column - Form */}
                 <div className="lg:mt-0">
-                  {isSuccess ? <div className="mn-card text-center p-12 shadow-[var(--shadow-medium)]">
-                      <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-primary/10 mb-6">
-                        <Download className="w-10 h-10 text-primary" />
+                  {isSuccess ? <div className="mn-bord-vivant rounded-[20px] text-center p-12">
+                      <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-turquoise/10 ring-1 ring-turquoise/30 mb-6">
+                        <Download className="w-10 h-10 text-turquoise" />
                       </div>
-                      <h2 className="font-editorial italic mb-4 text-foreground">Merci!</h2>
+                      <h2 className="mn-titre-section mb-4 text-foreground">Merci!</h2>
                       <p className="text-lg text-muted-foreground mb-2">
                         Le Livre Blanc a été envoyé à votre adresse email.
                       </p>
                       <p className="text-sm text-muted-foreground">
                         Consultez votre boîte de réception (et vos spams si besoin).
                       </p>
-                    </div> : <div className="mn-card p-8 shadow-[var(--shadow-medium)]">
-                      <h2 className="font-editorial italic mb-2 text-foreground text-center">
+                    </div> : <div className="mn-bord-vivant rounded-[20px] p-6 md:p-10 mn-entree" style={{ ["--i" as string]: 2 }}>
+                      <h2 className="mn-titre-carte text-foreground mb-2">
                         Recevez le Livre Blanc par Email
                       </h2>
-                      <p className="text-muted-foreground text-center mb-6">
+                      <p className="text-muted-foreground mb-6">
                         Remplissez le formulaire ci-dessous
                       </p>
 
@@ -299,14 +301,15 @@ const LivreEntrepreneuriat = () => {
                       }) => <FormItem className="flex flex-row items-start space-x-3 space-y-0">
                                 <FormControl>
                                   <Checkbox
+                                    aria-labelledby="rgpd-livre-texte"
                                     checked={field.value}
                                     onCheckedChange={field.onChange}
                                   />
                                 </FormControl>
                                 <div className="space-y-1 leading-none">
-                                  <FormLabel className="text-sm font-normal">
+                                  <FormLabel id="rgpd-livre-texte" className="text-sm font-normal">
                                     J'accepte que mes données soient traitées conformément à la{" "}
-                                    <a href="/confidentialite" target="_blank" className="text-primary underline hover:text-primary/80">
+                                    <a href="/confidentialite" target="_blank" className="mn-link-u text-turquoise">
                                       politique de confidentialité
                                     </a>{" "}
                                     de Mare Nostrum. *
@@ -317,11 +320,11 @@ const LivreEntrepreneuriat = () => {
 
                           <Button type="submit" className="w-full" size="lg" disabled={isSubmitting}>
                             {isSubmitting ? <>
-                                <Loader2 className="mr-2 h-5 w-5 animate-spin" />
+                                <Loader2 className="animate-spin" aria-hidden="true" />
                                 Envoi en cours...
                               </> : <>
                                 Recevoir le Livre Blanc par Email
-                                <Download className="ml-2 h-5 w-5" />
+                                <Download aria-hidden="true" />
                               </>}
                           </Button>
                         </form>
@@ -329,46 +332,35 @@ const LivreEntrepreneuriat = () => {
                     </div>}
                 </div>
               </div>
-            </div>
           </div>
         </section>
 
-        {/* Benefits Section */}
-        <section className="py-16 md:py-24 bg-background">
-          <div className="container mx-auto px-4">
-            <div className="max-w-5xl mx-auto">
-              <h2 className="font-editorial italic text-center mb-12 text-foreground">
-                Ce que vous allez découvrir
-              </h2>
-              <div className="grid md:grid-cols-3 gap-8">
-                <div className="mn-card text-center p-6">
-                  <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary/10 mb-4">
-                    <Target className="w-8 h-8 text-primary" />
-                  </div>
-                  <h3 className="text-xl font-semibold mb-3 text-foreground">Méthodes Innovantes</h3>
-                  <p className="text-muted-foreground">
-                    Les approches pédagogiques les plus efficaces pour développer l'esprit entrepreneurial
-                  </p>
-                </div>
-                <div className="mn-card text-center p-6">
-                  <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary/10 mb-4">
-                    <GraduationCap className="w-8 h-8 text-primary" />
-                  </div>
-                  <h3 className="text-xl font-semibold mb-3 text-foreground">Cas Pratiques</h3>
-                  <p className="text-muted-foreground">
-                    Des exemples concrets d'implémentation dans différents types d'établissements
-                  </p>
-                </div>
-                <div className="mn-card text-center p-6">
-                  <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary/10 mb-4">
-                    <Users className="w-8 h-8 text-primary" />
-                  </div>
-                  <h3 className="text-xl font-semibold mb-3 text-foreground">Résultats Mesurables</h3>
-                  <p className="text-muted-foreground">
-                    L'impact de la pédagogie entrepreneuriale sur vos étudiants et votre établissement
-                  </p>
-                </div>
+        {/* ── Ce que vous allez découvrir : titre collant + liste à filets ── */}
+        <section className="mn-section border-t border-border">
+          <div className="mn-cadre grid gap-12 lg:grid-cols-12 lg:gap-16">
+            <div className="lg:col-span-5">
+              <div className="lg:sticky lg:top-32">
+                <h2 className="mn-titre-section text-foreground" data-r>
+                  Ce que vous allez découvrir
+                </h2>
               </div>
+            </div>
+            <div className="lg:col-span-7 divide-y divide-border border-y border-border">
+              {[
+                { Icon: Target, t: "Méthodes Innovantes", d: "Les approches pédagogiques les plus efficaces pour développer l'esprit entrepreneurial" },
+                { Icon: GraduationCap, t: "Cas Pratiques", d: "Des exemples concrets d'implémentation dans différents types d'établissements" },
+                { Icon: Users, t: "Résultats Mesurables", d: "L'impact de la pédagogie entrepreneuriale sur vos étudiants et votre établissement" },
+              ].map(({ Icon, t, d }) => (
+                <div key={t} className="group flex gap-5 py-8 md:gap-8 md:py-10" data-r>
+                  <span className="flex h-14 w-14 flex-none items-center justify-center rounded-xl bg-turquoise/10 text-turquoise ring-1 ring-turquoise/25 transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none">
+                    <Icon className="h-6 w-6" aria-hidden="true" />
+                  </span>
+                  <div>
+                    <h3 className="mn-titre-carte text-foreground mb-2">{t}</h3>
+                    <p className="text-muted-foreground">{d}</p>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </section>

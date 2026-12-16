@@ -15,9 +15,9 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
-        display: ['"DM Sans"', 'system-ui', 'sans-serif'],
-        editorial: ['"Fraunces"', 'Georgia', 'serif'],
+        sans: ['"Ubuntu"', 'system-ui', 'sans-serif'],
+        display: ['"Ubuntu"', 'system-ui', 'sans-serif'],
+        editorial: ['"Ubuntu"', 'system-ui', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
       },
       colors: {

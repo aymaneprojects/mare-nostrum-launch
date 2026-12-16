@@ -1,23 +1,26 @@
 import { Link } from "react-router-dom";
 import { Mail, Linkedin, MapPin } from "lucide-react";
 import logo from "@/assets/logo.png";
+import logoSurSombre from "@/assets/logo-sur-sombre.png";
 import qualiopiOfficialLogo from "@/assets/qualiopi-logo-officiel.jpg";
 
 const Footer = () => {
   return (
-    <footer className="bg-primary text-primary-foreground">
-      <div className="container mx-auto px-4 py-12 md:py-20">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 md:gap-16">
+    <footer className="mn-zone-sombre relative overflow-hidden text-primary-foreground border-t border-primary-foreground/10 bg-ink">
+      {/* Halo bas de page, comme le héros : la page se referme sur la même lumière. */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-[70%]" style={{ background: "radial-gradient(ellipse 60% 70% at 50% 120%, hsl(var(--mn-turquoise) / 0.16), transparent 70%)" }} />
+      <div className="mn-cadre relative py-16 md:py-24">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-10 md:gap-16" data-r>
           {/* Logo & Description */}
           <div className="md:col-span-2">
             <img
-              src={logo}
+              src={logoSurSombre}
               alt="Mare Nostrum"
               width={400}
               height={156}
               loading="lazy"
               decoding="async"
-              className="h-12 md:h-14 w-auto mb-4 brightness-0 invert"
+              className="h-12 md:h-14 w-auto mb-4"
             />
             <p className="mn-body text-primary-foreground/75 max-w-sm">
               Du projet aux premiers revenus : le groupe de services pour les parcours entrepreneuriaux
@@ -30,9 +33,9 @@ const Footer = () => {
                 height={214}
                 loading="lazy"
                 decoding="async"
-                className="h-12 md:h-14 w-auto rounded-sm bg-card"
+                className="h-12 md:h-14 w-auto rounded-lg bg-ivory p-1"
               />
-              <p className="mt-2 max-w-md text-xs md:text-sm leading-relaxed text-primary-foreground/75">
+              <p className="mt-2 max-w-md text-sm leading-relaxed text-primary-foreground/75">
                 La certification qualité a été délivrée au titre de la catégorie d'action suivante : actions de formation.
               </p>
             </div>
@@ -129,7 +132,7 @@ const Footer = () => {
         </div>
 
         <div className="mt-10 md:mt-16 pt-6 md:pt-8 border-t border-primary-foreground/15">
-          <div className="flex flex-col md:flex-row justify-between items-center text-[13px] xl:text-sm text-primary-foreground/70 gap-3 md:gap-0">
+          <div className="flex flex-col md:flex-row justify-between items-center text-sm text-primary-foreground/70 gap-3 md:gap-0">
             <p>© 2023-2026 Mare Nostrum SAS. Tous droits réservés. Développé par l'équipe avec 💙.</p>
             <div className="flex flex-wrap gap-x-4 gap-y-2">
               <Link to="/mentions-legales" className="mn-link-u [--mn-u-bottom:0.4rem] inline-flex min-h-11 items-center hover:text-accent transition-colors">
@@ -146,6 +149,20 @@ const Footer = () => {
               </a>
             </div>
           </div>
+        </div>
+
+        {/* Signature de fin (Vercel, Linear) : le logo revient en grand, effacé. */}
+        <div aria-hidden="true" className="mt-6 md:mt-8 -mb-16 md:-mb-24 h-[clamp(72px,13vw,190px)] overflow-hidden">
+          <img
+            src={logo}
+            alt=""
+            width={400}
+            height={156}
+            loading="lazy"
+            decoding="async"
+            data-r="echelle"
+            className="w-full h-auto select-none brightness-0 invert opacity-[0.07]"
+          />
         </div>
       </div>
     </footer>

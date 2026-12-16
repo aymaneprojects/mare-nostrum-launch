@@ -4,7 +4,6 @@ import { Calendar, User, ArrowRight, Search, ChevronLeft, ChevronRight } from "l
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import PageHero from "@/components/PageHero";
-import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Badge, badgeVariants } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
@@ -69,6 +68,10 @@ const Blog = () => {
     setCurrentPage(1);
   };
 
+  // Article à la une : le premier de la page 1, sans recherche ni filtre.
+  const featured = currentPage === 1 && !searchQuery && !selectedCategory ? paginatedArticles[0] : undefined;
+  const gridArticles = featured ? paginatedArticles.slice(1) : paginatedArticles;
+
   const categories = Array.from(new Set(articles.map((a: BlogArticle) => a.category)));
 
   return (
@@ -101,24 +104,25 @@ const Blog = () => {
         eyebrow="Ressources · Stratégie · Impact"
       />
 
-      {/* Recherche + Filtres */}
-      <section className="py-8 bg-secondary/30 border-b border-border">
-        <div className="container mx-auto px-4 space-y-4">
-          <div className="max-w-2xl mx-auto relative">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+      {/* Recherche + filtres : barre collante à filets (Stripe / OpenAI) */}
+      <section className="border-y border-border">
+        <div className="mn-cadre py-6 md:py-8 grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,360px)_minmax(0,1fr)] lg:items-center">
+          <div className="relative">
+            <Search aria-hidden="true" className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-foreground/60" />
             <Input
-              type="text"
+              type="search"
+              aria-label="Rechercher un article"
               placeholder="Rechercher un article..."
               value={searchQuery}
               onChange={(e) => handleSearchChange(e.target.value)}
               className="pl-12 h-12"
             />
           </div>
-          <div className="flex flex-wrap gap-3 justify-center">
+          <div className="min-w-0 -mx-5 flex gap-2 overflow-x-auto px-5 pb-1 lg:mx-0 lg:flex-wrap lg:overflow-visible lg:px-0 lg:pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             <button
               type="button"
               aria-pressed={selectedCategory === null}
-              className={cn(badgeVariants({ variant: selectedCategory === null ? "default" : "outline" }), "cursor-pointer px-4 py-2 min-h-11")}
+              className={cn(badgeVariants({ variant: selectedCategory === null ? "default" : "outline" }), "cursor-pointer shrink-0 px-4 py-2 min-h-11 text-[13px] whitespace-nowrap transition-colors")}
               onClick={() => handleCategoryChange(null)}
             >
               Tous les articles
@@ -128,7 +132,7 @@ const Blog = () => {
                 type="button"
                 key={category}
                 aria-pressed={selectedCategory === category}
-                className={cn(badgeVariants({ variant: selectedCategory === category ? "default" : "outline" }), "cursor-pointer px-4 py-2 min-h-11")}
+                className={cn(badgeVariants({ variant: selectedCategory === category ? "default" : "outline" }), "cursor-pointer shrink-0 px-4 py-2 min-h-11 text-[13px] whitespace-nowrap transition-colors")}
                 onClick={() => handleCategoryChange(category)}
               >
                 {category}
@@ -138,26 +142,26 @@ const Blog = () => {
         </div>
       </section>
 
-      {/* Liste des articles */}
-      <section className="py-16 md:py-24 bg-background">
-        <div className="container mx-auto px-4">
+      {/* Liste des articles : grande carte à la une, puis grille */}
+      <section className="mn-section-serree">
+        <div className="mn-cadre">
           {isLoading ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
               {[1, 2, 3, 4, 5, 6].map((i) => (
-                <Card key={i} className="overflow-hidden animate-pulse">
-                  <div className="h-48 bg-muted" />
-                  <CardContent className="p-6 space-y-4">
-                    <div className="h-6 bg-muted rounded w-3/4" />
+                <div key={i} className="mn-panneau overflow-hidden animate-pulse motion-reduce:animate-none">
+                  <div className="h-48 bg-[hsl(var(--mn-ivory)/0.06)]" />
+                  <div className="p-6 space-y-4">
+                    <div className="h-6 bg-[hsl(var(--mn-ivory)/0.06)] rounded w-3/4" />
                     <div className="space-y-2">
-                      <div className="h-4 bg-muted rounded" />
-                      <div className="h-4 bg-muted rounded w-5/6" />
+                      <div className="h-4 bg-[hsl(var(--mn-ivory)/0.06)] rounded" />
+                      <div className="h-4 bg-[hsl(var(--mn-ivory)/0.06)] rounded w-5/6" />
                     </div>
                     <div className="flex justify-between">
-                      <div className="h-4 bg-muted rounded w-20" />
-                      <div className="h-4 bg-muted rounded w-24" />
+                      <div className="h-4 bg-[hsl(var(--mn-ivory)/0.06)] rounded w-20" />
+                      <div className="h-4 bg-[hsl(var(--mn-ivory)/0.06)] rounded w-24" />
                     </div>
-                  </CardContent>
-                </Card>
+                  </div>
+                </div>
               ))}
             </div>
           ) : error ? (
@@ -168,7 +172,7 @@ const Blog = () => {
             </div>
           ) : filteredArticles.length === 0 ? (
             <div className="text-center py-12">
-              <p className="text-lg text-muted-foreground">
+              <p className="text-lg text-foreground/70">
                 {articles.length === 0 
                   ? "Aucun article disponible pour le moment."
                   : "Aucun article trouvé pour votre recherche."}
@@ -176,10 +180,56 @@ const Blog = () => {
             </div>
           ) : (
             <>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                {paginatedArticles.map((article: BlogArticle) => (
-                  <Card key={article.id} className="mn-card card-interactive hover-lift shadow-none overflow-hidden group">
-                    <div className="relative h-48 overflow-hidden bg-muted">
+              {featured && (
+                <Link
+                  to={`/blog/${featured.slug}`}
+                  className="mn-bento mn-spot group grid overflow-hidden lg:grid-cols-[7fr_5fr] mb-5"
+                  aria-label={`Lire l'article : ${featured.title}`}
+                  data-r
+                >
+                  <div className="relative min-h-[240px] overflow-hidden bg-[hsl(var(--mn-ivory)/0.04)] lg:min-h-[420px]">
+                    <img
+                      src={optimizeImageUrl(featured.image, 1000)}
+                      alt={featured.title}
+                      loading="eager"
+                      decoding="async"
+                      className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105 motion-reduce:transition-none"
+                    />
+                    <Badge className="absolute top-4 left-4">
+                      {featured.category}
+                    </Badge>
+                  </div>
+                  <div className="flex flex-col p-6 md:p-10">
+                    <h2 className="text-2xl md:text-4xl font-bold tracking-tight text-foreground mb-4 line-clamp-4">
+                      {featured.title}
+                    </h2>
+                    <p className="text-foreground/70 text-base md:text-lg leading-relaxed mb-8 line-clamp-4">
+                      {cleanExcerpt(featured.excerpt)}
+                    </p>
+                    <div className="mt-auto flex items-end justify-between gap-4">
+                      <div className="flex flex-col gap-1.5 text-sm text-foreground/60">
+                        <span className="flex items-center gap-2"><User className="h-4 w-4" aria-hidden="true" />{featured.author}</span>
+                        <span className="flex items-center gap-2"><Calendar className="h-4 w-4" aria-hidden="true" />{new Date(featured.published_at).toLocaleDateString('fr-FR')}</span>
+                      </div>
+                      <span className="inline-flex items-center gap-3 font-medium text-foreground">
+                        Lire l'article
+                        <span className="mn-fleche-ronde" aria-hidden="true"><ArrowRight className="h-4 w-4" /></span>
+                      </span>
+                    </div>
+                  </div>
+                </Link>
+              )}
+
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                {gridArticles.map((article: BlogArticle) => (
+                  <Link
+                    key={article.id}
+                    to={`/blog/${article.slug}`}
+                    className="mn-bento mn-spot group flex flex-col overflow-hidden"
+                    aria-label={`Lire l'article : ${article.title}`}
+                    data-r
+                  >
+                    <div className="relative h-48 overflow-hidden bg-[hsl(var(--mn-ivory)/0.04)]">
                       <img
                         src={optimizeImageUrl(article.image, 600)}
                         alt={article.title}
@@ -187,38 +237,31 @@ const Blog = () => {
                         decoding="async"
                         width={600}
                         height={400}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                        className="w-full h-full object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105 motion-reduce:transition-none"
                       />
                       <Badge className="absolute top-4 left-4">
                         {article.category}
                       </Badge>
                     </div>
-                    <CardContent className="p-6">
-                      <h2 className="text-xl font-semibold mb-3 line-clamp-2 group-hover:text-primary transition-colors">
+                    <div className="flex flex-1 flex-col p-6">
+                      <h2 className="text-xl font-bold tracking-tight text-foreground mb-3 line-clamp-2">
                         {article.title}
                       </h2>
-                      <p className="text-muted-foreground mb-4 line-clamp-3">
+                      <p className="text-foreground/70 mb-6 line-clamp-3">
                         {cleanExcerpt(article.excerpt)}
                       </p>
-                      <div className="flex items-center justify-between text-sm text-muted-foreground mb-4">
-                        <div className="flex items-center gap-2">
-                          <User className="h-4 w-4" />
-                          <span>{article.author}</span>
+                      <div className="mt-auto flex items-center justify-between gap-4 text-sm text-foreground/60">
+                        <div className="flex flex-col gap-1">
+                          <span className="flex items-center gap-2"><User className="h-4 w-4" aria-hidden="true" />{article.author}</span>
+                          <span className="flex items-center gap-2"><Calendar className="h-4 w-4" aria-hidden="true" />{new Date(article.published_at).toLocaleDateString('fr-FR')}</span>
                         </div>
-                        <div className="flex items-center gap-2">
-                          <Calendar className="h-4 w-4" />
-                          <span>{new Date(article.published_at).toLocaleDateString('fr-FR')}</span>
-                        </div>
+                        <span className="inline-flex items-center gap-3 font-medium text-foreground">
+                          Lire l'article
+                          <span className="mn-fleche-ronde" aria-hidden="true"><ArrowRight className="h-4 w-4" /></span>
+                        </span>
                       </div>
-                      <Link
-                        to={`/blog/${article.slug}`}
-                        className="inline-flex items-center text-primary hover:text-primary/80 font-medium group/link"
-                      >
-                        Lire l'article
-                        <ArrowRight className="ml-2 h-4 w-4 group-hover/link:translate-x-1 transition-transform" />
-                      </Link>
-                    </CardContent>
-                  </Card>
+                    </div>
+                  </Link>
                 ))}
               </div>
 
@@ -226,7 +269,7 @@ const Blog = () => {
               {totalPages > 1 && (
                 <div className="flex items-center justify-center gap-2 mt-12">
                   <Button
-                    variant="outline"
+                    variant="verre"
                     size="icon"
                     onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
                     disabled={currentPage === 1}
@@ -236,15 +279,22 @@ const Blog = () => {
                   </Button>
                   
                   <div className="flex items-center gap-1">
-                    {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
+                    {/* Fenêtre de pages (comme Stripe / GitHub) : première, dernière et voisines
+                        de la page courante ; les autres sont résumées par « … » pour tenir sur un téléphone. */}
+                    {Array.from({ length: totalPages }, (_, i) => i + 1)
+                      .filter((page) => page === 1 || page === totalPages || Math.abs(page - currentPage) <= 1)
+                      .flatMap((page, i, liste) => (i > 0 && page - liste[i - 1] > 1 ? [-page, page] : [page]))
+                      .map((page) => page < 0 ? (
+                      <span key={`ellipse${page}`} aria-hidden="true" className="w-6 text-center text-foreground/50">…</span>
+                    ) : (
                       <Button
                         key={page}
-                        variant={currentPage === page ? "default" : "outline"}
+                        variant={currentPage === page ? "default" : "verre"}
                         size="icon"
                         onClick={() => setCurrentPage(page)}
                         aria-current={currentPage === page ? "page" : undefined}
                         aria-label={`Page ${page}`}
-                        className="w-10 h-10"
+                        className="w-11 h-11"
                       >
                         {page}
                       </Button>
@@ -252,7 +302,7 @@ const Blog = () => {
                   </div>
                   
                   <Button
-                    variant="outline"
+                    variant="verre"
                     size="icon"
                     onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
                     disabled={currentPage === totalPages}
@@ -264,7 +314,7 @@ const Blog = () => {
               )}
 
               {/* Compteur d'articles */}
-              <p className="text-center text-muted-foreground mt-6">
+              <p className="text-center text-foreground/60 mt-6">
                 {filteredArticles.length} article{filteredArticles.length > 1 ? 's' : ''} au total
               </p>
             </>

@@ -728,7 +728,7 @@ const ItemDetail = ({ item, note, busy, onEdit, onSaveNote, onHide }: ItemDetail
       </div>
 
       {/* Aperçu identique à l'écran de salle */}
-      <div className="rounded-xl p-5 md:p-6" style={{ background: "linear-gradient(135deg, hsl(222 44% 25%) 0%, hsl(228 56% 13%) 100%)" }}>
+      <div className="rounded-xl p-5 md:p-6" style={{ background: "linear-gradient(135deg, hsl(var(--mn-nuit)) 0%, hsl(var(--mn-ink)) 100%)" }}>
         <div className="mn-eyebrow-light mb-4">Aperçu</div>
         {item.status === "draft" ? (
           <p className="py-6 text-center text-sm text-primary-foreground/60">Brouillon : rien à afficher avant le lancement.</p>

@@ -1,42 +1,31 @@
-import DarkSection from "@/components/DarkSection";
+/** Chiffres clés du Club, partagés entre /club et l'accueil. Texte inchangé.
+ *  Mise en scène façon Stripe : chiffres géants en dégradé qui défilent, légende dessous. */
+const CHIFFRES = [
+  { valeur: "50%", legende: "des entrepreneurs accompagnés se rémunèrent correctement dans les 2 ans après la création" },
+  { valeur: "3", legende: "contacts qualifiés en moyenne dès le premier mois d'adhésion" },
+  { valeur: "93%", legende: "des membres se disent \"très satisfaits ou satisfaits\" de leur expérience" },
+  { valeur: "90%", legende: "déclarent gagner du temps, de la clarté et de la sérénité après chaque session" },
+];
 
-/** Chiffres clés du Club, partagés entre /club et l'accueil. Texte inchangé. */
 const ImpactStats = () => (
-  <DarkSection halo="left">
-        <div className="container mx-auto px-4">
-          <div className="mn-eyebrow-light text-center mb-3">Impact mesuré</div>
-          <h2 className="font-editorial italic font-semibold text-center mb-12 text-primary-foreground">
-            Résultats concrets de l'accompagnement entrepreneur Mare Nostrum
-          </h2>
+  <section className="mn-section overflow-hidden">
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(ellipse 50% 60% at 15% 40%, hsl(var(--mn-nuit) / 0.8), transparent 70%)" }} />
+    <div className="mn-cadre relative">
+      <div className="mn-eyebrow-light mb-4" data-r>Impact mesuré</div>
+      <h2 className="mn-titre-section text-foreground max-w-4xl mb-12 md:mb-20" data-r>
+        Résultats concrets de l'accompagnement entrepreneur Mare Nostrum
+      </h2>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
-            <div className="text-center rounded-[var(--radius)] border border-primary-foreground/15 bg-primary-foreground/[0.06] backdrop-blur-sm shadow-glass p-6">
-              <div className="text-4xl md:text-5xl font-bold text-accent mb-3">50%</div>
-              <p className="text-sm text-primary-foreground/75">
-                des entrepreneurs accompagnés se rémunèrent correctement dans les 2 ans après la création
-              </p>
-            </div>
-            <div className="text-center rounded-[var(--radius)] border border-primary-foreground/15 bg-primary-foreground/[0.06] backdrop-blur-sm shadow-glass p-6">
-              <div className="text-4xl md:text-5xl font-bold text-accent mb-3">3</div>
-              <p className="text-sm text-primary-foreground/75">
-                contacts qualifiés en moyenne dès le premier mois d'adhésion
-              </p>
-            </div>
-            <div className="text-center rounded-[var(--radius)] border border-primary-foreground/15 bg-primary-foreground/[0.06] backdrop-blur-sm shadow-glass p-6">
-              <div className="text-4xl md:text-5xl font-bold text-accent mb-3">93%</div>
-              <p className="text-sm text-primary-foreground/75">
-                des membres se disent "très satisfaits ou satisfaits" de leur expérience
-              </p>
-            </div>
-            <div className="text-center rounded-[var(--radius)] border border-primary-foreground/15 bg-primary-foreground/[0.06] backdrop-blur-sm shadow-glass p-6">
-              <div className="text-4xl md:text-5xl font-bold text-accent mb-3">90%</div>
-              <p className="text-sm text-primary-foreground/75">
-                déclarent gagner du temps, de la clarté et de la sérénité après chaque session
-              </p>
-            </div>
+      <div className="mn-grille-filets sm:grid-cols-2 lg:grid-cols-4">
+        {CHIFFRES.map(({ valeur, legende }) => (
+          <div key={valeur + legende} className="mn-spot p-7 md:p-9" data-r>
+            <div className="mn-chiffre mb-5" data-compte>{valeur}</div>
+            <p className="text-[15px] leading-relaxed text-muted-foreground">{legende}</p>
           </div>
-        </div>
-      </DarkSection>
+        ))}
+      </div>
+    </div>
+  </section>
 );
 
 export default ImpactStats;

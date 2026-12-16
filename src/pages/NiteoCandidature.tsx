@@ -39,7 +39,6 @@ import partnerVenture from "@/assets/niteo/venture.png";
 import partnerTouleco from "@/assets/niteo/touleco.png";
 import partnerRoselab from "@/assets/niteo/roselab.png";
 import partnerToulouseWay from "@/assets/niteo/toulouse-way.png";
-import DarkSection from "@/components/DarkSection";
 
 const CTA_URL = "https://airtable.com/appZ8ykNuUOv89ou0/shrxZTmKppjTEHTjE";
 
@@ -61,14 +60,14 @@ function NiteoNotify() {
   return (
     <section
       className="py-16 md:py-20 relative overflow-hidden"
-      style={{ background: "linear-gradient(135deg, hsl(222 44% 25%) 0%, hsl(228 56% 13%) 100%)" }}
+      style={{ background: "linear-gradient(135deg, hsl(var(--mn-nuit)) 0%, hsl(var(--mn-ink)) 100%)" }}
     >
       {/* Glow */}
       <div className="absolute inset-0 pointer-events-none"
-        style={{ background: "radial-gradient(ellipse at 50% 100%, hsl(181 67% 54% / 0.15) 0%, transparent 60%)" }} />
+        style={{ background: "radial-gradient(ellipse at 50% 100%, hsl(var(--mn-turquoise) / 0.15) 0%, transparent 60%)" }} />
       {/* Stripe */}
       <div className="absolute inset-0 pointer-events-none"
-        style={{ backgroundImage: "repeating-linear-gradient(135deg, transparent 0 22px, hsl(181 67% 54% / 0.04) 22px 23px)" }} />
+        style={{ backgroundImage: "repeating-linear-gradient(135deg, transparent 0 22px, hsl(var(--mn-turquoise) / 0.04) 22px 23px)" }} />
 
       <div className="container mx-auto px-4 relative z-10 text-center">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg border border-turquoise/30 bg-turquoise/10 mb-6">
@@ -78,7 +77,7 @@ function NiteoNotify() {
           </span>
         </div>
 
-        <h2 className="font-editorial italic text-primary-foreground mb-3">
+        <h2 className="mn-titre-section text-primary-foreground mb-3">
           Soyez notifié(e) pour la 4ème édition
         </h2>
         <p className="text-primary-foreground/60 text-sm mb-8 max-w-md mx-auto">
@@ -107,7 +106,7 @@ function NiteoNotify() {
               size="sm"
               disabled={status === "loading"}
               className="shrink-0 cursor-pointer"
-              style={{ background: "hsl(var(--mn-turquoise))", color: "hsl(228 56% 13%)", minHeight: "44px" }}
+              style={{ background: "hsl(var(--mn-turquoise))", color: "hsl(var(--mn-ink))", minHeight: "44px" }}
             >
               {status === "loading" ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -355,6 +354,8 @@ const NiteoCandidature = () => {
     { q: "Combien de projets ont déjà été accompagnés ?", a: "Niteo a déjà accompagné 95 projets étudiants. Rejoins la communauté des entrepreneurs francophones à impact portée par Mare Nostrum." },
   ];
 
+  const photoRonde = "h-20 w-20 rounded-xl object-cover mx-auto mb-3 ring-1 ring-border";
+
   return (
     <div className="min-h-dvh flex flex-col bg-background text-foreground">
       <StructuredData data={structuredData} />
@@ -362,75 +363,83 @@ const NiteoCandidature = () => {
       <NiteoHeader />
 
       {/* ===== HERO ===== */}
-      <section className="relative pt-24 pb-16 md:pt-32 md:pb-24 bg-gradient-to-br from-primary via-primary to-accent overflow-hidden">
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute top-20 left-10 w-72 h-72 bg-accent rounded-full blur-3xl" />
-          <div className="absolute bottom-10 right-10 w-96 h-96 bg-primary-foreground rounded-full blur-3xl" />
+      <section className="relative overflow-hidden pt-28 pb-16 md:pt-40 md:pb-28">
+        <div className="mn-fond-heros" aria-hidden="true">
+          <span className="mn-faisceau" style={{ left: "10%" }} />
+          <span className="mn-faisceau" style={{ left: "50%" }} />
+          <span className="mn-faisceau" style={{ left: "80%" }} />
         </div>
-        <div className="container mx-auto px-4 relative z-10">
-          <div className="max-w-4xl mx-auto text-center">
-            <img src={logoNiteo} alt="Logo Niteo Toulouse 2026" className="h-20 md:h-32 mx-auto mb-6" />
-            <div className="mn-eyebrow-light mb-6">4ème édition · Toulouse</div>
-            <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold text-primary-foreground mb-6 leading-tight">
+        <div className="mn-cadre relative z-10">
+          <div className="max-w-4xl">
+            <img src={logoNiteo} alt="Logo Niteo Toulouse 2026" className="mn-entree mb-8 h-20 md:h-28 w-auto" style={{ ["--i" as string]: 0 }} />
+            <div className="mn-annonce mn-entree mb-6 block w-fit" style={{ ["--i" as string]: 1 }}>4ème édition · Toulouse</div>
+            <h1 className="mn-titre-heros mn-entree text-foreground mb-6 break-words" style={{ ["--i" as string]: 2 }}>
               Apprends à transformer ton idée en projet qui génère des revenus
             </h1>
-            <p className="text-lg md:text-xl text-primary-foreground/85 mb-4 max-w-2xl mx-auto">
+            <p className="mn-chapo mn-entree mb-4" style={{ ["--i" as string]: 3 }}>
               Étudiants et jeunes diplômés : développe tes soft skills, structure ton business et teste ton marché en 50h chrono.
             </p>
-            <p className="text-base text-primary-foreground/70 mb-10 max-w-2xl mx-auto">
+            <p className="mn-entree text-base text-muted-foreground mb-10 max-w-[62ch]" style={{ ["--i" as string]: 3 }}>
               La 4ème édition de Niteo arrive bientôt. En attendant, viens assister au Demo Day de l'édition en cours le 16 juin 2026.
             </p>
-
-            {/* Stats */}
-            <div className="grid grid-cols-2 md:grid-cols-5 gap-4 mb-10 max-w-4xl mx-auto">
-              {[
-                { value: "50h", label: "de programme" },
-                { value: "Gratuit", label: "100% financé" },
-                { value: "+10 000 EUR", label: "de dotations" },
-                { value: "30", label: "décideurs au jury" },
-                { value: "95", label: "projets accompagnés" },
-              ].map((s, i) => (
-                <div key={i} className="bg-primary-foreground/10 backdrop-blur-sm rounded-sm p-4">
-                  <div className="text-2xl md:text-3xl font-bold text-primary-foreground">{s.value}</div>
-                  <div className="text-sm text-primary-foreground/70">{s.label}</div>
-                </div>
-              ))}
-            </div>
-
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Link to="/reservation">
-                <Button size="lg" variant="secondary" className="shadow-[var(--shadow-medium)] hover:shadow-[var(--shadow-medium)] transition-shadow">
+            <div className="mn-cta-row mn-entree" style={{ ["--i" as string]: 4 }}>
+              <Button asChild size="lg" variant="secondary">
+                <Link to="/reservation">
                   Réserver ma place au Demo Day
-                  <ArrowRight className="ml-2 h-5 w-5" />
-                </Button>
-              </Link>
+                  <ArrowRight aria-hidden="true" />
+                </Link>
+              </Button>
             </div>
-            <p className="text-primary-foreground/60 text-sm mt-4">4ème édition - coming soon</p>
+            <p className="mn-entree text-muted-foreground text-sm mt-4" style={{ ["--i" as string]: 4 }}>4ème édition - coming soon</p>
           </div>
+        </div>
+      </section>
+
+      {/* ===== Preuves : bandeau à filets ===== */}
+      <section className="border-y border-border bg-[hsl(var(--mn-ink))]">
+        <div className="mn-cadre">
+          <ul className="grid grid-cols-2 md:grid-cols-5">
+            {[
+              { value: "50h", label: "de programme" },
+              { value: "Gratuit", label: "100% financé" },
+              { value: "+10 000 EUR", label: "de dotations" },
+              { value: "30", label: "décideurs au jury" },
+              { value: "95", label: "projets accompagnés" },
+            ].map((s, i) => (
+              <li key={i} className="py-6 pr-4 md:border-l md:border-border md:pl-6 md:first:border-l-0 md:first:pl-0" data-r>
+                <div className="text-2xl md:text-3xl font-bold text-foreground" data-compte>{s.value}</div>
+                <div className="text-sm text-muted-foreground">{s.label}</div>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
       {/* ===== NOTIFY - 4ème édition ===== */}
       <NiteoNotify />
 
-      {/* ===== POUR QUI ===== */}
-      <section className="py-16 md:py-24 bg-background">
-        <div className="container mx-auto px-4">
-          <h2 className="font-editorial italic text-center mb-4 text-foreground">
-            Pour qui ?
-          </h2>
-          <p className="text-center text-muted-foreground mb-4 max-w-2xl mx-auto">
-            Niteo s'adresse aux étudiants et jeunes diplômés qui veulent entreprendre à Toulouse
-          </p>
-          <p className="text-center text-muted-foreground/80 mb-12 max-w-2xl mx-auto text-sm">
-            Tu cherches à développer tes soft skills d'une façon différente ? Tu as envie d'entreprendre mais tu ne sais pas par où commencer ? Tant que l'entrepreneuriat t'intéresse, c'est le plus important.
-          </p>
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6 max-w-5xl mx-auto">
+      {/* ===== POUR QUI : titre collant + cartes ===== */}
+      <section className="mn-section">
+        <div className="mn-cadre grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-4">
+            <div className="lg:sticky lg:top-28">
+              <h2 className="mn-titre-section !text-[clamp(28px,14px+2vw,40px)] text-foreground mb-5" data-r>
+                Pour qui ?
+              </h2>
+              <p className="mn-chapo mb-4" data-r>
+                Niteo s'adresse aux étudiants et jeunes diplômés qui veulent entreprendre à Toulouse
+              </p>
+              <p className="text-muted-foreground text-sm" data-r>
+                Tu cherches à développer tes soft skills d'une façon différente ? Tu as envie d'entreprendre mais tu ne sais pas par où commencer ? Tant que l'entrepreneuriat t'intéresse, c'est le plus important.
+              </p>
+            </div>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2 lg:col-span-8 lg:grid-cols-3">
             {profiles.map((p, i) => (
-              <div key={i} className="text-center p-6 rounded-sm bg-secondary/50 hover:bg-secondary transition-colors">
-                <div className="bg-primary/10 w-14 h-14 shape-hex flex items-center justify-center mx-auto mb-4 text-primary">
+              <div key={i} className="mn-bento mn-spot group p-6" data-r>
+                <span className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-turquoise/10 text-turquoise ring-1 ring-turquoise/25 transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none">
                   {p.icon}
-                </div>
+                </span>
                 <h3 className="font-bold text-foreground mb-2">{p.label}</h3>
                 <p className="text-sm text-muted-foreground">{p.desc}</p>
               </div>
@@ -439,23 +448,25 @@ const NiteoCandidature = () => {
         </div>
       </section>
 
-      {/* ===== TON DEFI EN 50H ===== */}
-      <section className="py-16 md:py-24 bg-secondary/30">
-        <div className="container mx-auto px-4">
-          <h2 className="font-editorial italic text-center mb-4 text-foreground">
-            Ton défi en 50h chrono
-          </h2>
-          <p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto">
-            Un programme intensif et structuré pour passer de l'idée au pitch
-          </p>
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl mx-auto">
+      {/* ===== TON DEFI EN 50H : heures en chiffres géants ===== */}
+      <section className="mn-section-serree border-y border-border bg-[hsl(var(--mn-ink))]">
+        <div className="mn-cadre py-8 md:py-12">
+          <div className="mb-12 grid gap-6 md:mb-16 lg:grid-cols-2 lg:items-end lg:gap-16">
+            <h2 className="mn-titre-section text-foreground" data-r>
+              Ton défi en 50h chrono
+            </h2>
+            <p className="mn-chapo" data-r>
+              Un programme intensif et structuré pour passer de l'idée au pitch
+            </p>
+          </div>
+          <div className="mn-grille-filets md:grid-cols-2 lg:grid-cols-4" data-r>
             {parcours.map((item, i) => (
-              <div key={i} className="mn-card hover-lift p-8 text-center">
-                <div className="bg-gradient-to-br from-primary to-accent w-14 h-14 rounded-sm flex items-center justify-center mb-4 mx-auto">
+              <div key={i} className="group p-8 md:p-10">
+                <span className="mb-8 flex h-10 w-10 items-center justify-center rounded-lg bg-turquoise/10 text-turquoise ring-1 ring-turquoise/25 transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none [&_svg]:h-5 [&_svg]:w-5 [&_svg]:text-turquoise">
                   {item.icon}
-                </div>
-                <div className="text-3xl font-bold text-primary mb-2">{item.hours}</div>
-                <h3 className="text-xl font-bold mb-3 text-foreground">{item.title}</h3>
+                </span>
+                <div className="mn-chiffre mb-5" data-compte>{item.hours}</div>
+                <h3 className="mn-titre-carte text-foreground mb-3">{item.title}</h3>
                 <p className="text-muted-foreground text-sm">{item.desc}</p>
               </div>
             ))}
@@ -463,26 +474,26 @@ const NiteoCandidature = () => {
         </div>
       </section>
 
-      {/* ===== CE QUE TU VAS VIVRE ===== */}
-      <section className="py-16 md:py-24 bg-background">
-        <div className="container mx-auto px-4">
-          <h2 className="font-editorial italic text-center mb-12 text-foreground">
+      {/* ===== CE QUE TU VAS VIVRE : bento 2x2 ===== */}
+      <section className="mn-section">
+        <div className="mn-cadre">
+          <h2 className="mn-titre-section text-foreground max-w-3xl mb-12 md:mb-16" data-r>
             Ce que tu vas vivre concrètement
           </h2>
-          <div className="max-w-4xl mx-auto grid md:grid-cols-2 gap-8">
+          <div className="grid gap-4 md:grid-cols-2">
             {[
-              { icon: <Users className="h-6 w-6 text-accent" />, title: "Ateliers collectifs", desc: "Travaille avec d'autres étudiants entrepreneurs motivés. Échanges, entraide et dynamique de groupe pour avancer plus vite." },
-              { icon: <Target className="h-6 w-6 text-accent" />, title: "Coaching individuel sur mesure", desc: "Un coach dédié t'accompagne sur les défis spécifiques de ton projet. 2h de face-à-face pour débloquer les points clés." },
-              { icon: <BookOpen className="h-6 w-6 text-accent" />, title: "Plateforme e-learning", desc: "19h de contenu pédagogique accessible à ton rythme. Business model, marketing, finance, pitch : tout ce qu'il faut pour entreprendre." },
-              { icon: <Mic className="h-6 w-6 text-accent" />, title: "Pitcher devant des décideurs", desc: "Le Demo Day : ta chance de présenter ton projet devant 30 entrepreneurs, investisseurs et institutionnels toulousains." },
+              { icon: <Users className="h-6 w-6" aria-hidden="true" />, title: "Ateliers collectifs", desc: "Travaille avec d'autres étudiants entrepreneurs motivés. Échanges, entraide et dynamique de groupe pour avancer plus vite." },
+              { icon: <Target className="h-6 w-6" aria-hidden="true" />, title: "Coaching individuel sur mesure", desc: "Un coach dédié t'accompagne sur les défis spécifiques de ton projet. 2h de face-à-face pour débloquer les points clés." },
+              { icon: <BookOpen className="h-6 w-6" aria-hidden="true" />, title: "Plateforme e-learning", desc: "19h de contenu pédagogique accessible à ton rythme. Business model, marketing, finance, pitch : tout ce qu'il faut pour entreprendre." },
+              { icon: <Mic className="h-6 w-6" aria-hidden="true" />, title: "Pitcher devant des décideurs", desc: "Le Demo Day : ta chance de présenter ton projet devant 30 entrepreneurs, investisseurs et institutionnels toulousains." },
             ].map((item, i) => (
-              <div key={i} className="flex gap-4 p-6 rounded-sm bg-secondary/30 hover:bg-secondary/50 transition-colors">
-                <div className="flex-shrink-0 bg-accent/10 w-12 h-12 rounded-sm flex items-center justify-center">
+              <div key={i} className="mn-bento mn-spot group flex gap-5 p-7 md:p-8" data-r>
+                <span className="flex h-12 w-12 flex-none items-center justify-center rounded-xl bg-turquoise/10 text-turquoise ring-1 ring-turquoise/25 transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none">
                   {item.icon}
-                </div>
+                </span>
                 <div>
-                  <h3 className="font-bold text-foreground mb-2">{item.title}</h3>
-                  <p className="text-sm text-muted-foreground">{item.desc}</p>
+                  <h3 className="mn-titre-carte text-foreground mb-2">{item.title}</h3>
+                  <p className="text-muted-foreground">{item.desc}</p>
                 </div>
               </div>
             ))}
@@ -491,63 +502,65 @@ const NiteoCandidature = () => {
       </section>
 
       {/* ===== A LA CLE ===== */}
-      <section className="py-16 md:py-24 bg-secondary/30">
-        <div className="container mx-auto px-4">
-          <h2 className="font-editorial italic text-center mb-12 text-foreground">
+      <section className="mn-section-serree border-y border-border bg-[hsl(var(--mn-ink))]">
+        <div className="mn-cadre py-8 md:py-12">
+          <h2 className="mn-titre-section text-foreground mb-12" data-r>
             À la clé
           </h2>
-          <div className="max-w-5xl mx-auto">
-            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4 mb-12">
-              {benefices.map((b, i) => (
-                <div key={i} className="flex items-start gap-3 p-4 bg-card border border-border rounded-sm">
-                  <CheckCircle2 className="h-5 w-5 text-accent flex-shrink-0 mt-0.5" />
-                  <span className="text-sm text-foreground">{b}</span>
-                </div>
-              ))}
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4 mb-4">
+            {benefices.map((b, i) => (
+              <div key={i} className="mn-panneau flex items-start gap-3 p-5" data-r>
+                <CheckCircle2 className="mt-0.5 h-5 w-5 flex-none text-turquoise" aria-hidden="true" />
+                <span className="text-sm text-foreground">{b}</span>
+              </div>
+            ))}
+          </div>
+          <div className="grid gap-4 md:grid-cols-2">
+            <div className="mn-bord-vivant rounded-[20px] p-8 md:p-10" data-r>
+              <Trophy className="mb-6 h-10 w-10 text-turquoise" aria-hidden="true" />
+              <div className="mn-chiffre mb-3 !text-[clamp(36px,3vw+20px,56px)]">+10 000 EUR</div>
+              <p className="text-muted-foreground">de dotations pour les meilleurs projets</p>
             </div>
-            <div className="grid md:grid-cols-2 gap-6">
-              <div className="bg-gradient-to-br from-primary to-accent rounded-sm p-8 text-primary-foreground text-center">
-                <Trophy className="h-10 w-10 mx-auto mb-4" />
-                <div className="text-3xl font-bold mb-2">+10 000 EUR</div>
-                <p className="text-primary-foreground/80">de dotations pour les meilleurs projets</p>
-              </div>
-              <div className="bg-gradient-to-br from-accent to-primary rounded-sm p-8 text-primary-foreground text-center">
-                <Globe className="h-10 w-10 mx-auto mb-4" />
-                <div className="text-xl font-bold mb-2">Club Mare Nostrum</div>
-                <p className="text-primary-foreground/80">Intégration dans le réseau des entrepreneurs francophones à impact</p>
-              </div>
+            <div className="mn-bento mn-spot p-8 md:p-10" data-r>
+              <Globe className="mb-6 h-10 w-10 text-turquoise" aria-hidden="true" />
+              <div className="mn-titre-carte text-foreground mb-3">Club Mare Nostrum</div>
+              <p className="text-muted-foreground">Intégration dans le réseau des entrepreneurs francophones à impact</p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ===== CALENDRIER ===== */}
-      <section className="py-16 md:py-24 bg-background">
-        <div className="container mx-auto px-4">
-          <h2 className="font-editorial italic text-center mb-4 text-foreground">
-            Calendrier
-          </h2>
-          <p className="text-center text-muted-foreground mb-12">
-            Du 11 avril au 16 juin 2026 · Toulouse
-          </p>
-          <div className="max-w-3xl mx-auto">
-            <div className="space-y-4">
+      {/* ===== CALENDRIER : titre collant + frise ===== */}
+      <section className="mn-section">
+        <div className="mn-cadre grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-5">
+            <div className="lg:sticky lg:top-28">
+              <h2 className="mn-titre-section text-foreground mb-5" data-r>
+                Calendrier
+              </h2>
+              <p className="mn-chapo" data-r>
+                Du 11 avril au 16 juin 2026 · Toulouse
+              </p>
+            </div>
+          </div>
+          <div className="lg:col-span-7">
+            <div className="space-y-3">
               {timeline.map((t, i) => (
-                <div key={i} className={`flex items-center gap-4 p-4 rounded-sm border transition-colors ${t.active ? 'bg-accent/10 border-accent' : 'bg-card border-border'}`}>
-                  <div className={`w-10 h-10 shape-hex flex items-center justify-center flex-shrink-0 ${t.active ? 'bg-accent text-primary-foreground' : 'bg-primary/10 text-primary'}`}>
+                <div key={i} className={`group flex items-center gap-4 rounded-2xl border p-4 transition-colors ${t.active ? "border-turquoise/60 bg-turquoise/10" : "border-border bg-[hsl(var(--mn-ivory)/0.03)] hover:border-turquoise/30"}`} data-r>
+                  <span className={`flex h-10 w-10 flex-none items-center justify-center rounded-lg ${t.active ? "bg-turquoise text-[hsl(var(--mn-nuit))]" : "bg-turquoise/10 text-turquoise"}`}>
                     {t.icon}
-                  </div>
+                  </span>
                   <div className="flex-1">
                     <span className="font-bold text-foreground">{t.date}</span>
                     <span className="text-muted-foreground ml-2">{t.label}</span>
                   </div>
                   {i < timeline.length - 1 && (
-                    <ChevronRight className="h-4 w-4 text-muted-foreground hidden md:block" />
+                    <ChevronRight className="h-4 w-4 text-muted-foreground hidden md:block transition-transform group-hover:translate-x-1" aria-hidden="true" />
                   )}
                 </div>
               ))}
             </div>
-            <div className="mt-8 p-4 bg-destructive/10 border border-destructive/20 rounded-sm text-center">
+            <div className="mt-6 rounded-2xl border border-destructive/30 bg-destructive/10 p-4" data-r>
               <p className="text-sm text-foreground font-medium">
                 Présence obligatoire en présentiel à Toulouse pour tous les ateliers collectifs et le Demo Day.
               </p>
@@ -556,115 +569,115 @@ const NiteoCandidature = () => {
         </div>
       </section>
 
-      {/* ===== COACHS ET MENTORS ===== */}
-      <section className="py-16 md:py-24 bg-secondary/30">
-        <div className="container mx-auto px-4">
-          <h2 className="font-editorial italic text-center mb-4 text-foreground">
-            Tes coachs et mentors
-          </h2>
-          <p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto">
-            Des professionnels engagés pour t'accompagner dans ton aventure entrepreneuriale
-          </p>
-
-          {/* Parrain */}
-          <div className="max-w-md mx-auto mb-12 text-center">
-            <img src={bertrandSerp} alt="Bertrand Serp, parrain Niteo 2026" className="w-28 h-28 rounded-full object-cover mx-auto mb-4 border-4 border-accent" loading="lazy" />
-            <h3 className="text-xl font-bold text-foreground">Bertrand Serp</h3>
-            <p className="text-accent font-semibold mb-1">Parrain Niteo 2026</p>
-            <p className="text-sm text-muted-foreground">Vice-Président Toulouse Métropole en charge du numérique</p>
+      {/* ===== COACHS ET MENTORS : bento ===== */}
+      <section className="mn-section-serree border-y border-border bg-[hsl(var(--mn-ink))]">
+        <div className="mn-cadre py-8 md:py-12">
+          <div className="mb-12 grid gap-6 md:mb-16 lg:grid-cols-2 lg:items-end lg:gap-16">
+            <h2 className="mn-titre-section text-foreground" data-r>
+              Tes coachs et mentors
+            </h2>
+            <p className="mn-chapo" data-r>
+              Des professionnels engagés pour t'accompagner dans ton aventure entrepreneuriale
+            </p>
           </div>
 
-          {/* Equipe Mare Nostrum */}
-          <div className="mb-12">
-            <h3 className="text-xl font-bold text-center mb-8 text-foreground">Équipe Mare Nostrum</h3>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
-              {teamMareNostrum.map((m, i) => (
-                <div key={i} className="text-center">
-                  <img src={m.photo} alt={m.name} className="w-20 h-20 rounded-full object-cover mx-auto mb-3 border-2 border-border" loading="lazy" />
-                  <h4 className="font-bold text-sm text-foreground">{m.name}</h4>
-                  <p className="text-xs text-muted-foreground">{m.role}</p>
-                </div>
-              ))}
+          <div className="grid gap-4 lg:grid-cols-12">
+            <div className="mn-bord-vivant flex flex-col items-center justify-center rounded-[20px] p-8 text-center lg:col-span-4" data-r>
+              <img src={bertrandSerp} alt="Bertrand Serp, parrain Niteo 2026" className="h-28 w-28 rounded-2xl object-cover mb-4 ring-1 ring-turquoise/40" loading="lazy" />
+              <h3 className="text-xl font-bold text-foreground">Bertrand Serp</h3>
+              <p className="text-turquoise font-semibold mb-1">Parrain Niteo 2026</p>
+              <p className="text-sm text-muted-foreground">Vice-Président Toulouse Métropole en charge du numérique</p>
             </div>
-          </div>
 
-          {/* Coachs */}
-          <div className="mb-12">
-            <h3 className="text-xl font-bold text-center mb-8 text-foreground">Coachs</h3>
-            <div className="grid grid-cols-2 md:grid-cols-5 gap-6 max-w-5xl mx-auto">
-              {coachs.map((m, i) => (
-                <div key={i} className="text-center">
-                  <img src={m.photo} alt={m.name} className="w-20 h-20 rounded-full object-cover mx-auto mb-3 border-2 border-border" loading="lazy" />
-                  <h4 className="font-bold text-sm text-foreground">{m.name}</h4>
-                  <p className="text-xs text-muted-foreground">{m.role}</p>
-                </div>
-              ))}
+            <div className="mn-bento p-6 md:p-8 lg:col-span-8" data-r>
+              <h3 className="mn-titre-carte text-foreground mb-8">Équipe Mare Nostrum</h3>
+              <div className="grid grid-cols-2 gap-6 md:grid-cols-4 text-center">
+                {teamMareNostrum.map((m, i) => (
+                  <div key={i}>
+                    <img src={m.photo} alt={m.name} className={photoRonde} loading="lazy" />
+                    <h4 className="font-bold text-sm text-foreground">{m.name}</h4>
+                    <p className="text-xs text-muted-foreground">{m.role}</p>
+                  </div>
+                ))}
+              </div>
             </div>
-          </div>
 
-          {/* Experts & Entrepreneurs */}
-          <div>
-            <h3 className="text-xl font-bold text-center mb-8 text-foreground">Experts et entrepreneurs conseil</h3>
-            <div className="grid grid-cols-2 md:grid-cols-5 gap-6 max-w-5xl mx-auto">
-              {experts.map((m, i) => (
-                <div key={i} className="text-center">
-                  <img src={m.photo} alt={m.name} className="w-20 h-20 rounded-full object-cover mx-auto mb-3 border-2 border-border" loading="lazy" />
-                  <h4 className="font-bold text-sm text-foreground">{m.name}</h4>
-                  <p className="text-xs text-muted-foreground">{m.role}</p>
-                </div>
-              ))}
+            <div className="mn-bento p-6 md:p-8 lg:col-span-6" data-r>
+              <h3 className="mn-titre-carte text-foreground mb-8">Coachs</h3>
+              <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 text-center">
+                {coachs.map((m, i) => (
+                  <div key={i}>
+                    <img src={m.photo} alt={m.name} className={photoRonde} loading="lazy" />
+                    <h4 className="font-bold text-sm text-foreground">{m.name}</h4>
+                    <p className="text-xs text-muted-foreground">{m.role}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="mn-bento p-6 md:p-8 lg:col-span-6" data-r>
+              <h3 className="mn-titre-carte text-foreground mb-8">Experts et entrepreneurs conseil</h3>
+              <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 text-center">
+                {experts.map((m, i) => (
+                  <div key={i}>
+                    <img src={m.photo} alt={m.name} className={photoRonde} loading="lazy" />
+                    <h4 className="font-bold text-sm text-foreground">{m.name}</h4>
+                    <p className="text-xs text-muted-foreground">{m.role}</p>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ===== PARTENAIRES ===== */}
-      <section className="py-16 md:py-24 bg-background">
-        <div className="container mx-auto px-4">
-          <h2 className="font-editorial italic text-center mb-12 text-foreground">
+      {/* ===== PARTENAIRES : tuiles ivoire ===== */}
+      <section className="mn-section">
+        <div className="mn-cadre">
+          <h2 className="mn-titre-section text-foreground mb-12" data-r>
             Nos partenaires
           </h2>
-          <div className="grid grid-cols-3 md:grid-cols-5 gap-8 max-w-5xl mx-auto items-center">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5 md:gap-4">
             {partners.map((p, i) => (
-              <div key={i} className="flex items-center justify-center p-4 grayscale hover:grayscale-0 transition-all opacity-70 hover:opacity-100">
-                <img src={p.src} alt={p.alt} className="max-h-16 w-auto object-contain" loading="lazy" decoding="async" />
+              <div key={i} className="group flex h-24 items-center justify-center rounded-xl bg-ivory p-4 transition-transform duration-300 hover:-translate-y-1 motion-reduce:transition-none" data-r>
+                <img src={p.src} alt={p.alt} className="max-h-full max-w-full object-contain grayscale transition-[filter] duration-300 group-hover:grayscale-0" loading="lazy" decoding="async" />
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ===== DEMO DAY - COACHS & PARTENAIRES ===== */}
-      <section className="py-16 md:py-20 bg-background">
-        <div className="container mx-auto px-4">
-          <div className="max-w-3xl mx-auto rounded-sm border border-border overflow-hidden shadow-sm">
-            <div className="p-8 md:p-10" style={{ background: "linear-gradient(135deg, hsl(222 44% 25%) 0%, hsl(228 56% 13%) 100%)" }}>
-              <div className="mn-eyebrow-light mb-3">Mardi 16 juin 2026</div>
-              <h2 className="font-editorial italic text-primary-foreground mb-3">
-                Venez assister au Demo Day en tant qu'invité
-              </h2>
-              <p className="text-primary-foreground/75 mb-6 text-sm leading-relaxed">
-                Décideurs, professionnels, curieux - assistez aux pitchs des étudiants entrepreneurs.<br />
-                Accueil café · Pitchs · Remise des prix · Cocktail · Résidence Baragnon, 14h – 19h30
-              </p>
+      {/* ===== DEMO DAY - invité : panneau mis en avant ===== */}
+      <section className="mn-section-serree">
+        <div className="mn-cadre">
+          <div className="mn-bord-vivant rounded-[20px] p-8 md:p-14" data-r>
+            <div className="mn-eyebrow-turquoise mb-3">Mardi 16 juin 2026</div>
+            <h2 className="mn-titre-section text-foreground mb-4 max-w-3xl">
+              Venez assister au Demo Day en tant qu'invité
+            </h2>
+            <p className="mn-chapo mb-8">
+              Décideurs, professionnels, curieux - assistez aux pitchs des étudiants entrepreneurs.<br />
+              Accueil café · Pitchs · Remise des prix · Cocktail · Résidence Baragnon, 14h – 19h30
+            </p>
+            <Button asChild size="lg" variant="secondary" className="w-full sm:w-auto">
               <Link to="/reservation">
-                <Button variant="secondary">
-                  Réserver ma présence - 25 €
-                  <ArrowRight className="ml-2 h-4 w-4" />
-                </Button>
+                Réserver ma présence - 25 €
+                <ArrowRight aria-hidden="true" />
               </Link>
-            </div>
+            </Button>
           </div>
         </div>
       </section>
 
-      {/* ===== FAQ ===== */}
-      <section className="py-16 md:py-24 bg-secondary/30">
-        <div className="container mx-auto px-4">
-          <h2 className="font-editorial italic text-center mb-12 text-foreground">
-            Questions fréquentes
-          </h2>
-          <div className="max-w-3xl mx-auto">
+      {/* ===== FAQ : titre collant + accordéon ===== */}
+      <section className="mn-section">
+        <div className="mn-cadre grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-4">
+            <h2 className="mn-titre-section !text-[clamp(28px,14px+2vw,40px)] text-foreground lg:sticky lg:top-28" data-r>
+              Questions fréquentes
+            </h2>
+          </div>
+          <div className="lg:col-span-8" data-r>
             <Accordion type="single" collapsible className="w-full">
               {faqs.map((faq, i) => (
                 <AccordionItem key={i} value={`faq-${i}`}>
@@ -678,25 +691,31 @@ const NiteoCandidature = () => {
       </section>
 
       {/* ===== CTA FINAL ===== */}
-      <DarkSection>
-        <div className="container mx-auto px-4 text-center">
-          <h2 className="font-editorial italic text-primary-foreground mb-6">
+      <section className="relative overflow-hidden mn-section text-center">
+        <div className="mn-fond-heros" aria-hidden="true">
+          <span className="mn-faisceau" style={{ left: "20%" }} />
+          <span className="mn-faisceau" style={{ left: "60%" }} />
+        </div>
+        <div className="mn-cadre relative z-10">
+          <h2 className="mn-titre-heros text-foreground mx-auto max-w-4xl mb-6 break-words" data-r>
             La 4ème édition arrive bientôt
           </h2>
-          <p className="text-lg text-primary-foreground/80 mb-2 max-w-xl mx-auto">
+          <p className="mn-chapo mx-auto mb-3" data-r>
             95 projets déjà accompagnés · 4 éditions · Toulouse
           </p>
-          <p className="text-base text-primary-foreground/70 mb-10 max-w-xl mx-auto">
+          <p className="text-base text-muted-foreground mx-auto mb-10 max-w-xl" data-r>
             En attendant, viens assister au Demo Day de l'édition actuelle le 16 juin 2026 à la Résidence Baragnon.
           </p>
-          <Link to="/reservation">
-            <Button size="lg" variant="secondary" className="shadow-[var(--shadow-medium)] hover:shadow-[var(--shadow-lift)] transition-shadow">
-              Réserver ma place au Demo Day - 25 €
-              <ArrowRight className="ml-2 h-5 w-5" />
+          <div data-r>
+            <Button asChild size="lg" variant="secondary" className="w-full sm:w-auto" style={{ boxShadow: "var(--shadow-cta)" }}>
+              <Link to="/reservation">
+                Réserver ma place au Demo Day - 25 €
+                <ArrowRight aria-hidden="true" />
+              </Link>
             </Button>
-          </Link>
+          </div>
         </div>
-      </DarkSection>
+      </section>
 
     </div>
   );

@@ -39,7 +39,6 @@ import partnerVenture from "@/assets/niteo/venture.png";
 import partnerTouleco from "@/assets/niteo/touleco.png";
 import partnerRoselab from "@/assets/niteo/roselab.png";
 import partnerToulouseWay from "@/assets/niteo/toulouse-way.png";
-import DarkSection from "@/components/DarkSection";
 
 const NiteoToulouse = () => {
   const niteoSchema = [{
@@ -168,6 +167,11 @@ const NiteoToulouse = () => {
     { date: "16 juin", label: "Demo Day", icon: <Trophy className="h-5 w-5" /> },
   ];
 
+  const photoMembre = "h-20 w-20 md:h-24 md:w-24 rounded-xl object-cover mx-auto mb-3 ring-1 ring-border";
+  const nom = (name: string) => (
+    <div className="font-bold text-sm text-foreground">{name.split(' ')[0]} <span className="uppercase">{name.split(' ').slice(1).join(' ')}</span></div>
+  );
+
   return (
     <div className="min-h-dvh flex flex-col">
       <EnhancedSEOHead
@@ -181,46 +185,62 @@ const NiteoToulouse = () => {
       <Header />
       <main id="contenu" className="flex-1">
 
-      {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-primary to-accent py-16 md:py-32">
-        <div className="container mx-auto px-4 relative z-10">
-          <div className="max-w-4xl mx-auto text-center">
-            <img src={logoNiteo} alt="Logo Niteo 2026" fetchPriority="high" decoding="async" className="h-24 md:h-36 mx-auto mb-6 md:mb-8" />
-            <div className="mn-eyebrow-light mb-4 md:mb-6">Édition Toulouse 2026</div>
-            <h1 className="text-3xl md:text-6xl font-bold text-primary-foreground mb-4 md:mb-6">
+      {/* ── 1. Héros : logo, annonce, titre à gauche, bandeau de preuves ── */}
+      <section className="relative overflow-hidden -mt-24 pt-24 md:-mt-28 md:pt-28">
+        <div className="mn-fond-heros" aria-hidden="true">
+          <span className="mn-faisceau" style={{ left: "10%" }} />
+          <span className="mn-faisceau" style={{ left: "45%" }} />
+          <span className="mn-faisceau" style={{ left: "75%" }} />
+        </div>
+        <div className="mn-cadre relative z-10 grid items-center gap-10 py-16 md:py-28 lg:grid-cols-12">
+          <div className="lg:col-span-8">
+            <div className="mn-annonce mn-entree mb-8" style={{ ["--i" as string]: 0 }}>
+              <span aria-hidden="true" className="relative ml-2 flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-turquoise opacity-60 motion-reduce:animate-none" /><span className="relative inline-flex h-2 w-2 rounded-full bg-turquoise" /></span>
+              Édition Toulouse 2026
+            </div>
+            <h1 className="mn-titre-heros text-foreground mb-6 md:mb-8 break-words mn-entree" style={{ ["--i" as string]: 1 }}>
               50h pour passer de l'idée à l'entreprise
             </h1>
-            <p className="text-lg md:text-2xl text-primary-foreground/90 mb-8 md:mb-12">
+            <p className="mn-chapo mn-entree mb-10" style={{ ["--i" as string]: 2 }}>
               Le programme d'accélération entrepreneuriale pour étudiants en licence et master : Demo Day, 10 000€ de dotations, 30 décideurs
             </p>
-            <Button asChild size="lg" variant="secondary" className="w-full sm:w-auto">
-              <Link to="/contact">
-                Rejoindre Niteo 2026
-                <ArrowRight className="ml-2 h-5 w-5" />
-              </Link>
-            </Button>
+            <div className="mn-cta-row mn-entree" style={{ ["--i" as string]: 3 }}>
+              <Button asChild size="lg" variant="secondary">
+                <Link to="/contact">
+                  Rejoindre Niteo 2026
+                  <ArrowRight aria-hidden="true" />
+                </Link>
+              </Button>
+            </div>
+          </div>
+          <div className="mn-entree lg:col-span-4 lg:justify-self-end" style={{ ["--i" as string]: 3 }}>
+            <div className="mn-bord-vivant flex items-center justify-center rounded-[20px] p-6 md:p-8">
+              <div className="rounded-xl bg-ivory p-6 md:p-8">
+                <img src={logoNiteo} alt="Logo Niteo 2026" fetchPriority="high" decoding="async" className="h-24 md:h-36 w-auto" />
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Section 2: Enjeux pedagogiques */}
-      <section className="py-16 md:py-24 bg-background">
-        <div className="container mx-auto px-4">
-          <h2 className="font-editorial italic text-center mb-8 md:mb-12 text-foreground">
+      {/* ── 2. Enjeux pédagogiques : grille à filets 4 cases ── */}
+      <section className="mn-section">
+        <div className="mn-cadre">
+          <h2 className="mn-titre-section text-foreground max-w-3xl mb-12 md:mb-16" data-r>
             Les enjeux pédagogiques
           </h2>
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8 max-w-6xl mx-auto">
+          <div className="mn-grille-filets md:grid-cols-2 lg:grid-cols-4" data-r>
             {[
-              { icon: <GraduationCap className="h-8 w-8 text-primary" />, title: "Attirer plus d'étudiants", desc: "Proposer des formations alignées avec les attentes du marché et les aspirations des jeunes" },
-              { icon: <Lightbulb className="h-8 w-8 text-accent" />, title: "Compétences transversales", desc: "Développer le learning by doing, la créativité et l'autonomie entrepreneuriale" },
-              { icon: <Users className="h-8 w-8 text-primary" />, title: "Communauté alumni", desc: "Structurer une communauté d'anciens engagée et active dans l'écosystème" },
-              { icon: <Trophy className="h-8 w-8 text-accent" />, title: "Image d'insertion", desc: "Renforcer votre positionnement en matière d'insertion professionnelle et d'employabilité" },
+              { icon: <GraduationCap className="h-6 w-6" aria-hidden="true" />, title: "Attirer plus d'étudiants", desc: "Proposer des formations alignées avec les attentes du marché et les aspirations des jeunes" },
+              { icon: <Lightbulb className="h-6 w-6" aria-hidden="true" />, title: "Compétences transversales", desc: "Développer le learning by doing, la créativité et l'autonomie entrepreneuriale" },
+              { icon: <Users className="h-6 w-6" aria-hidden="true" />, title: "Communauté alumni", desc: "Structurer une communauté d'anciens engagée et active dans l'écosystème" },
+              { icon: <Trophy className="h-6 w-6" aria-hidden="true" />, title: "Image d'insertion", desc: "Renforcer votre positionnement en matière d'insertion professionnelle et d'employabilité" },
             ].map((item, i) => (
-              <div key={i} className="text-center p-6">
-                <div className="bg-primary/10 w-16 h-16 shape-hex flex items-center justify-center mx-auto mb-6">
+              <div key={i} className="group p-8 md:p-10">
+                <span className="mb-8 flex h-12 w-12 items-center justify-center rounded-xl bg-turquoise/10 text-turquoise ring-1 ring-turquoise/25 transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none">
                   {item.icon}
-                </div>
-                <h3 className="text-xl font-bold mb-4 text-foreground">{item.title}</h3>
+                </span>
+                <h3 className="mn-titre-carte text-foreground mb-3">{item.title}</h3>
                 <p className="text-muted-foreground">{item.desc}</p>
               </div>
             ))}
@@ -228,57 +248,63 @@ const NiteoToulouse = () => {
         </div>
       </section>
 
-      {/* Section 3: Pourquoi Niteo */}
-      <section className="py-16 md:py-24 bg-secondary/30">
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto text-center">
-            <h2 className="font-editorial italic mb-4 text-foreground">
-              Pourquoi Niteo ?
-            </h2>
-            <p className="text-lg text-muted-foreground mb-12">
-              Du latin "briller, prospérer" - Niteo incarne la volonté de faire rayonner les talents entrepreneuriaux de Toulouse.
-            </p>
-            <div className="grid md:grid-cols-3 gap-8">
-              {[
-                { icon: <Star className="h-7 w-7 text-primary-foreground" />, title: "Faire rayonner l'école", desc: "Positionnez votre établissement comme acteur clé de l'entrepreneuriat étudiant" },
-                { icon: <Briefcase className="h-7 w-7 text-primary-foreground" />, title: "Accompagner les jeunes", desc: "Offrez à vos étudiants un tremplin concret vers la création d'entreprise" },
-                { icon: <Award className="h-7 w-7 text-primary-foreground" />, title: "Valoriser l'enseignement", desc: "Renforcez l'image de l'enseignement supérieur toulousain à travers l'entrepreneuriat" },
-              ].map((item, i) => (
-                <div key={i} className="mn-card hover-lift p-8">
-                  <div className="bg-gradient-to-br from-primary to-accent w-14 h-14 rounded-sm flex items-center justify-center mb-6 mx-auto">
-                    {item.icon}
-                  </div>
-                  <h3 className="text-xl font-bold mb-4 text-foreground">{item.title}</h3>
+      {/* ── 3. Pourquoi Niteo : titre collant, trois cartes ── */}
+      <section className="mn-section-serree border-y border-border bg-[hsl(var(--mn-ink))]">
+        <div className="mn-cadre grid gap-12 lg:grid-cols-12 lg:gap-16 py-8 md:py-12">
+          <div className="lg:col-span-5">
+            <div className="lg:sticky lg:top-32">
+              <h2 className="mn-titre-section text-foreground mb-6" data-r>
+                Pourquoi Niteo ?
+              </h2>
+              <p className="mn-chapo" data-r>
+                Du latin "briller, prospérer" - Niteo incarne la volonté de faire rayonner les talents entrepreneuriaux de Toulouse.
+              </p>
+            </div>
+          </div>
+          <div className="grid gap-4 lg:col-span-7">
+            {[
+              { icon: <Star className="h-6 w-6" aria-hidden="true" />, title: "Faire rayonner l'école", desc: "Positionnez votre établissement comme acteur clé de l'entrepreneuriat étudiant" },
+              { icon: <Briefcase className="h-6 w-6" aria-hidden="true" />, title: "Accompagner les jeunes", desc: "Offrez à vos étudiants un tremplin concret vers la création d'entreprise" },
+              { icon: <Award className="h-6 w-6" aria-hidden="true" />, title: "Valoriser l'enseignement", desc: "Renforcez l'image de l'enseignement supérieur toulousain à travers l'entrepreneuriat" },
+            ].map((item, i) => (
+              <div key={i} className="mn-bento mn-spot group flex items-start gap-6 p-7 md:p-8" data-r>
+                <span className="flex h-12 w-12 flex-none items-center justify-center rounded-xl bg-turquoise/10 text-turquoise ring-1 ring-turquoise/25 transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none">
+                  {item.icon}
+                </span>
+                <div>
+                  <h3 className="mn-titre-carte text-foreground mb-2">{item.title}</h3>
                   <p className="text-muted-foreground">{item.desc}</p>
                 </div>
-              ))}
-            </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Section 4: Parcours 50h */}
-      <section className="py-16 md:py-24 bg-background">
-        <div className="container mx-auto px-4">
-          <h2 className="font-editorial italic text-center mb-4 text-foreground">
-            Le parcours de 50 heures
-          </h2>
-          <p className="text-center text-muted-foreground mb-12 max-w-3xl mx-auto">
-            Un programme structuré et progressif, piloté par 6 collaborateurs dédiés
-          </p>
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl mx-auto">
+      {/* ── 4. Parcours de 50 heures : heures en chiffres géants ── */}
+      <section className="mn-section">
+        <div className="mn-cadre">
+          <div className="mb-12 grid gap-6 md:mb-16 lg:grid-cols-2 lg:items-end lg:gap-16">
+            <h2 className="mn-titre-section text-foreground" data-r>
+              Le parcours de 50 heures
+            </h2>
+            <p className="mn-chapo" data-r>
+              Un programme structuré et progressif, piloté par 6 collaborateurs dédiés
+            </p>
+          </div>
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
             {[
-              { icon: <BookOpen className="h-7 w-7 text-primary-foreground" />, hours: "19h", title: "E-learning", desc: "Formation en ligne flexible, accessible à tout moment" },
-              { icon: <Users className="h-7 w-7 text-primary-foreground" />, hours: "24h", title: "Sessions collectives", desc: "4 ateliers pratiques multi-écoles le samedi" },
-              { icon: <Target className="h-7 w-7 text-primary-foreground" />, hours: "2h", title: "Coaching individuel", desc: "Accompagnement personnalisé pour chaque porteur de projet" },
-              { icon: <Trophy className="h-7 w-7 text-primary-foreground" />, hours: "5h", title: "Demo Day", desc: "Pitch final devant un jury de professionnels et décideurs" },
+              { icon: <BookOpen className="h-5 w-5" aria-hidden="true" />, hours: "19h", title: "E-learning", desc: "Formation en ligne flexible, accessible à tout moment" },
+              { icon: <Users className="h-5 w-5" aria-hidden="true" />, hours: "24h", title: "Sessions collectives", desc: "4 ateliers pratiques multi-écoles le samedi" },
+              { icon: <Target className="h-5 w-5" aria-hidden="true" />, hours: "2h", title: "Coaching individuel", desc: "Accompagnement personnalisé pour chaque porteur de projet" },
+              { icon: <Trophy className="h-5 w-5" aria-hidden="true" />, hours: "5h", title: "Demo Day", desc: "Pitch final devant un jury de professionnels et décideurs" },
             ].map((item, i) => (
-              <div key={i} className="mn-card hover-lift p-8 text-center">
-                <div className="bg-gradient-to-br from-primary to-accent w-14 h-14 rounded-sm flex items-center justify-center mb-4 mx-auto">
-                  {item.icon}
+              <div key={i} className="mn-bento mn-spot group flex flex-col p-7 md:p-8" data-r>
+                <div className="mb-10 flex items-center justify-between">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-turquoise/10 text-turquoise ring-1 ring-turquoise/25 transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none">{item.icon}</span>
                 </div>
-                <div className="text-3xl font-bold text-primary mb-2">{item.hours}</div>
-                <h3 className="text-xl font-bold mb-3 text-foreground">{item.title}</h3>
+                <div className="mn-chiffre mb-6" data-compte>{item.hours}</div>
+                <h3 className="mn-titre-carte text-foreground mb-2">{item.title}</h3>
                 <p className="text-muted-foreground text-sm">{item.desc}</p>
               </div>
             ))}
@@ -286,188 +312,158 @@ const NiteoToulouse = () => {
         </div>
       </section>
 
-      {/* Section 5: 3 resultats immediats */}
-      <section className="py-16 md:py-24 bg-secondary/30">
-        <div className="container mx-auto px-4">
-          <h2 className="font-editorial italic text-center mb-12 text-foreground">
+      {/* ── 5. Trois résultats immédiats : trois colonnes à filets ── */}
+      <section className="mn-section-serree border-y border-border bg-[hsl(var(--mn-ink))]">
+        <div className="mn-cadre py-8 md:py-12">
+          <h2 className="mn-titre-section text-foreground mb-12 md:mb-16" data-r>
             3 résultats immédiats
           </h2>
-          <div className="max-w-6xl mx-auto grid md:grid-cols-3 gap-8">
-            <div className="mn-card p-8">
-              <div className="bg-primary/10 w-16 h-16 shape-hex flex items-center justify-center mx-auto mb-6">
-                <CheckCircle2 className="h-8 w-8 text-primary" />
+          <div className="mn-grille-filets md:grid-cols-3" data-r>
+            {[
+              { Icon: CheckCircle2, titre: "Pédagogie éprouvée", pts: ["Testée et validée", "Conforme Qualiopi", "Livrables concrets"] },
+              { Icon: Users, titre: "Écosystème mobilisé", pts: ["30 décideurs au Demo Day", "+10 000 EUR de dotations", "Réseau professionnel actif"] },
+              { Icon: Briefcase, titre: "Structure optimisée", pts: ["Programme clé en main", "Mutualisation inter-écoles", "Plateforme numérique dédiée"] },
+            ].map(({ Icon, titre, pts }) => (
+              <div key={titre} className="group p-8 md:p-10">
+                <span className="mb-6 flex h-12 w-12 items-center justify-center rounded-xl bg-turquoise/10 text-turquoise ring-1 ring-turquoise/25 transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none"><Icon className="h-6 w-6" aria-hidden="true" /></span>
+                <h3 className="mn-titre-carte text-foreground mb-5">{titre}</h3>
+                <ul className="space-y-3 text-muted-foreground text-sm md:text-base">
+                  {pts.map((p) => (
+                    <li key={p} className="flex items-start gap-2.5"><CheckCircle2 className="mt-0.5 h-4 w-4 flex-none text-turquoise" aria-hidden="true" /> {p}</li>
+                  ))}
+                </ul>
               </div>
-              <h3 className="text-xl font-bold mb-4 text-center text-foreground">Pédagogie éprouvée</h3>
-              <ul className="space-y-3 text-muted-foreground text-sm">
-                <li className="flex items-start gap-2"><CheckCircle2 className="h-4 w-4 text-accent flex-shrink-0 mt-0.5" /> Testée et validée</li>
-                <li className="flex items-start gap-2"><CheckCircle2 className="h-4 w-4 text-accent flex-shrink-0 mt-0.5" /> Conforme Qualiopi</li>
-                <li className="flex items-start gap-2"><CheckCircle2 className="h-4 w-4 text-accent flex-shrink-0 mt-0.5" /> Livrables concrets</li>
-              </ul>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── 6. Calendrier : frise verticale à gauche, titre collant ── */}
+      <section className="mn-section">
+        <div className="mn-cadre grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-5">
+            <div className="lg:sticky lg:top-32">
+              <h2 className="mn-titre-section text-foreground" data-r>
+                Calendrier 2026
+              </h2>
             </div>
-            <div className="mn-card p-8">
-              <div className="bg-accent/10 w-16 h-16 shape-hex flex items-center justify-center mx-auto mb-6">
-                <Users className="h-8 w-8 text-accent" />
-              </div>
-              <h3 className="text-xl font-bold mb-4 text-center text-foreground">Écosystème mobilisé</h3>
-              <ul className="space-y-3 text-muted-foreground text-sm">
-                <li className="flex items-start gap-2"><CheckCircle2 className="h-4 w-4 text-accent flex-shrink-0 mt-0.5" /> 30 décideurs au Demo Day</li>
-                <li className="flex items-start gap-2"><CheckCircle2 className="h-4 w-4 text-accent flex-shrink-0 mt-0.5" /> +10 000 EUR de dotations</li>
-                <li className="flex items-start gap-2"><CheckCircle2 className="h-4 w-4 text-accent flex-shrink-0 mt-0.5" /> Réseau professionnel actif</li>
-              </ul>
-            </div>
-            <div className="mn-card p-8">
-              <div className="bg-primary/10 w-16 h-16 shape-hex flex items-center justify-center mx-auto mb-6">
-                <Briefcase className="h-8 w-8 text-primary" />
-              </div>
-              <h3 className="text-xl font-bold mb-4 text-center text-foreground">Structure optimisée</h3>
-              <ul className="space-y-3 text-muted-foreground text-sm">
-                <li className="flex items-start gap-2"><CheckCircle2 className="h-4 w-4 text-accent flex-shrink-0 mt-0.5" /> Programme clé en main</li>
-                <li className="flex items-start gap-2"><CheckCircle2 className="h-4 w-4 text-accent flex-shrink-0 mt-0.5" /> Mutualisation inter-écoles</li>
-                <li className="flex items-start gap-2"><CheckCircle2 className="h-4 w-4 text-accent flex-shrink-0 mt-0.5" /> Plateforme numérique dédiée</li>
-              </ul>
+          </div>
+          <div className="relative lg:col-span-7">
+            <div className="absolute bottom-6 left-7 top-6 w-px bg-gradient-to-b from-turquoise/70 via-turquoise/30 to-transparent" aria-hidden="true" />
+            <div className="space-y-4">
+              {timeline.map((item, i) => (
+                <div key={i} className="group relative flex items-center gap-6 md:gap-8" data-r>
+                  <div className="relative z-10 flex h-14 w-14 flex-none items-center justify-center rounded-full border border-turquoise/40 bg-background text-turquoise transition-all duration-300 group-hover:scale-110 group-hover:bg-turquoise group-hover:text-[hsl(var(--mn-nuit))] motion-reduce:transition-none">
+                    {item.icon}
+                  </div>
+                  <div className="mn-bento flex-1 px-6 py-4">
+                    <div className="text-sm font-medium text-muted-foreground">{item.date}</div>
+                    <div className="text-lg md:text-xl font-bold text-foreground">{item.label}</div>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </div>
       </section>
 
-      {/* Parrain intégré dans la section équipe */}
+      {/* ── 7. Équipe Niteo : bento de groupes ── */}
+      <section className="mn-section-serree border-y border-border bg-[hsl(var(--mn-ink))]">
+        <div className="mn-cadre py-8 md:py-12">
+          <div className="mb-12 grid gap-6 md:mb-16 lg:grid-cols-2 lg:items-end lg:gap-16">
+            <h2 className="mn-titre-section text-foreground" data-r>
+              L'équipe Niteo
+            </h2>
+            <p className="mn-chapo" data-r>
+              Des entrepreneurs et coachs expérimentés au service de vos étudiants
+            </p>
+          </div>
 
-      {/* Section 7: Calendrier */}
-      <section className="py-16 md:py-24 bg-background">
-        <div className="container mx-auto px-4">
-          <h2 className="font-editorial italic text-center mb-16 text-foreground">
-            Calendrier 2026
-          </h2>
-          <div className="max-w-2xl mx-auto">
-            <div className="relative">
-              {/* Ligne verticale de connexion */}
-              <div className="absolute left-7 md:left-8 top-8 bottom-8 w-[3px] bg-gradient-to-b from-accent/60 via-accent/40 to-accent/20 rounded-full" />
-              
-              <div className="space-y-10 md:space-y-12">
-                {timeline.map((item, i) => (
-                  <div key={i} className="flex items-center gap-6 md:gap-8 group">
-                    {/* Cercle avec icone */}
-                    <div className="relative z-10 flex-shrink-0 w-14 h-14 md:w-16 md:h-16 bg-gradient-to-br from-primary to-accent rounded-full flex items-center justify-center text-primary-foreground shadow-[var(--shadow-medium)] group-hover:scale-110 transition-transform duration-300">
-                      {item.icon}
-                    </div>
-                    {/* Texte */}
-                    <div>
-                      <div className="text-sm font-medium text-muted-foreground">{item.date}</div>
-                      <div className="text-lg md:text-xl font-bold text-foreground">{item.label}</div>
-                    </div>
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
+            <div className="mn-bento p-6 md:p-8 lg:col-span-4" data-r>
+              <h3 className="mn-titre-carte text-foreground mb-8">L'équipe Mare Nostrum</h3>
+              <div className="grid grid-cols-2 gap-6 text-center">
+                {teamMareNostrum.map((member) => (
+                  <div key={member.name}>
+                    <img loading="lazy" decoding="async" width={96} height={96} src={member.photo} alt={member.name} className={photoMembre} />
+                    {nom(member.name)}
+                    <div className="text-xs text-muted-foreground whitespace-pre-line mt-1">{member.role}</div>
                   </div>
                 ))}
               </div>
             </div>
-          </div>
-        </div>
-      </section>
 
-      {/* Section 8: Equipe Niteo */}
-      <section className="py-16 md:py-24 bg-secondary/30">
-        <div className="container mx-auto px-4">
-          <h2 className="font-editorial italic text-center mb-4 text-foreground">
-            L'équipe Niteo
-          </h2>
-          <p className="text-center text-muted-foreground mb-12 max-w-3xl mx-auto">
-            Des entrepreneurs et coachs expérimentés au service de vos étudiants
-          </p>
-
-          <div className="max-w-7xl mx-auto">
-            {/* Row 1: Equipe Mare Nostrum + Entrepreneurs conseil + Parrain */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-8">
-              {/* Equipe Mare Nostrum */}
-              <div className="lg:col-span-4 mn-card p-6">
-                <h3 className="text-xl font-bold text-foreground mb-6 text-center">L'équipe Mare Nostrum</h3>
-                <div className="grid grid-cols-2 gap-6">
-                  {teamMareNostrum.map((member) => (
-                    <div key={member.name} className="text-center">
-                      <img loading="lazy" decoding="async" width={96} height={96} src={member.photo} alt={member.name} className="w-20 h-20 md:w-24 md:h-24 rounded-sm object-cover mx-auto mb-3" />
-                      <div className="font-bold text-sm text-foreground">{member.name.split(' ')[0]} <span className="uppercase">{member.name.split(' ').slice(1).join(' ')}</span></div>
-                      <div className="text-xs text-muted-foreground whitespace-pre-line mt-1">{member.role}</div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Entrepreneurs conseil */}
-              <div className="lg:col-span-6 mn-card mn-card-accent p-6 flex flex-col justify-center">
-                <h3 className="text-xl font-bold text-foreground mb-6 text-center">Les entrepreneurs conseil</h3>
-                <div className="flex justify-center gap-8">
-                  {teamEntrepreneursConseil.map((member) => (
-                    <div key={member.name} className="text-center max-w-[160px]">
-                      <img loading="lazy" decoding="async" width={96} height={96} src={member.photo} alt={member.name} className="w-20 h-20 md:w-24 md:h-24 rounded-sm object-cover mx-auto mb-3" />
-                      <div className="font-bold text-sm text-foreground">{member.name.split(' ')[0]} <span className="uppercase">{member.name.split(' ').slice(1).join(' ')}</span></div>
-                      <div className="text-xs text-muted-foreground whitespace-pre-line mt-1">{member.role}</div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Parrain */}
-              <div className="lg:col-span-2 mn-card mn-card-accent !bg-accent/10 p-6 flex flex-col items-center justify-center">
-                <img loading="lazy" decoding="async" width={96} height={96} src={bertrandSerp} alt="Bertrand SERP" className="w-20 h-20 md:w-24 md:h-24 rounded-sm object-cover mb-3" />
-                <div className="font-bold text-sm text-foreground">Bertrand <span className="uppercase">SERP</span></div>
-                <div className="text-xs text-muted-foreground text-center mt-1">Parrain<br />Vice-Président de<br />Toulouse Métropole</div>
+            <div className="mn-bento flex flex-col justify-center p-6 md:p-8 lg:col-span-5" data-r>
+              <h3 className="mn-titre-carte text-foreground mb-8">Les entrepreneurs conseil</h3>
+              <div className="flex flex-wrap justify-center gap-8 text-center">
+                {teamEntrepreneursConseil.map((member) => (
+                  <div key={member.name} className="max-w-[160px]">
+                    <img loading="lazy" decoding="async" width={96} height={96} src={member.photo} alt={member.name} className={photoMembre} />
+                    {nom(member.name)}
+                    <div className="text-xs text-muted-foreground whitespace-pre-line mt-1">{member.role}</div>
+                  </div>
+                ))}
               </div>
             </div>
 
-            {/* Row 2: Coachs + Experts + Alumni */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-              {/* Coachs */}
-              <div className="lg:col-span-6 mn-card p-6">
-                <h3 className="text-xl font-bold text-foreground mb-6 text-center">Les coachs</h3>
-                <div className="grid grid-cols-2 md:grid-cols-5 gap-6">
-                  {teamCoachs.map((member) => (
-                    <div key={member.name} className="text-center">
-                      {'photo' in member && member.photo ? (
-                        <img loading="lazy" decoding="async" width={96} height={96} src={member.photo as string} alt={member.name} className="w-20 h-20 md:w-24 md:h-24 rounded-sm object-cover mx-auto mb-3" />
-                      ) : (
-                        <div className="w-20 h-20 md:w-24 md:h-24 rounded-sm bg-muted flex items-center justify-center mx-auto mb-3">
-                          <span className="text-2xl font-bold text-muted-foreground">{member.name.charAt(0)}</span>
-                        </div>
-                      )}
-                      <div className="font-bold text-sm text-foreground">{member.name.split(' ')[0]} <span className="uppercase">{member.name.split(' ').slice(1).join(' ')}</span></div>
-                      <div className="text-xs text-muted-foreground whitespace-pre-line mt-1">{member.role}</div>
-                    </div>
-                  ))}
-                </div>
-              </div>
+            <div className="mn-bord-vivant flex flex-col items-center justify-center rounded-[18px] p-6 text-center lg:col-span-3" data-r>
+              <img loading="lazy" decoding="async" width={96} height={96} src={bertrandSerp} alt="Bertrand SERP" className={photoMembre} />
+              <div className="font-bold text-sm text-foreground">Bertrand <span className="uppercase">SERP</span></div>
+              <div className="text-xs text-muted-foreground text-center mt-1">Parrain<br />Vice-Président de<br />Toulouse Métropole</div>
+            </div>
 
-              {/* Experts */}
-              <div className="lg:col-span-4 mn-card mn-card-accent p-6">
-                <h3 className="text-xl font-bold text-foreground mb-6 text-center">Les experts</h3>
-                <div className="grid grid-cols-2 gap-6">
-                  {teamExperts.map((member) => (
-                    <div key={member.name} className="text-center">
-                      <img loading="lazy" decoding="async" width={96} height={96} src={member.photo} alt={member.name} className="w-20 h-20 md:w-24 md:h-24 rounded-sm object-cover mx-auto mb-3" />
-                      <div className="font-bold text-sm text-foreground">{member.name.split(' ')[0]} <span className="uppercase">{member.name.split(' ').slice(1).join(' ')}</span></div>
-                      <div className="text-xs text-muted-foreground whitespace-pre-line mt-1">{member.role}</div>
-                    </div>
-                  ))}
-                </div>
+            <div className="mn-bento p-6 md:p-8 lg:col-span-7" data-r>
+              <h3 className="mn-titre-carte text-foreground mb-8">Les coachs</h3>
+              <div className="grid grid-cols-2 gap-6 text-center md:grid-cols-5">
+                {teamCoachs.map((member) => (
+                  <div key={member.name}>
+                    {'photo' in member && member.photo ? (
+                      <img loading="lazy" decoding="async" width={96} height={96} src={member.photo as string} alt={member.name} className={photoMembre} />
+                    ) : (
+                      <div className="mx-auto mb-3 flex h-20 w-20 items-center justify-center rounded-xl bg-muted md:h-24 md:w-24">
+                        <span className="text-2xl font-bold text-muted-foreground">{member.name.charAt(0)}</span>
+                      </div>
+                    )}
+                    {nom(member.name)}
+                    <div className="text-xs text-muted-foreground whitespace-pre-line mt-1">{member.role}</div>
+                  </div>
+                ))}
               </div>
+            </div>
 
-              {/* Alumni badge */}
-              <div className="lg:col-span-2 mn-card mn-card-accent !bg-accent/10 p-6 flex flex-col items-center justify-center min-h-[160px]">
-                <div className="text-4xl font-bold text-accent mb-2">+95</div>
-                <div className="text-sm font-bold text-foreground text-center">alumni de nos<br />programmes</div>
+            <div className="mn-bento p-6 md:p-8 lg:col-span-3" data-r>
+              <h3 className="mn-titre-carte text-foreground mb-8">Les experts</h3>
+              <div className="grid grid-cols-2 gap-6 text-center">
+                {teamExperts.map((member) => (
+                  <div key={member.name}>
+                    <img loading="lazy" decoding="async" width={96} height={96} src={member.photo} alt={member.name} className={photoMembre} />
+                    {nom(member.name)}
+                    <div className="text-xs text-muted-foreground whitespace-pre-line mt-1">{member.role}</div>
+                  </div>
+                ))}
               </div>
+            </div>
+
+            <div className="mn-panneau flex min-h-[160px] flex-col items-center justify-center p-6 text-center lg:col-span-2" data-r>
+              <div className="mn-chiffre mb-3 !text-[clamp(40px,3vw+20px,56px)]" data-compte>+95</div>
+              <div className="text-sm font-bold text-foreground">alumni de nos<br />programmes</div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Section 10: Partenaires */}
-      <section className="py-16 md:py-24 bg-background">
-        <div className="container mx-auto px-4">
-          <h2 className="font-editorial italic text-center mb-4 text-foreground">
-            Partenaires écosystème
-          </h2>
-          <p className="text-center text-muted-foreground mb-12 max-w-3xl mx-auto">
-            Un réseau de partenaires engagés pour accompagner les talents
-          </p>
-          <div className="flex flex-wrap justify-center items-center gap-8 md:gap-12 max-w-5xl mx-auto">
+      {/* ── 8. Partenaires : tuiles ivoire ── */}
+      <section className="mn-section">
+        <div className="mn-cadre">
+          <div className="mb-12 grid gap-6 md:mb-14 lg:grid-cols-2 lg:items-end lg:gap-16">
+            <h2 className="mn-titre-section text-foreground" data-r>
+              Partenaires écosystème
+            </h2>
+            <p className="mn-chapo" data-r>
+              Un réseau de partenaires engagés pour accompagner les talents
+            </p>
+          </div>
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 md:gap-4">
             {partners.map((partner) => (
               <a
                 key={partner.alt}
@@ -475,9 +471,10 @@ const NiteoToulouse = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 title={partner.alt}
-                className="flex items-center justify-center h-16 md:h-20 cursor-pointer grayscale hover:grayscale-0 transition-all duration-300"
+                data-r
+                className="group flex h-24 items-center justify-center rounded-xl bg-ivory p-4 transition-transform duration-300 hover:-translate-y-1 motion-reduce:transition-none"
               >
-                <img loading="lazy" decoding="async" src={partner.src} alt={partner.alt} className="max-h-full max-w-[140px] md:max-w-[160px] object-contain" />
+                <img loading="lazy" decoding="async" src={partner.src} alt={partner.alt} className="max-h-full max-w-full object-contain grayscale transition-[filter] duration-300 group-hover:grayscale-0" />
               </a>
             ))}
           </div>
@@ -487,28 +484,32 @@ const NiteoToulouse = () => {
       {/* Section 11: FAQ */}
       <FAQSection title="Questions fréquentes sur Niteo" faqs={niteoFaqs} />
 
-      {/* Section 12: CTA final */}
-      <DarkSection>
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto text-center">
-            <h2 className="font-editorial italic mb-6 text-primary-foreground">
-              Rejoignez Niteo Toulouse 2026
-            </h2>
-            <p className="text-xl text-primary-foreground/90 mb-8">
-              Faites de votre établissement un acteur clé de l'entrepreneuriat étudiant à Toulouse
-            </p>
-            <Button asChild size="lg" variant="secondary" className="w-full sm:w-auto">
+      {/* ── 9. Appel final ── */}
+      <section className="relative overflow-hidden mn-section text-center">
+        <div className="mn-fond-heros" aria-hidden="true">
+          <span className="mn-faisceau" style={{ left: "20%" }} />
+          <span className="mn-faisceau" style={{ left: "60%" }} />
+        </div>
+        <div className="mn-cadre relative z-10">
+          <h2 className="mn-titre-heros text-foreground mx-auto max-w-4xl mb-6 md:mb-8 break-words" data-r>
+            Rejoignez Niteo Toulouse 2026
+          </h2>
+          <p className="mn-chapo mx-auto mb-10" data-r>
+            Faites de votre établissement un acteur clé de l'entrepreneuriat étudiant à Toulouse
+          </p>
+          <div data-r>
+            <Button asChild size="lg" variant="secondary" style={{ boxShadow: 'var(--shadow-cta)' }}>
               <Link to="/contact">
                 Rejoindre Niteo 2026
-                <ArrowRight className="ml-2 h-5 w-5" />
+                <ArrowRight aria-hidden="true" />
               </Link>
             </Button>
-            <p className="mt-6 text-primary-foreground/70 text-sm">
-              contact@marenostrum.tech | +33 6 17 35 81 67
-            </p>
           </div>
+          <p className="mt-8 text-sm text-muted-foreground" data-r>
+            contact@marenostrum.tech | +33 6 17 35 81 67
+          </p>
         </div>
-      </DarkSection>
+      </section>
 
       </main>
       <Footer />

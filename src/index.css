@@ -1,3 +1,11 @@
+/* Ubuntu, la police la plus proche du logo, servie par le site (préchargée dans index.html). */
+@font-face { font-family: 'Ubuntu'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/ubuntu-400.woff2') format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'Ubuntu'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/ubuntu-ext-400.woff2') format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: 'Ubuntu'; font-style: normal; font-weight: 500; font-display: swap; src: url('/fonts/ubuntu-500.woff2') format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'Ubuntu'; font-style: normal; font-weight: 500; font-display: swap; src: url('/fonts/ubuntu-ext-500.woff2') format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: 'Ubuntu'; font-style: normal; font-weight: 700; font-display: swap; src: url('/fonts/ubuntu-700.woff2') format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'Ubuntu'; font-style: normal; font-weight: 700; font-display: swap; src: url('/fonts/ubuntu-ext-700.woff2') format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -24,7 +32,7 @@ All colors MUST be HSL.
     --mn-muted: 224 14% 42%;                /* 5,26:1 sur ivoire (50 % donnait 3,97:1) */
     /* Turquoise de TEXTE sur fond clair : le turquoise de marque tombe à 1,59:1 sur ivoire.
        Cette variante sombre tient 5,8:1 sur ivoire et 6,5:1 sur blanc. Texte et liens uniquement. */
-    --mn-turquoise-texte: 181 90% 22%;
+    --mn-turquoise-texte: 181 67% 54%;   /* sombre : turquoise de marque (9,6:1 sur encre) */
 
     /* Palette des nuages de mots (écran de salle).
        Six teintes contrastées, toutes vérifiées à 4,5:1 minimum sur le dégradé
@@ -37,43 +45,47 @@ All colors MUST be HSL.
     --mn-cloud-5: 265 85% 80%;  /* lavande   */
     --mn-cloud-6: 152 60% 65%;  /* menthe    */
 
-    --background: 40 38% 94%;          /* Ivory global */
-    --foreground: 228 56% 13%;          /* Ink */
+    /* ── Refonte déc. 2026 (direction B, façon OpenAI / Vercel) : le site passe en sombre.
+       Mêmes couleurs de marque : fond encre, texte ivoire, action principale ivoire,
+       accent turquoise. Les anciennes valeurs claires vivent dans .mn-zone-claire-tokens
+       et dans les zones sombres « historiques » (voir plus bas). */
+    --background: 228 56% 13%;          /* Encre */
+    --foreground: 40 38% 94%;           /* Ivoire */
 
-    --card: 0 0% 100%;
-    --card-foreground: 228 56% 13%;
+    --card: 226 46% 17%;                /* Entre encre et nuit */
+    --card-foreground: 40 38% 94%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 228 56% 13%;
+    --popover: 226 46% 17%;
+    --popover-foreground: 40 38% 94%;
 
-    --primary: 222 44% 25%;             /* Nuit */
-    --primary-foreground: 40 38% 94%;   /* Ivory on nuit */
+    --primary: 40 38% 94%;              /* Ivoire : bouton principal clair sur fond sombre */
+    --primary-foreground: 222 44% 25%;  /* Nuit sur ivoire */
 
-    --secondary: 40 30% 90%;            /* Sand-tinted ivory */
-    --secondary-foreground: 222 44% 25%;
+    --secondary: 225 44% 16%;           /* Sections alternées, un ton au-dessus de l'encre */
+    --secondary-foreground: 40 38% 94%;
 
-    --muted: 40 25% 92%;
-    --muted-foreground: 224 14% 42%;    /* 5,26:1 sur ivoire, 4,83:1 sur sable */
+    --muted: 224 38% 21%;
+    --muted-foreground: 225 22% 74%;    /* 8,9:1 sur encre */
 
     --accent: 181 67% 54%;              /* Turquoise */
-    --accent-foreground: 222 44% 25%;   /* Nuit on turquoise */
+    --accent-foreground: 222 44% 25%;
 
-    --destructive: 0 84.2% 60.2%;
+    --destructive: 0 72% 60%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 222 44% 25% / 0.14;
-    --input: 222 30% 88%;
+    --border: 40 38% 94% / 0.1;
+    --input: 224 30% 30%;
     --ring: 181 67% 54%;
 
-    --radius: 0.875rem;                 /* 14px — cards */
+    --radius: 0.75rem;
 
-    --sidebar-background: 40 38% 96%;
-    --sidebar-foreground: 228 56% 13%;
-    --sidebar-primary: 222 44% 25%;
-    --sidebar-primary-foreground: 40 38% 94%;
-    --sidebar-accent: 40 25% 92%;
-    --sidebar-accent-foreground: 222 44% 25%;
-    --sidebar-border: 222 30% 88%;
+    --sidebar-background: 226 46% 15%;
+    --sidebar-foreground: 40 38% 94%;
+    --sidebar-primary: 40 38% 94%;
+    --sidebar-primary-foreground: 222 44% 25%;
+    --sidebar-accent: 224 38% 21%;
+    --sidebar-accent-foreground: 40 38% 94%;
+    --sidebar-border: 224 30% 26%;
     --sidebar-ring: 181 67% 54%;
 
     /* Mare Nostrum custom tokens */
@@ -99,8 +111,8 @@ All colors MUST be HSL.
 
     /* Échelle typographique (mesurée chez les concurrents).
        Titres : interpolés entre 480 px (mobile) et 1280 px (grand écran). */
-    --fs-h1: clamp(34px, 20.8px + 2.75vw, 56px);
-    --fs-h2: clamp(26px, 17.6px + 1.75vw, 40px);
+    --fs-h1: clamp(36px, 16px + 4.2vw, 80px);
+    --fs-h2: clamp(28px, 16px + 2.5vw, 48px);
     --fs-h3: clamp(20px, 17.6px + 0.5vw, 24px);
     --fs-lead: clamp(20px, 17.6px + 0.5vw, 24px);
     --fs-body: 17px;
@@ -108,6 +120,21 @@ All colors MUST be HSL.
   }
   @media (min-width: 1280px) {
     :root { --fs-body: 18px; --fs-micro: 14px; }
+  }
+
+
+  /* Zones sombres écrites pour l'ancien thème clair (dégradé nuit → encre, bande encre) :
+     elles gardent leurs jetons d'origine, leur texte « primary-foreground » reste ivoire. */
+  .mn-zone-sombre,
+  [style*="hsl(var(--mn-nuit)) 0%"],
+  [style*="background: hsl(var(--mn-ink))"],
+  [style*="rgb(36, 53, 92) 0%"],
+  .bg-ink {
+    --primary: 222 44% 25%;
+    --primary-foreground: 40 38% 94%;
+    --secondary: 40 30% 90%;
+    --secondary-foreground: 222 44% 25%;
+    --border: 40 38% 94% / 0.12;
   }
 
   .dark {
@@ -161,21 +188,21 @@ All colors MUST be HSL.
 
   body {
     @apply bg-background text-foreground font-sans antialiased;
-    font-feature-settings: "ss01", "ss02";
+    
     font-size: var(--fs-body);
     line-height: 1.6;
   }
 
-  /* DM Sans applied site-wide for headings & UI; Fraunces reserved for editorial accents */
+  /* Ubuntu (police du logo) partout : titres en gras, texte en normal */
   h1, h2, h3, h4 {
     @apply font-display tracking-tight;
     color: hsl(var(--foreground));
   }
 
   /* Titres : graisse 600 (pas 700), interligne serré. Tailles : voir --fs-* */
-  h1 { font-size: var(--fs-h1); line-height: 1.15; @apply font-semibold; letter-spacing: -0.03em; }
-  h2 { font-size: var(--fs-h2); line-height: 1.25; @apply font-semibold; letter-spacing: -0.025em; }
-  h3 { font-size: var(--fs-h3); line-height: 1.3; @apply font-semibold tracking-tight; }
+  h1 { font-size: var(--fs-h1); line-height: 1.1; @apply font-bold; letter-spacing: -0.025em; }
+  h2 { font-size: var(--fs-h2); line-height: 1.15; @apply font-bold; letter-spacing: -0.02em; }
+  h3 { font-size: var(--fs-h3); line-height: 1.25; @apply font-bold tracking-tight; }
   @media (min-width: 1280px) {
     h1 { line-height: 1.1; }
     h2 { line-height: 1.2; }
@@ -187,7 +214,7 @@ All colors MUST be HSL.
   p, li, blockquote, figcaption { text-wrap: pretty; }
 
   /* Sélection de texte aux couleurs de la marque */
-  ::selection { background: hsl(var(--mn-turquoise) / 0.28); color: hsl(var(--mn-ink)); }
+  ::selection { background: hsl(var(--mn-turquoise) / 0.35); color: hsl(var(--mn-ivory)); }
 
   /* Accessibility — visible focus rings (UI/UX checklist) */
   :focus-visible {
@@ -208,7 +235,8 @@ All colors MUST be HSL.
 @layer utilities {
 
   /* Editorial accent typeface */
-  .font-editorial { font-family: 'Fraunces', Georgia, serif; }
+  /* Refonte déc. 2026 : la police du logo (Ubuntu gras) remplace Fraunces italique. */
+  .font-editorial { font-family: 'Ubuntu', system-ui, sans-serif; font-style: normal !important; font-weight: 700 !important; }
 
   /* Micro labels (KIND / DATE / EYEBROW) */
   .mn-eyebrow {
@@ -217,7 +245,7 @@ All colors MUST be HSL.
     font-size: max(var(--fs-micro), 0.875rem);
     letter-spacing: 0.01em;
     font-weight: 700;
-    color: hsl(var(--mn-nuit));
+    color: hsl(var(--mn-turquoise));
   }
   .mn-eyebrow-muted {
     /* Casse normale : les surtitres en capitales espacées font « généré par IA »
@@ -235,7 +263,7 @@ All colors MUST be HSL.
     font-weight: 700;
     /* Nuit sur fond clair (le turquoise n'y atteint que 1,6:1). Sur fond sombre,
        ajouter text-[hsl(var(--mn-turquoise))] ou utiliser mn-eyebrow-light. */
-    color: hsl(var(--mn-nuit));
+    color: hsl(var(--mn-turquoise));
   }
 
   /* Card with brand border */
@@ -243,7 +271,7 @@ All colors MUST be HSL.
     /* Le fond vient du token de carte : un blanc brut était écrit ici, en
        contradiction avec la première règle du design system. */
     background: hsl(var(--card));
-    border: 1px solid hsl(var(--mn-nuit) / 0.14);
+    border: 1px solid hsl(var(--mn-ivory) / 0.1);
     border-radius: 14px;
     transition: border-color 0.2s var(--ease-mn), transform 0.2s var(--ease-mn), box-shadow 0.2s var(--ease-mn);
   }
@@ -252,10 +280,10 @@ All colors MUST be HSL.
      gauche (encadré d'information). Après .mn-card, sinon sa bordure l'écrase. */
   .mn-card.mn-card-top  { border-top: 3px solid hsl(var(--mn-turquoise)); }
   .mn-card.mn-card-left { border-left: 4px solid hsl(var(--mn-turquoise)); }
-  .mn-card:hover { border-color: hsl(var(--mn-nuit) / 0.3); }
+  .mn-card:hover { border-color: hsl(var(--mn-turquoise) / 0.4); }
 
   /* Plain hairline */
-  .mn-hairline { border-top: 1px solid hsl(var(--mn-nuit) / 0.14); }
+  .mn-hairline { border-top: 1px solid hsl(var(--mn-ivory) / 0.1); }
 
   /* Eyebrow for dark (navy) panel backgrounds */
   /* Variante pastille : l'étiquette de section dans une capsule à ombre douce
@@ -403,14 +431,165 @@ All colors MUST be HSL.
     .mn-link-u:hover::after { transform: scaleX(1); }
   }
 
+
+  /* ══ Refonte déc. 2026 — boîte à outils (direction B, relevé docs/REFONTE-2026-12-REFERENCES.md) ══ */
+
+  /* Grille de page : marges égales, largeur max 1216 px (multiples de 4). */
+  .mn-cadre { width: 100%; max-width: 1280px; margin-inline: auto; padding-inline: clamp(20px, 4vw, 32px); }
+  .mn-section { padding-block: clamp(64px, 7vw, 104px); position: relative; }
+  .mn-section-serree { padding-block: clamp(48px, 5vw, 72px); position: relative; }
+
+  /* Titres. Héros : grand et serré. Section : aligné à gauche, 32–56 px. */
+  .mn-titre-heros {
+    font-size: clamp(38px, 16px + 4.4vw, 76px);
+    line-height: 1.0;
+    letter-spacing: -0.035em;
+    font-weight: 700;
+    text-wrap: balance;
+  }
+  .mn-titre-section {
+    font-size: clamp(30px, 18px + 2.6vw, 56px);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    font-weight: 700;
+    text-wrap: balance;
+  }
+  .mn-titre-carte { font-size: clamp(20px, 17px + 0.6vw, 24px); line-height: 1.2; letter-spacing: -0.015em; font-weight: 700; }
+  /* Deuxième ton d'un titre (façon Linear) : même phrase, gris clair. */
+  .mn-ton-2 { color: hsl(var(--mn-ivory) / 0.55); }
+  .mn-chapo { font-size: clamp(18px, 16px + 0.45vw, 21px); line-height: 1.5; color: hsl(var(--muted-foreground)); max-width: 62ch; }
+
+  /* Pastille d'annonce (Vercel, Linear). */
+  .mn-annonce {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 6px 14px 6px 6px; border-radius: 10px;
+    font-size: 14px; font-weight: 500; color: hsl(var(--mn-ivory) / 0.85);
+    background: hsl(var(--mn-ivory) / 0.06); border: 1px solid hsl(var(--mn-ivory) / 0.12);
+    transition: background-color .25s var(--ease-mn), border-color .25s var(--ease-mn);
+  }
+  .mn-annonce > :first-child:not([aria-hidden]) { padding: 3px 8px; border-radius: 6px; background: hsl(var(--mn-turquoise) / 0.16); color: hsl(var(--mn-turquoise)); font-weight: 700; }
+  a.mn-annonce:hover { background: hsl(var(--mn-ivory) / 0.1); border-color: hsl(var(--mn-turquoise) / 0.4); }
+
+  /* Fond de héros : halo turquoise qui respire, faisceaux en diagonale, grille fine. */
+  .mn-fond-heros { position: absolute; inset: 0; overflow: hidden; pointer-events: none; isolation: isolate; }
+  .mn-fond-heros::before {
+    content: ""; position: absolute; inset: -20% -10% auto -10%; height: 120%;
+    background:
+      radial-gradient(ellipse 50% 45% at 30% 20%, hsl(var(--mn-turquoise) / 0.22), transparent 70%),
+      radial-gradient(ellipse 40% 40% at 85% 10%, hsl(var(--mn-nuit) / 0.9), transparent 70%);
+    animation: mn-respire 12s var(--ease-mn) infinite alternate;
+  }
+  .mn-fond-heros::after {
+    content: ""; position: absolute; inset: 0;
+    background-image:
+      linear-gradient(hsl(var(--mn-ivory) / 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--mn-ivory) / 0.045) 1px, transparent 1px);
+    background-size: 64px 64px;
+    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 20%, transparent 75%);
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 20%, transparent 75%);
+  }
+  .mn-faisceau {
+    position: absolute; top: -30%; width: 2px; height: 160%;
+    background: linear-gradient(180deg, transparent, hsl(var(--mn-turquoise) / 0.9) 45%, hsl(var(--mn-ivory) / 0.9) 50%, transparent);
+    filter: blur(0.5px); opacity: 0.55; transform: rotate(32deg);
+    box-shadow: 0 0 24px 4px hsl(var(--mn-turquoise) / 0.35);
+    animation: mn-faisceau 9s var(--ease-mn) infinite;
+  }
+  .mn-faisceau:nth-child(2) { animation-delay: -3s; animation-duration: 11s; opacity: .35; }
+  .mn-faisceau:nth-child(3) { animation-delay: -6s; animation-duration: 13s; opacity: .25; width: 1px; }
+  @keyframes mn-respire { from { transform: translate3d(0,0,0) scale(1); } to { transform: translate3d(4%, 3%, 0) scale(1.08); } }
+  @keyframes mn-faisceau { 0% { transform: translateX(-30vw) rotate(32deg); } 100% { transform: translateX(130vw) rotate(32deg); } }
+
+  /* Entrée au chargement (héros) : CSS seul, finie en 1,2 s, jamais bloquante. */
+  .mn-entree { animation: mn-entree 0.9s var(--ease-out-expo) both; animation-delay: calc(var(--i, 0) * 90ms + 60ms); }
+  @keyframes mn-entree { from { opacity: 0.35; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+  /* Apparitions au défilement (src/hooks/useReveal.ts). */
+  .mn-anim [data-r]:not([data-in]) { opacity: 0; transform: translateY(28px); }
+  .mn-anim [data-r="echelle"]:not([data-in]) { transform: scale(0.96); }
+  .mn-anim [data-r="masque"]:not([data-in]) { opacity: 1; transform: none; clip-path: inset(12% 12% 12% 12% round 18px); }
+  .mn-anim [data-r] {
+    transition: opacity .8s var(--ease-out-expo), transform .9s var(--ease-out-expo), clip-path 1.2s var(--ease-out-expo);
+    transition-delay: calc(var(--i, 0) * 80ms);
+  }
+  [data-r="masque"] { clip-path: inset(0 0 0 0 round 18px); }
+
+  /* Carte à halo qui suit la souris (useSpotlight pose --mx / --my). */
+  .mn-spot { position: relative; isolation: isolate; }
+  .mn-spot::before {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: -1; pointer-events: none;
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), hsl(var(--mn-turquoise) / 0.14), transparent 60%);
+    opacity: 0; transition: opacity .35s var(--ease-mn);
+  }
+  .mn-spot:hover::before { opacity: 1; }
+
+  /* Carte « bento » : verre sombre, filet clair qui s'allume au survol. */
+  .mn-bento {
+    border-radius: 18px;
+    background: linear-gradient(160deg, hsl(var(--mn-nuit) / 0.5), hsl(var(--mn-ink) / 0.55));
+    border: 1px solid hsl(var(--mn-ivory) / 0.09);
+    transition: border-color .3s var(--ease-mn), transform .3s var(--ease-mn), box-shadow .3s var(--ease-mn);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .mn-bento:hover { border-color: hsl(var(--mn-turquoise) / 0.4); transform: translateY(-3px); box-shadow: 0 24px 60px -24px hsl(var(--mn-turquoise) / 0.3); }
+  }
+  .mn-bento:active { transform: scale(0.99); }
+  /* Panneau plein (Linear) : grande surface, sans survol. */
+  .mn-panneau { border-radius: 20px; background: hsl(var(--mn-ivory) / 0.03); border: 1px solid hsl(var(--mn-ivory) / 0.08); }
+
+  /* Bordure dégradée qui tourne : réservée à LA carte mise en avant d'une section. */
+  @property --mn-angle { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+  .mn-bord-vivant { position: relative; border: 1px solid transparent; background:
+      linear-gradient(hsl(var(--card)), hsl(var(--card))) padding-box,
+      conic-gradient(from var(--mn-angle), hsl(var(--mn-turquoise) / 0.15), hsl(var(--mn-turquoise)), hsl(var(--mn-ivory) / 0.6), hsl(var(--mn-turquoise) / 0.15) 40%) border-box;
+    animation: mn-tourne 6s linear infinite; }
+  @keyframes mn-tourne { to { --mn-angle: 360deg; } }
+
+  /* Bouton rond à flèche en bas de carte (Linear). */
+  .mn-fleche-ronde {
+    display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; flex: none;
+    border-radius: 999px; border: 1px solid hsl(var(--mn-ivory) / 0.18); color: hsl(var(--mn-ivory));
+    transition: background-color .25s var(--ease-mn), color .25s var(--ease-mn), border-color .25s var(--ease-mn), transform .25s var(--ease-mn);
+  }
+  .group:hover .mn-fleche-ronde { background: hsl(var(--mn-turquoise)); color: hsl(var(--mn-nuit)); border-color: transparent; transform: translateX(2px); }
+
+  /* Chiffre géant en dégradé (Stripe). */
+  .mn-chiffre {
+    font-size: clamp(44px, 24px + 4vw, 80px); line-height: 1; font-weight: 700; letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+    background: linear-gradient(180deg, hsl(var(--mn-ivory)) 20%, hsl(var(--mn-turquoise)) 120%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+
+  /* Filets de grille entre cartes (Vercel) : la grille a un fond filet, les cases le fond de page. */
+  .mn-grille-filets { display: grid; gap: 1px; background: hsl(var(--mn-ivory) / 0.08); border: 1px solid hsl(var(--mn-ivory) / 0.08); border-radius: 20px; overflow: hidden; }
+  .mn-grille-filets > * { background: hsl(var(--background)); }
+
+  /* Fondu en bas d'un mur (témoignages). */
+  .mn-fondu-bas { -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent); mask-image: linear-gradient(180deg, #000 70%, transparent); }
+
+  /* Zone claire : rend les jetons clairs d'origine (tuiles de logos, bandeau ivoire). */
+  .mn-zone-claire {
+    --background: 40 38% 94%; --foreground: 228 56% 13%; --card: 0 0% 100%; --card-foreground: 228 56% 13%;
+    --primary: 222 44% 25%; --primary-foreground: 40 38% 94%; --secondary: 40 30% 90%; --secondary-foreground: 222 44% 25%;
+    --muted: 40 25% 92%; --muted-foreground: 224 14% 42%; --border: 222 44% 25% / 0.14; --mn-turquoise-texte: 181 90% 22%;
+    background: hsl(var(--background)); color: hsl(var(--foreground));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mn-fond-heros::before, .mn-faisceau, .mn-bord-vivant { animation: none !important; }
+    .mn-faisceau { display: none; }
+    .mn-entree { animation: none; }
+  }
+
   /* ── Hover effects uniquement sur devices avec pointeur précis ────── */
   @media (hover: hover) and (pointer: fine) {
     .hover-lift {
       transition: transform 0.2s var(--ease-mn), box-shadow 0.2s var(--ease-mn);
     }
     .hover-lift:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 24px hsl(228 56% 13% / 0.08);
+      transform: translateY(-3px);
+      box-shadow: 0 16px 40px -12px hsl(228 56% 4% / 0.6), 0 0 0 1px hsl(var(--mn-turquoise) / 0.18);
     }
   }
 
@@ -442,7 +621,7 @@ All colors MUST be HSL.
   }
 
   .blog-article-content h2 {
-    @apply text-2xl md:text-3xl font-bold text-foreground mt-12 mb-6 pb-4 border-b-2 border-primary/30;
+    @apply text-2xl md:text-3xl font-bold text-foreground mt-12 mb-6 pb-4 border-b-2 border-turquoise/30;
     position: relative;
   }
 
@@ -453,7 +632,7 @@ All colors MUST be HSL.
     bottom: -2px;
     width: 60px;
     height: 3px;
-    background: hsl(var(--primary));
+    background: hsl(var(--mn-turquoise));
     border-radius: 2px;
   }
 
@@ -497,7 +676,7 @@ All colors MUST be HSL.
     top: 0.65em;
     width: 8px;
     height: 8px;
-    background: hsl(var(--primary));
+    background: hsl(var(--mn-turquoise));
     border-radius: 50%;
   }
 
@@ -521,8 +700,8 @@ All colors MUST be HSL.
     top: 0;
     width: 28px;
     height: 28px;
-    background: hsl(var(--primary));
-    color: hsl(var(--primary-foreground));
+    background: hsl(var(--mn-turquoise));
+    color: hsl(var(--mn-ink));
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -532,7 +711,7 @@ All colors MUST be HSL.
   }
 
   .blog-article-content blockquote {
-    @apply my-8 py-6 px-8 bg-secondary/50 border-l-4 border-primary rounded-r-sm;
+    @apply my-8 py-6 px-8 bg-[hsl(var(--mn-ivory)/0.04)] border-l-4 border-turquoise rounded-r-sm;
     position: relative;
   }
 
@@ -542,8 +721,8 @@ All colors MUST be HSL.
     top: -10px;
     left: 20px;
     font-size: 4rem;
-    color: hsl(var(--primary) / 0.2);
-    font-family: Georgia, serif;
+    color: hsl(var(--mn-turquoise) / 0.3);
+    font-family: 'Ubuntu', sans-serif;
     line-height: 1;
   }
 
@@ -553,7 +732,7 @@ All colors MUST be HSL.
   }
 
   .blog-article-content a {
-    @apply text-primary underline underline-offset-2 hover:text-primary/80 transition-colors;
+    @apply text-turquoise underline decoration-turquoise/40 underline-offset-4 hover:decoration-turquoise transition-colors;
   }
 
   .blog-article-content hr {
@@ -631,8 +810,8 @@ All colors MUST be HSL.
     position: absolute;
     top: -0.1em;
     right: 0.15em;
-    font-family: 'Fraunces', Georgia, serif;
-    font-style: italic;
+    font-family: 'Ubuntu', system-ui, sans-serif;
+    font-weight: 700;
     font-size: 9rem;
     line-height: 1;
     color: hsl(var(--mn-turquoise) / 0.22);
@@ -646,17 +825,24 @@ All colors MUST be HSL.
 
   /* Barre de menu : surface translucide en classe (et non en style inline) pour que les
      réglages système « moins de transparence » / « plus de contraste » puissent la surcharger. */
+  /* Le logo (texte nuit) reste intact : il se pose sur une pastille ivoire. */
+  .mn-logo-pastille {
+    background: hsl(var(--mn-ivory));
+    border-radius: 10px;
+    padding: 4px 10px;
+  }
+
   .mn-header-surface {
-    background-color: hsl(var(--card) / 0.96);
-    -webkit-backdrop-filter: blur(20px);
-    backdrop-filter: blur(20px);
-    border: 1px solid hsl(var(--mn-nuit) / 0.12);
+    background-color: hsl(var(--mn-ink) / 0.72);
+    -webkit-backdrop-filter: blur(20px) saturate(1.4);
+    backdrop-filter: blur(20px) saturate(1.4);
+    border: 1px solid hsl(var(--mn-ivory) / 0.1);
     box-shadow: var(--shadow-soft);
     transition: background-color 0.2s var(--ease-mn), box-shadow 0.2s var(--ease-mn), height 0.2s var(--ease-mn);
   }
   .mn-header-surface[data-scrolled="true"] {
-    background-color: hsl(var(--card) / 0.82);
-    box-shadow: 0 4px 16px hsl(var(--mn-ink) / 0.08);
+    background-color: hsl(var(--mn-ink) / 0.86);
+    box-shadow: 0 8px 32px hsl(228 56% 6% / 0.5);
   }
 
   /* Boutons flottants (chat, retour en haut) : s'effacent tant que la bannière cookies est ouverte,
@@ -685,13 +871,13 @@ All colors MUST be HSL.
   .mn-header-surface { background-color: hsl(var(--background)) !important; }
 }
 @media (prefers-contrast: more) {
-  .mn-card, .mn-header-surface { border-color: hsl(var(--mn-nuit)) !important; }
-  .mn-btn { box-shadow: inset 0 0 0 1.5px hsl(var(--mn-nuit)); }
+  .mn-card, .mn-header-surface { border-color: hsl(var(--mn-ivory) / 0.6) !important; }
+  .mn-btn { box-shadow: inset 0 0 0 1.5px hsl(var(--mn-ivory)); }
 }
 
 /* Barre de défilement aux couleurs de la marque (retour d'audit, oct. 2026). */
-html { scrollbar-color: hsl(var(--mn-nuit)) hsl(var(--mn-ivory)); }
+html { scrollbar-color: hsl(var(--mn-nuit)) hsl(var(--mn-ink)); color-scheme: dark; }
 ::-webkit-scrollbar { width: 10px; height: 10px; }
-::-webkit-scrollbar-track { background: hsl(var(--mn-ivory)); }
-::-webkit-scrollbar-thumb { background: hsl(var(--mn-nuit)); border-radius: 999px; border: 2px solid hsl(var(--mn-ivory)); }
+::-webkit-scrollbar-track { background: hsl(var(--mn-ink)); }
+::-webkit-scrollbar-thumb { background: hsl(var(--mn-nuit)); border-radius: 999px; border: 2px solid hsl(var(--mn-ink)); }
 ::-webkit-scrollbar-thumb:hover { background: hsl(var(--mn-turquoise)); }

@@ -7,6 +7,7 @@ import { BrowserRouter, Routes, Route, useLocation, Navigate } from "react-route
 import { ScrollToTop } from "@/components/ScrollToTop";
 import { ScrollToTopButton } from "@/components/ScrollToTopButton";
 import { useSpotlight } from "@/hooks/useSpotlight";
+import { useReveal } from "@/hooks/useReveal";
 import { useAnalyticsPageView } from "@/hooks/useAnalyticsPageView";
 // Éléments flottants : chargés à la demande, hors du script d'entrée (le client Supabase
 // du chat n'est plus préchargé sur toutes les pages).
@@ -135,6 +136,7 @@ const AppContent = () => {
 
   useAnalyticsPageView();
   useSpotlight();
+  useReveal();
   const auRepos = useAuRepos();
   
   // Pour /healthz, afficher uniquement le JSON sans UI globale

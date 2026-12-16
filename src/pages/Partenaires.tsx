@@ -2,6 +2,9 @@ import Header from "@/components/Header";
 import PageHero from "@/components/PageHero";
 import Footer from "@/components/Footer";
 import EnhancedSEOHead from "@/components/EnhancedSEOHead";
+import { Button } from "@/components/ui/button";
+import { Link } from "react-router-dom";
+import { ArrowUpRight } from "lucide-react";
 
 // ── Partners ──────────────────────────────────────────────────
 import partnerToulouseMetropole from "@/assets/partners/toulouse-metropole.png";
@@ -75,7 +78,7 @@ const SCHOOLS = [
 
 function LogoGrid({ items }: { items: typeof PARTNERS }) {
   return (
-    <div className="flex flex-wrap justify-center items-center gap-8 md:gap-12">
+    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:gap-4 lg:grid-cols-4">
       {items.map((p) => (
         <a
           key={p.alt}
@@ -83,13 +86,13 @@ function LogoGrid({ items }: { items: typeof PARTNERS }) {
           target="_blank"
           rel="noopener noreferrer"
           title={p.alt}
-          className="flex items-center justify-center h-14 md:h-18 cursor-pointer grayscale hover:grayscale-0 opacity-70 hover:opacity-100 transition-all duration-300"
+          data-r
+          className="mn-bento mn-spot group relative flex h-32 md:h-40 items-center justify-center p-4 md:p-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-turquoise"
         >
-          <img loading="lazy" decoding="async"
-            src={p.src}
-            alt={p.alt}
-            className="max-h-14 md:max-h-16 max-w-[130px] md:max-w-[160px] object-contain"
-          />
+          <span className="flex h-20 w-full max-w-[200px] items-center justify-center rounded-xl bg-ivory p-4 transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-[1.03]">
+            <img loading="lazy" decoding="async" src={p.src} alt={p.alt} className="max-h-12 max-w-full object-contain" />
+          </span>
+          <ArrowUpRight aria-hidden="true" className="absolute right-3 top-3 h-4 w-4 text-turquoise opacity-0 -translate-x-1 translate-y-1 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0 group-hover:translate-y-0" />
         </a>
       ))}
     </div>
@@ -112,58 +115,50 @@ const Partenaires = () => (
       subtitle="Des institutions, des entreprises et des établissements d'enseignement engagés à nos côtés pour faire grandir l'entrepreneuriat dans la francophonie."
     />
 
-    {/* Section 1 - Partenaires institutionnels & économiques */}
-    <section className="py-16 md:py-24 bg-background">
-      <div className="container mx-auto px-4">
-        <div className="max-w-5xl mx-auto">
-          <div className="mn-eyebrow-turquoise text-center mb-3">Partenaires</div>
-          <h2 className="font-editorial italic text-center text-foreground mb-3">
-            Institutions & acteurs économiques
-          </h2>
-          <p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto text-sm md:text-base leading-relaxed">
+    <section className="mn-section">
+      <div className="mn-cadre">
+        <div className="grid gap-8 lg:grid-cols-12 lg:gap-14 mb-10 md:mb-14">
+          <div className="lg:col-span-6">
+            <div className="mn-eyebrow-turquoise mb-4" data-r>Partenaires</div>
+            <h2 className="mn-titre-section" data-r>Institutions & acteurs économiques</h2>
+          </div>
+          <p className="mn-chapo lg:col-span-6 lg:self-end" data-r>
             Collectivités, réseaux d'entrepreneurs, médias et organismes financiers qui soutiennent notre démarche.
           </p>
-          <LogoGrid items={PARTNERS} />
         </div>
+        <LogoGrid items={PARTNERS} />
       </div>
     </section>
 
-    {/* Divider */}
-    <div className="border-t border-border mx-auto w-full max-w-5xl px-4" />
-
-    {/* Section 2 - Établissements d'enseignement */}
-    <section className="py-16 md:py-24 bg-background">
-      <div className="container mx-auto px-4">
-        <div className="max-w-5xl mx-auto">
-          <div className="mn-eyebrow-turquoise text-center mb-3">Établissements partenaires</div>
-          <h2 className="font-editorial italic text-center text-foreground mb-3">
-            Écoles & universités
-          </h2>
-          <p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto text-sm md:text-base leading-relaxed">
+    <section className="mn-section" style={{ background: "radial-gradient(ellipse 60% 40% at 80% 0%, hsl(var(--mn-turquoise) / 0.08), transparent 70%)" }}>
+      <div className="mn-cadre">
+        <div className="grid gap-8 lg:grid-cols-12 lg:gap-14 mb-10 md:mb-14">
+          <div className="lg:col-span-6">
+            <div className="mn-eyebrow-turquoise mb-4" data-r>Établissements partenaires</div>
+            <h2 className="mn-titre-section" data-r>Écoles & universités</h2>
+          </div>
+          <p className="mn-chapo lg:col-span-6 lg:self-end" data-r>
             Les établissements d'enseignement supérieur qui nous font confiance pour former la prochaine génération d'entrepreneurs.
           </p>
-          <LogoGrid items={SCHOOLS} />
         </div>
+        <LogoGrid items={SCHOOLS} />
       </div>
     </section>
 
-    {/* CTA */}
-    <section className="py-16 md:py-24 bg-background border-t border-border">
-      <div className="container mx-auto px-4">
-        <div className="max-w-5xl mx-auto text-center">
-          <div className="mn-eyebrow-turquoise mb-3">Rejoindre l'écosystème</div>
-          <h2 className="font-editorial italic text-foreground mb-3">
-            Vous souhaitez devenir partenaire ?
-          </h2>
-          <p className="text-muted-foreground mb-10 max-w-2xl mx-auto text-sm md:text-base leading-relaxed">
+    <section className="mn-section relative overflow-hidden">
+      <div className="mn-fond-heros" aria-hidden="true"><span className="mn-faisceau" style={{ left: "25%" }} /></div>
+      <div className="mn-cadre relative z-10">
+        <div className="max-w-3xl">
+          <div className="mn-eyebrow-turquoise mb-4" data-r>Rejoindre l'écosystème</div>
+          <h2 className="mn-titre-section mb-6" data-r>Vous souhaitez devenir partenaire ?</h2>
+          <p className="mn-chapo mb-10" data-r>
             Parlons de votre structure et de la façon dont nous pouvons construire ensemble un impact durable sur l'entrepreneuriat francophone.
           </p>
-          <a
-            href="/contact"
-            className="inline-block px-8 py-4 bg-primary text-primary-foreground font-bold text-sm tracking-wide uppercase hover:bg-primary/90 transition-colors duration-200"
-          >
-            Nous contacter →
-          </a>
+          <div data-r>
+            <Button asChild size="lg" variant="secondary">
+              <Link to="/contact">Nous contacter →</Link>
+            </Button>
+          </div>
         </div>
       </div>
     </section>
