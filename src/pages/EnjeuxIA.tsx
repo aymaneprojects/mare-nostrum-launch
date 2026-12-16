@@ -10,7 +10,6 @@ const EnjeuxIA = () => {
 
   return (
     <FichePageFormation
-      annonce="NUMÉRIQUE / IA · Dirigeants"
       seo={
         <EnhancedSEOHead
           title="Les enjeux de l'intelligence artificielle pour les dirigeants | Mare Nostrum"
@@ -41,7 +40,6 @@ const EnjeuxIA = () => {
       }
       intro={
         <>
-          <div className="mn-eyebrow-turquoise mb-4" data-r>Pour qui</div>
           <p className="mn-chapo text-foreground/85" data-r>Dirigeants, conseils d'administration et comités d'entreprise : toute personne responsable de la stratégie ou de l'innovation de son organisation. Groupe limité à 12 participants maximum afin de garder un temps de débat collectif et des cas d'usage réels.</p>
         </>
       }
@@ -69,7 +67,6 @@ const EnjeuxIA = () => {
       }
       contact={
         <>
-          <div className="mn-eyebrow-light mb-6" data-r>Contact</div>
           <h2 className="mn-titre-section mx-auto mb-8 max-w-3xl break-words text-foreground" data-r>Demander la fiche formation détaillée</h2>
           <div className="mx-auto mb-8 flex items-center justify-center gap-4" data-r><img src={photoDirectrice} alt="" loading="lazy" decoding="async" className="h-14 w-14 rounded-full object-cover object-top ring-1 ring-border" /><p className="mn-chapo !mx-0 text-left">Julienne MUKABUCYANA, directrice du centre de formation</p></div>
           <p className="mb-10" data-r><a href="mailto:education@marenostrum.tech" className="inline-flex items-center gap-2 font-semibold text-turquoise underline underline-offset-4 hover:opacity-80"><Mail className="h-5 w-5" aria-hidden="true" />education@marenostrum.tech · réponse sous 48 h</a></p>

@@ -194,10 +194,6 @@ const NiteoToulouse = () => {
         </div>
         <div className="mn-cadre relative z-10 grid items-center gap-10 py-16 md:py-28 lg:grid-cols-12">
           <div className="lg:col-span-8">
-            <div className="mn-annonce mn-entree mb-8" style={{ ["--i" as string]: 0 }}>
-              <span aria-hidden="true" className="relative ml-2 flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-turquoise opacity-60 motion-reduce:animate-none" /><span className="relative inline-flex h-2 w-2 rounded-full bg-turquoise" /></span>
-              Édition Toulouse 2026
-            </div>
             <h1 className="mn-titre-heros text-foreground mb-6 md:mb-8 break-words mn-entree" style={{ ["--i" as string]: 1 }}>
               50h pour passer de l'idée à l'entreprise
             </h1>

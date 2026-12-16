@@ -118,10 +118,6 @@ const Index = () => {
         <div className="hidden lg:block"><Suspense fallback={null}><HeroMap /></Suspense></div>
         <div className="mn-cadre relative z-10 grid min-h-[86svh] items-center py-16 md:py-24">
           <div className="max-w-4xl">
-            <div className="mn-annonce mn-entree mb-8" style={{ ["--i" as string]: 0 }}>
-              <span aria-hidden="true" className="relative ml-2 flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-turquoise opacity-60 motion-reduce:animate-none" /><span className="relative inline-flex h-2 w-2 rounded-full bg-turquoise" /></span>
-              Structure d'accompagnement à l'entrepreneuriat
-            </div>
             <h1 className="mn-titre-heros text-foreground mb-6 md:mb-8 break-words">
               <span className="mn-entree block" style={{ ["--i" as string]: 1 }}>Entre l’idée et les premiers clients, il y a une traversée.</span>
               <span className="mn-entree block text-turquoise" style={{ ["--i" as string]: 2 }}>Nous la menons avec vous.</span>
@@ -174,7 +170,6 @@ const Index = () => {
       {/* ── 3. Services : grille bento, légende « Titre. description » + flèche ronde (Linear) ── */}
       <section className="mn-section">
         <div className="mn-cadre">
-          <div className="mn-eyebrow-turquoise mb-4" data-r>Nos services</div>
           <h2 className="mn-titre-section text-foreground max-w-3xl mb-12 md:mb-16" data-r>
             Nous vous accompagnons à passer de l'idée à l'action.
           </h2>
@@ -230,7 +225,6 @@ const Index = () => {
             <img src={photoFresque} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" />
           </figure>
           <div>
-            <div className="mn-eyebrow-turquoise mb-4" data-r>À propos</div>
             <h2 className="mn-titre-section text-foreground mb-8" data-r>
               Qui sommes-nous ?
             </h2>
@@ -261,7 +255,6 @@ const Index = () => {
       {/* ── 7. Témoignages : mur en colonnes décalées (Supabase) ── */}
       <section className="mn-section">
         <div className="mn-cadre">
-          <div className="mn-eyebrow-turquoise mb-4" data-r>Témoignages</div>
           <h2 className="mn-titre-section text-foreground mb-12 md:mb-16" data-r>
             Ils nous font confiance
           </h2>
@@ -324,7 +317,6 @@ const Index = () => {
           <span className="mn-faisceau" style={{ left: "60%" }} />
         </div>
         <div className="mn-cadre relative z-10">
-          <div className="mn-eyebrow-light mb-6" data-r>Travaillons ensemble</div>
           <h2 className="mn-titre-heros text-foreground mx-auto max-w-4xl mb-6 md:mb-8 break-words" data-r>
             Prêt à construire l'avenir ensemble ?
           </h2>

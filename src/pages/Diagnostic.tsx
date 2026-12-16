@@ -206,10 +206,6 @@ const Diagnostic = () => {
             <div className="mn-cadre relative z-10">
               <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16">
               <div className="max-w-3xl">
-                <div className="mn-annonce mn-entree mb-8" style={{ ["--i" as string]: 0 }}>
-                  <span aria-hidden="true" className="relative ml-2 flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-turquoise opacity-60 motion-reduce:animate-none" /><span className="relative inline-flex h-2 w-2 rounded-full bg-turquoise" /></span>
-                  Diagnostic projet · Club Mare Nostrum
-                </div>
                 <h1 className="mn-titre-heros text-foreground mb-6 md:mb-8 break-words mn-entree" style={{ ["--i" as string]: 1 }}>
                   Où en est vraiment votre projet ?
                 </h1>

@@ -41,7 +41,6 @@ export const Coche = ({ children }: { children: ReactNode }) => (
 
 interface Props {
   seo: ReactNode;
-  annonce?: string;
   title: ReactNode;
   subtitle?: ReactNode;
   cta: ReactNode;
@@ -64,7 +63,7 @@ interface Props {
 /** Fiche formation commune aux pages du centre de formation (refonte déc. 2026) :
  *  héros → repères à filets → programme (titre collant + carte vivante + cartes) → méthodes
  *  et évaluation → preuve → handicap → appel final à faisceaux. Le texte reste dans chaque page. */
-const FichePageFormation = ({ seo, annonce, title, subtitle, cta, fil, faits, intro, objectifs, cartes, duo, preuve, handicap, contact }: Props) => (
+const FichePageFormation = ({ seo, title, subtitle, cta, fil, faits, intro, objectifs, cartes, duo, preuve, handicap, contact }: Props) => (
   <div className="min-h-dvh flex flex-col bg-background">
     {seo}
     <Header />
@@ -77,7 +76,6 @@ const FichePageFormation = ({ seo, annonce, title, subtitle, cta, fil, faits, in
       breadcrumbs={
         <>
           <Breadcrumbs items={fil} />
-          {annonce && <div className="mn-annonce mt-5"><span aria-hidden="true" className="relative ml-2 flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-turquoise opacity-60 motion-reduce:animate-none" /><span className="relative inline-flex h-2 w-2 rounded-full bg-turquoise" /></span>{annonce}</div>}
         </>
       }
     />

@@ -246,7 +246,6 @@ const About = () => {
         <div className="mn-cadre grid gap-10 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
             <div className="lg:sticky lg:top-32">
-              <div className="mn-eyebrow-turquoise mb-4" data-r>Nos origines</div>
               <h2 className="mn-titre-section" data-r>Notre histoire</h2>
             </div>
           </div>
@@ -271,7 +270,6 @@ const About = () => {
       <section className="mn-section relative" style={{ background: "radial-gradient(ellipse 60% 50% at 80% 0%, hsl(var(--mn-turquoise) / 0.08), transparent 70%)" }}>
         <div className="mn-cadre">
           <div className="max-w-3xl mb-12 md:mb-16">
-            <div className="mn-eyebrow-turquoise mb-4" data-r>Société à mission</div>
             <h2 className="mn-titre-section mb-5" data-r>Notre raison d'être</h2>
             <p className="mn-chapo" data-r>
               Société à mission, familiale et interculturelle, nous existons pour :
@@ -320,7 +318,6 @@ const About = () => {
         <div className="mn-cadre grid gap-10 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-4">
             <div className="lg:sticky lg:top-32">
-              <div className="mn-eyebrow-turquoise mb-4" data-r>Ce qui nous guide</div>
               <h2 className="mn-titre-section" data-r>Nos valeurs</h2>
             </div>
           </div>
@@ -342,7 +339,6 @@ const About = () => {
       <section className="mn-section" style={{ background: "radial-gradient(ellipse 50% 40% at 15% 100%, hsl(var(--mn-turquoise) / 0.07), transparent 70%)" }}>
         <div className="mn-cadre">
           <div className="max-w-3xl mb-12 md:mb-16">
-            <div className="mn-eyebrow-turquoise mb-4" data-r>Les visages de Mare Nostrum</div>
             <h2 className="mn-titre-section" data-r>Notre équipe</h2>
           </div>
           <div className="mn-grille-filets grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
@@ -387,7 +383,6 @@ const About = () => {
       <section className="mn-section" style={{ background: "radial-gradient(ellipse 60% 45% at 50% 0%, hsl(var(--mn-turquoise) / 0.12), transparent 70%), hsl(var(--mn-nuit))" }}>
         <div className="mn-cadre">
           <div className="max-w-3xl mb-12 md:mb-16">
-            <div className="mn-eyebrow-turquoise mb-4" data-r>Impact mesuré</div>
             <h2 className="mn-titre-section mb-5" data-r>Nos chiffres clés</h2>
             <p className="mn-chapo" data-r>
               Depuis 2023, Mare Nostrum accompagne entrepreneurs et établissements avec impact et excellence
