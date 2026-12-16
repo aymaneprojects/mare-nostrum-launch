@@ -37,7 +37,7 @@ function StarRating({ value, onChange }: { value: number; onChange: (v: number) 
           onClick={() => onChange(star)}
           onMouseEnter={() => setHover(star)}
           onMouseLeave={() => setHover(0)}
-          className="focus:outline-none touch-manipulation active:scale-90 transition-transform"
+          className="rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-ring touch-manipulation active:scale-90 transition-transform"
           style={{ padding: "6px", margin: "-6px 2px" }}
           aria-label={`${star} étoile${star > 1 ? "s" : ""}`}
         >

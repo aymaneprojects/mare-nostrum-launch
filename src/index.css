@@ -105,7 +105,7 @@ All colors MUST be HSL.
     /* Carte de verre sur fond sombre : étalement négatif, l'ombre reste sous la carte. */
     --shadow-glass: 0 18px 40px -20px hsl(228 56% 13% / 0.45), inset 0 1px 0 hsl(0 0% 100% / 0.08);
     /* Survol d'un bouton : l'ombre grandit sous lui. */
-    --shadow-btn-hover: 0 10px 22px -10px hsl(228 56% 13% / 0.35);
+    --shadow-btn-hover: 0 10px 22px -10px hsl(var(--mn-turquoise) / 0.55), 0 4px 8px -4px hsl(181 60% 20% / 0.35);
     --ombre-barre: 0 -12px 40px -12px hsl(var(--mn-ink) / 0.9);
     --ombre-en-tete: 0 8px 32px hsl(228 56% 6% / 0.5);
 
@@ -627,7 +627,7 @@ All colors MUST be HSL.
   .mn-grille-filets > * { background: hsl(var(--background)); }
 
   /* Fondu en bas d'un mur (témoignages). */
-  .mn-fondu-bas { -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent); mask-image: linear-gradient(180deg, #000 70%, transparent); }
+  .mn-fondu-bas { -webkit-mask-image: linear-gradient(180deg, rgb(0 0 0 / 1.0) 70.0%, rgb(0 0 0 / 0.926) 75.0%, rgb(0 0 0 / 0.741) 80.0%, rgb(0 0 0 / 0.5) 85.0%, rgb(0 0 0 / 0.259) 90.0%, rgb(0 0 0 / 0.074) 95.0%, rgb(0 0 0 / 0.0) 100.0%); mask-image: linear-gradient(180deg, rgb(0 0 0 / 1.0) 70.0%, rgb(0 0 0 / 0.926) 75.0%, rgb(0 0 0 / 0.741) 80.0%, rgb(0 0 0 / 0.5) 85.0%, rgb(0 0 0 / 0.259) 90.0%, rgb(0 0 0 / 0.074) 95.0%, rgb(0 0 0 / 0.0) 100.0%); }
 
   /* Zone claire : rend les jetons clairs d'origine (tuiles de logos, bandeau ivoire). */
   .mn-zone-claire {
@@ -861,8 +861,8 @@ All colors MUST be HSL.
      pour l'accessibilité. */
   .mn-marquee:focus-within .mn-marquee-track { animation-play-state: paused; }
   .mn-marquee-mask {
-    -webkit-mask-image: linear-gradient(to right, transparent, hsl(var(--mn-ink)) 8%, hsl(var(--mn-ink)) 92%, transparent);
-    mask-image: linear-gradient(to right, transparent, hsl(var(--mn-ink)) 8%, hsl(var(--mn-ink)) 92%, transparent);
+    -webkit-mask-image: linear-gradient(to right, rgb(0 0 0 / 0.0) 0.0%, rgb(0 0 0 / 0.156) 2.0%, rgb(0 0 0 / 0.5) 4.0%, rgb(0 0 0 / 0.844) 6.0%, rgb(0 0 0 / 1.0) 8.0%, rgb(0 0 0 / 1.0) 92.0%, rgb(0 0 0 / 0.844) 94.0%, rgb(0 0 0 / 0.5) 96.0%, rgb(0 0 0 / 0.156) 98.0%, rgb(0 0 0 / 0.0) 100.0%);
+    mask-image: linear-gradient(to right, rgb(0 0 0 / 0.0) 0.0%, rgb(0 0 0 / 0.156) 2.0%, rgb(0 0 0 / 0.5) 4.0%, rgb(0 0 0 / 0.844) 6.0%, rgb(0 0 0 / 1.0) 8.0%, rgb(0 0 0 / 1.0) 92.0%, rgb(0 0 0 / 0.844) 94.0%, rgb(0 0 0 / 0.5) 96.0%, rgb(0 0 0 / 0.156) 98.0%, rgb(0 0 0 / 0.0) 100.0%);
   }
 
   /* ── Grand guillemet en filigrane (décoratif, hors DOM) ──────────── */
@@ -981,7 +981,7 @@ html[data-theme="clair"] {
   --sidebar-ring: 181 90% 28%;
 
   --shadow-glass: 0 12px 28px -16px hsl(228 56% 13% / 0.18), inset 0 1px 0 hsl(0 0% 100% / 0.7);
-  --shadow-btn-hover: 0 10px 22px -10px hsl(228 56% 13% / 0.25);
+  --shadow-btn-hover: 0 10px 22px -10px hsl(181 70% 30% / 0.45), 0 4px 8px -4px hsl(181 60% 20% / 0.25);
   --ombre-barre: 0 -8px 24px -12px hsl(var(--mn-ink) / 0.18);
   --ombre-en-tete: 0 8px 28px -8px hsl(228 56% 13% / 0.16);
 }
@@ -1079,11 +1079,24 @@ html[data-theme="clair"] ::selection { background: hsl(var(--mn-turquoise) / 0.4
   .mn-fond-photo { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
   .mn-fond-photo img { width: 100%; height: 100%; object-fit: cover; opacity: 0.18; filter: saturate(0.85); }
   html[data-theme="clair"] .mn-fond-photo img { opacity: 0.12; filter: saturate(0.7); }
-  .mn-fond-photo--droite { -webkit-mask-image: linear-gradient(90deg, transparent 30%, #000 75%), linear-gradient(180deg, #000 60%, transparent);
-                           mask-image: linear-gradient(90deg, transparent 30%, #000 75%); }
-  .mn-fond-photo--gauche { -webkit-mask-image: linear-gradient(270deg, transparent 30%, #000 75%);
-                           mask-image: linear-gradient(270deg, transparent 30%, #000 75%); }
+  .mn-fond-photo--droite { -webkit-mask-image: linear-gradient(90deg, rgb(0 0 0 / 0.0) 30.0%, rgb(0 0 0 / 0.074) 37.5%, rgb(0 0 0 / 0.259) 45.0%, rgb(0 0 0 / 0.5) 52.5%, rgb(0 0 0 / 0.741) 60.0%, rgb(0 0 0 / 0.926) 67.5%, rgb(0 0 0 / 1.0) 75.0%);
+                           mask-image: linear-gradient(90deg, rgb(0 0 0 / 0.0) 30.0%, rgb(0 0 0 / 0.074) 37.5%, rgb(0 0 0 / 0.259) 45.0%, rgb(0 0 0 / 0.5) 52.5%, rgb(0 0 0 / 0.741) 60.0%, rgb(0 0 0 / 0.926) 67.5%, rgb(0 0 0 / 1.0) 75.0%); }
+  .mn-fond-photo--gauche { -webkit-mask-image: linear-gradient(270deg, rgb(0 0 0 / 0.0) 30.0%, rgb(0 0 0 / 0.074) 37.5%, rgb(0 0 0 / 0.259) 45.0%, rgb(0 0 0 / 0.5) 52.5%, rgb(0 0 0 / 0.741) 60.0%, rgb(0 0 0 / 0.926) 67.5%, rgb(0 0 0 / 1.0) 75.0%);
+                           mask-image: linear-gradient(270deg, rgb(0 0 0 / 0.0) 30.0%, rgb(0 0 0 / 0.074) 37.5%, rgb(0 0 0 / 0.259) 45.0%, rgb(0 0 0 / 0.5) 52.5%, rgb(0 0 0 / 0.741) 60.0%, rgb(0 0 0 / 0.926) 67.5%, rgb(0 0 0 / 1.0) 75.0%); }
   .mn-fond-photo--plein  { -webkit-mask-image: radial-gradient(ellipse at 50% 40%, #000 20%, transparent 75%);
                            mask-image: radial-gradient(ellipse at 50% 40%, #000 20%, transparent 75%); }
   .mn-fond-photo--plein img { opacity: 0.12; }
+}
+
+/* Dégradés adoucis (courbe en S, pas de ligne nette) : conseil « eased gradients ». */
+.mn-fondu-heros .mn-fond-heros { -webkit-mask-image: linear-gradient(180deg, rgb(0 0 0 / 1.0) 45.0%, rgb(0 0 0 / 0.926) 54.2%, rgb(0 0 0 / 0.741) 63.3%, rgb(0 0 0 / 0.5) 72.5%, rgb(0 0 0 / 0.259) 81.7%, rgb(0 0 0 / 0.074) 90.8%, rgb(0 0 0 / 0.0) 100.0%); mask-image: linear-gradient(180deg, rgb(0 0 0 / 1.0) 45.0%, rgb(0 0 0 / 0.926) 54.2%, rgb(0 0 0 / 0.741) 63.3%, rgb(0 0 0 / 0.5) 72.5%, rgb(0 0 0 / 0.259) 81.7%, rgb(0 0 0 / 0.074) 90.8%, rgb(0 0 0 / 0.0) 100.0%); }
+
+/* Finitions (vidéo « 17 design polish tips », 16 déc.) */
+code, kbd, samp, pre, .font-mono { font-variant-numeric: slashed-zero; }
+.mn-guillemet-suspendu { position: absolute; right: 100%; white-space: pre; }
+/* Libellé de bouton sur une seule ligne : le bouton ne se tasse plus dans sa rangée.
+   Seul un libellé plus long que l'écran passe sur deux lignes équilibrées. */
+.mn-btn { flex-shrink: 0; max-width: 100%; text-wrap: balance; }
+@media (hover: hover) and (pointer: fine) {
+  .mn-btn-lift.bg-destructive:not(:disabled):hover { box-shadow: 0 10px 22px -10px hsl(var(--destructive) / 0.55); }
 }

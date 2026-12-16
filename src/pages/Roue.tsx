@@ -517,7 +517,7 @@ const Roue = () => {
     <main
       className={cn(
         "relative min-h-dvh overflow-hidden text-primary-foreground",
-        presentation && "h-screen flex flex-col",
+        presentation && "h-svh flex flex-col",
         presentation && inactif && "cursor-none",
       )}
       style={{ background: "linear-gradient(135deg, hsl(var(--mn-nuit)) 0%, hsl(var(--mn-ink)) 100%)" }}
@@ -582,7 +582,7 @@ const Roue = () => {
         </header>
 
         <div
-          style={presentation ? { maxWidth: "calc(100vh - 14.5rem + 32rem + 3rem)" } : undefined}
+          style={presentation ? { maxWidth: "calc(100svh - 14.5rem + 32rem + 3rem)" } : undefined}
           className={cn(
             "grid mx-auto",
             presentation
@@ -594,7 +594,7 @@ const Roue = () => {
           <div className={cn("flex flex-col items-center", presentation && "min-h-0 justify-center")}>
             <div
               className="relative"
-              style={{ width: presentation ? "min(100%, calc(100vh - 14.5rem))" : "min(88vw, 34rem)", aspectRatio: "1" }}
+              style={{ width: presentation ? "min(100%, calc(100svh - 14.5rem))" : "min(88vw, 34rem)", aspectRatio: "1" }}
             >
               {/* Pointeur */}
               <svg

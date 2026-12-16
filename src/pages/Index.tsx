@@ -190,7 +190,7 @@ const Index = () => {
                   {photo && (
                     <>
                       <img src={photoPour(photo).src} srcSet={photoPour(photo).srcSet || undefined} sizes="(min-width: 768px) 60vw, 100vw" alt="" aria-hidden="true" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover opacity-50 transition-transform duration-[1.2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105 motion-reduce:transition-none" />
-                      <div aria-hidden="true" className="absolute inset-0" style={{ background: "linear-gradient(180deg, hsl(var(--mn-ink) / 0.05) 0%, hsl(var(--mn-ink) / 0.95) 100%)" }} />
+                      <div aria-hidden="true" className="absolute inset-0" style={{ background: "linear-gradient(180deg, hsl(var(--mn-ink) / 0.05) 0.0%, hsl(var(--mn-ink) / 0.117) 16.7%, hsl(var(--mn-ink) / 0.283) 33.3%, hsl(var(--mn-ink) / 0.5) 50.0%, hsl(var(--mn-ink) / 0.717) 66.7%, hsl(var(--mn-ink) / 0.883) 83.3%, hsl(var(--mn-ink) / 0.95) 100.0%)" }} />
                     </>
                   )}
                   <span className="relative flex h-12 w-12 items-center justify-center rounded-xl bg-turquoise/10 text-turquoise ring-1 ring-turquoise/25 transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none">

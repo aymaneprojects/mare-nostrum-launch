@@ -483,7 +483,7 @@ const Education = () => {
             ].map(({ src, w, h, alt, titre, texte, place }) => (
               <figure key={titre} className={`group relative overflow-hidden rounded-[18px] border border-border ${place}`} data-r="echelle">
                 <img src={src} width={w} height={h} loading="lazy" alt={alt} className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105 motion-reduce:transition-none" />
-                <div aria-hidden="true" className="absolute inset-0" style={{ background: "linear-gradient(180deg, hsl(var(--mn-ink) / 0.15) 0%, hsl(var(--mn-ink) / 0.78) 55%, hsl(var(--mn-ink) / 0.97) 100%)" }} />
+                <div aria-hidden="true" className="absolute inset-0" style={{ background: "linear-gradient(180deg, hsl(var(--mn-ink) / 0.15) 0.0%, hsl(var(--mn-ink) / 0.195) 14.3%, hsl(var(--mn-ink) / 0.313) 28.6%, hsl(var(--mn-ink) / 0.473) 42.9%, hsl(var(--mn-ink) / 0.647) 57.1%, hsl(var(--mn-ink) / 0.807) 71.4%, hsl(var(--mn-ink) / 0.925) 85.7%, hsl(var(--mn-ink) / 0.97) 100.0%)" }} />
                 <figcaption className="absolute inset-x-0 bottom-0 p-6 md:p-8">
                   <h3 className="mn-titre-carte text-foreground mb-2">{titre}</h3>
                   <p className="max-w-xl text-sm md:text-base text-foreground/80">{texte}</p>

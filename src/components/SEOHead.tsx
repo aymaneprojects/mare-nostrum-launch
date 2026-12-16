@@ -18,7 +18,7 @@ const SEOHead = ({
   title, 
   description, 
   keywords = "entrepreneuriat, conseil, formation, impact, Toulouse, Paris, Casablanca",
-  image = "https://www.marenostrum.tech/favicon.png",
+  image = "https://www.marenostrum.tech/og-image.jpg",
   type = "website",
   noindex = false,
   structuredData,
@@ -75,7 +75,7 @@ const SEOHead = ({
     updateMetaTag('twitter:title', title);
     updateMetaTag('twitter:description', description);
     updateMetaTag('twitter:image', image);
-    updateMetaTag('twitter:card', 'summary'); // image par défaut = logo carré
+    updateMetaTag('twitter:card', 'summary_large_image'); // image 1200×630
 
     // Canonical URL
     let canonical = document.querySelector('link[rel="canonical"]');

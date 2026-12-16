@@ -109,7 +109,7 @@ function NiteoNotify() {
               value={email}
               onChange={e => setEmail(e.target.value)}
               placeholder="votre@email.fr"
-              className="flex-1 h-11 rounded-sm px-4 text-sm bg-primary-foreground/10 border border-primary-foreground/20 text-primary-foreground placeholder:text-primary-foreground/40 focus:outline-none focus:border-turquoise/60 transition-colors"
+              className="flex-1 h-11 rounded-sm px-4 text-sm bg-primary-foreground/10 border border-primary-foreground/20 text-primary-foreground placeholder:text-primary-foreground/40 focus:outline-none focus:border-turquoise/60 focus-visible:ring-2 focus-visible:ring-turquoise/50 transition-colors"
               style={{ minHeight: "44px" }}
             />
             <Button
