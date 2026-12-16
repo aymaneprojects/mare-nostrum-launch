@@ -409,6 +409,23 @@ All colors MUST be HSL.
   }
   .card-interactive:active { transform: scale(0.99); transition-duration: 0.1s; }
 
+  /* Écran de chargement (App.tsx) : apparaît après 200 ms, barre de progression + logo. */
+  .mn-chargement { opacity: 0; animation: mn-chargement-entree 0.3s var(--ease-mn) 0.2s forwards; }
+  @keyframes mn-chargement-entree { to { opacity: 1; } }
+  .mn-chargement-barre {
+    position: fixed; inset: 0 auto auto 0; z-index: 60; height: 2px; width: 100%;
+    background: hsl(var(--mn-turquoise)); box-shadow: 0 0 12px hsl(var(--mn-turquoise) / 0.7);
+    transform-origin: left; transform: scaleX(0);
+    animation: mn-chargement-barre 2.4s cubic-bezier(0.1, 0.7, 0.2, 1) forwards;
+  }
+  @keyframes mn-chargement-barre { to { transform: scaleX(0.9); } }
+  .mn-chargement-logo { animation: mn-chargement-souffle 1.6s ease-in-out infinite; }
+  @keyframes mn-chargement-souffle { 0%, 100% { opacity: 0.45; transform: scale(0.98); } 50% { opacity: 1; transform: scale(1); } }
+  @media (prefers-reduced-motion: reduce) {
+    .mn-chargement-barre { animation: none; transform: scaleX(0.6); }
+    .mn-chargement-logo { animation: none; }
+  }
+
   /* Effets au clic (EffetsClic.tsx) : onde dans le bouton, cercle à l'endroit touché. */
   .mn-btn { position: relative; overflow: hidden; isolation: isolate; }
   .mn-onde-bouton {
