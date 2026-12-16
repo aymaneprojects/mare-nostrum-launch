@@ -11,6 +11,7 @@ import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { emailValide } from "@/lib/safe";
 import EnhancedSEOHead from "@/components/EnhancedSEOHead";
+import { useAntiRobot } from "@/hooks/useAntiRobot";
 
 const Newsletter = () => {
   const [nom, setNom]             = useState("");
@@ -21,8 +22,10 @@ const Newsletter = () => {
   const [status, setStatus]       = useState<"idle" | "loading" | "success" | "error">("idle");
   const [errorMsg, setErrorMsg]   = useState("");
 
+  const antiRobot = useAntiRobot();
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (antiRobot.estRobot()) return;
     if (status === "loading" || !nom.trim() || !emailValide(email) || !rgpd) return;
 
     setStatus("loading");
@@ -112,6 +115,7 @@ const Newsletter = () => {
               </p>
 
               <form onSubmit={handleSubmit} noValidate>
+                {antiRobot.champPiege}
                 <div className="mb-5">
                   <Label htmlFor="nom" className="mb-1.5 block text-[13px] font-bold text-foreground">
                     Nom et prénom *

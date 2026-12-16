@@ -46,7 +46,7 @@ const FREINS = [
 ];
 
 const PainPoints = () => (
-  <section className="mn-section !py-16 md:!py-32" aria-label="Problèmes courants des entrepreneurs">
+  <section className="mn-section" aria-label="Problèmes courants des entrepreneurs">
     <div className="mn-cadre">
       <h2 className="mn-titre-section text-foreground max-w-4xl mb-12 md:mb-16" data-r>
         Ce qui freine 90% des entrepreneurs (et comment en sortir)

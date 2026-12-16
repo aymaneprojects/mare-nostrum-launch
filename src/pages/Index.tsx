@@ -171,7 +171,7 @@ const Index = () => {
       </section>
 
       {/* ── 3. Services : grille bento, légende « Titre. description » + flèche ronde (Linear) ── */}
-      <section className="mn-section !py-16 md:!py-32">
+      <section className="mn-section">
         <div className="mn-cadre">
           <h2 className="mn-titre-section text-foreground max-w-3xl mb-12 md:mb-16" data-r>
             Nous vous accompagnons à passer de l'idée à l'action.
@@ -222,7 +222,7 @@ const Index = () => {
       <ImpactStats fond={photoFondChiffres} />
 
       {/* ── 6. Qui sommes-nous : photo qui s'ouvre à gauche, texte à droite, valeurs en liste ── */}
-      <section className="mn-section !py-16 md:!py-32">
+      <section className="mn-section">
         <div className="mn-cadre grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
           <figure className="relative aspect-[4/5] overflow-hidden rounded-[18px]" data-r="masque">
             <img src={photoFresque} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" />
@@ -256,7 +256,7 @@ const Index = () => {
       </section>
 
       {/* ── 7. Témoignages : mur en colonnes décalées (Supabase) ── */}
-      <section className="mn-section !py-16 md:!py-32">
+      <section className="mn-section">
         <div className="mn-cadre">
           <h2 className="mn-titre-section text-foreground mb-12 md:mb-16" data-r>
             Ils nous font confiance
@@ -314,7 +314,7 @@ const Index = () => {
       <FAQSection faqs={faqs} />
 
       {/* ── 9. Appel final : faisceaux et halo, grand titre centré (seul moment centré de la page) ── */}
-      <section className="relative overflow-hidden mn-section !py-16 md:!py-32 text-center">
+      <section className="relative overflow-hidden mn-section text-center">
         <FondPhoto src={photoFondAppel} cote="plein" position="center 30%" />
         <div className="mn-fond-heros" aria-hidden="true">
           <span className="mn-faisceau" style={{ left: "20%" }} />

@@ -9,7 +9,7 @@ const CHIFFRES = [
 ];
 
 const ImpactStats = ({ fond }: { fond?: string }) => (
-  <section className="mn-section !py-16 md:!py-32 overflow-hidden">
+  <section className="mn-section overflow-hidden">
     {fond && <FondPhoto src={fond} cote="droite" />}
     <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(ellipse 50% 60% at 15% 40%, hsl(var(--mn-turquoise) / 0.07), transparent 70%)" }} />
     <div className="mn-cadre relative">

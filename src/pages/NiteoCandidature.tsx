@@ -44,6 +44,7 @@ import partnerVenture from "@/assets/niteo/venture.png";
 import partnerTouleco from "@/assets/niteo/touleco.png";
 import partnerRoselab from "@/assets/niteo/roselab.png";
 import partnerToulouseWay from "@/assets/niteo/toulouse-way.png";
+import { useAntiRobot } from "@/hooks/useAntiRobot";
 
 const CTA_URL = "https://airtable.com/appZ8ykNuUOv89ou0/shrxZTmKppjTEHTjE";
 
@@ -52,8 +53,10 @@ function NiteoNotify() {
   const [status, setStatus] = useState<"idle" | "loading" | "done" | "error">("idle");
   const inputRef = useRef<HTMLInputElement>(null);
 
+  const antiRobot = useAntiRobot();
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (antiRobot.estRobot()) return;
     if (!email) return;
     setStatus("loading");
     const { error } = await supabase.functions.invoke("newsletter-signup", {
@@ -96,6 +99,7 @@ function NiteoNotify() {
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+            {antiRobot.champPiege}
             <input
               ref={inputRef}
               type="email"

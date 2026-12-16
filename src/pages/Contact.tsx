@@ -12,6 +12,7 @@ import photoFondHero from "@/assets/formation-workshop.jpg";
 import { useToast } from "@/hooks/use-toast";
 import EnhancedSEOHead from "@/components/EnhancedSEOHead";
 import { EVT, track } from "@/lib/analytics";
+import { useAntiRobot } from "@/hooks/useAntiRobot";
 /** Les cinq pôles de Mare Nostrum. L'ordre est celui du discours de l'entreprise. */
 const POLES = [
   { cle: "expertise", libelle: "Expertise",           detail: "Accompagnement sur mesure" },
@@ -48,8 +49,10 @@ const Contact = () => {
   const premierPole = useRef<HTMLInputElement | null>(null);
   const [essaye, setEssaye] = useState(false);
   const polesManquants = essaye && poles.length === 0;
+  const antiRobot = useAntiRobot();
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (antiRobot.estRobot()) return;
     if (isSubmitting) return;
     if (poles.length === 0) {
       setEssaye(true);
@@ -278,6 +281,7 @@ const Contact = () => {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-6">
+                  {antiRobot.champPiege}
                 {/* Honeypot anti-bot - ne pas modifier */}
                 <div style={{ position: "fixed", left: "-9999px", top: "0", width: "1px", height: "1px", overflow: "hidden", clipPath: "inset(50%)", pointerEvents: "none" }} aria-hidden="true">
                   <label htmlFor="website">Ne pas remplir</label>

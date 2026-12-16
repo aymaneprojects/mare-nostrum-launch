@@ -14,6 +14,7 @@ import FAQSection from "@/components/FAQSection";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import formationWorkshopFond from "@/assets/formation-workshop.jpg";
+import { useAntiRobot } from "@/hooks/useAntiRobot";
 
 const DiagnosticGratuit = () => {
   const { toast } = useToast();
@@ -29,8 +30,10 @@ const DiagnosticGratuit = () => {
     message: ""
   });
 
+  const antiRobot = useAntiRobot();
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (antiRobot.estRobot()) return;
     setIsSubmitting(true);
 
     try {
@@ -185,6 +188,7 @@ const DiagnosticGratuit = () => {
               </h2>
               
               <form onSubmit={handleSubmit} className="space-y-6">
+                {antiRobot.champPiege}
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div>
                     <label htmlFor="diag-name" className="block text-sm font-medium text-foreground mb-2">
