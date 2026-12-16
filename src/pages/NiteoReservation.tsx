@@ -13,6 +13,7 @@ import Footer from "@/components/Footer";
 import EnhancedSEOHead from "@/components/EnhancedSEOHead";
 import { CheckCircle2, Calendar, MapPin, Clock, ArrowRight, Loader2, Trophy, Users } from "lucide-react";
 import logoNiteo from "@/assets/niteo/logo-niteo-2026.png";
+import { useAntiRobot } from "@/hooks/useAntiRobot";
 
 const stripeKey = import.meta.env.VITE_STRIPE_PUBLIC_KEY as string | undefined;
 const stripePromise = stripeKey?.startsWith("pk_") ? loadStripe(stripeKey) : null;
@@ -60,8 +61,10 @@ export default function NiteoReservation() {
       });
   }, [sessionId]);
 
+  const antiRobot = useAntiRobot();
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (antiRobot.estRobot()) return;
     setError("");
     setPhase("loading");
     const { data, error: fnErr } = await supabase.functions.invoke("create-niteo-checkout", {
@@ -271,6 +274,7 @@ export default function NiteoReservation() {
                   25 € TTC <span className="text-xs">(20,83 € HT + TVA 20 %)</span> · Paiement sécurisé · Invitation nominative
                 </p>
                 <form onSubmit={handleSubmit} className="mn-bord-vivant space-y-5 rounded-[20px] p-6 md:p-8">
+                  {antiRobot.champPiege}
                   <div className="grid grid-cols-2 gap-4">
                     <div className="space-y-1.5">
                       <Label htmlFor="prenom">Prénom *</Label>

@@ -246,7 +246,7 @@ const About = () => {
       />
 
       {/* 1. Histoire : titre collant à gauche, récit à droite */}
-      <section className="mn-section !py-16 md:!py-32">
+      <section className="mn-section">
         <div className="mn-cadre grid gap-10 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
             <div className="lg:sticky lg:top-32">
@@ -271,7 +271,7 @@ const About = () => {
       </section>
 
       {/* 2. Raison d'être : bento asymétrique, une grande carte à bord vivant + deux */}
-      <section className="mn-section !py-16 md:!py-32 relative" style={{ background: "radial-gradient(ellipse 60% 50% at 80% 0%, hsl(var(--mn-turquoise) / 0.08), transparent 70%)" }}>
+      <section className="mn-section relative" style={{ background: "radial-gradient(ellipse 60% 50% at 80% 0%, hsl(var(--mn-turquoise) / 0.08), transparent 70%)" }}>
         <div className="mn-cadre">
           <div className="max-w-3xl mb-12 md:mb-16">
             <h2 className="mn-titre-section mb-5" data-r>Notre raison d'être</h2>
@@ -279,14 +279,14 @@ const About = () => {
               Société à mission, familiale et interculturelle, nous existons pour :
             </p>
           </div>
-          <div className="grid gap-4 md:gap-5 lg:grid-cols-3 lg:grid-rows-2">
-            <div className="mn-bento mn-spot group p-8 md:p-10 lg:col-span-2 lg:row-span-2 flex flex-col justify-between min-h-[320px] mn-bord-vivant" data-r>
-              <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-turquoise/15 text-turquoise transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6">
-                <Target className="h-7 w-7" aria-hidden="true" />
+          <div className="grid gap-4 md:gap-5 md:grid-cols-3">
+            <div className="mn-bento mn-spot group p-8 flex flex-col gap-6 mn-bord-vivant" data-r>
+              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-turquoise/15 text-turquoise transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6">
+                <Target className="h-6 w-6" aria-hidden="true" />
               </div>
               <div>
-                <h3 className="mn-titre-carte mb-4 text-foreground">Sécuriser les trajectoires</h3>
-                <p className="text-lg text-muted-foreground max-w-md">
+                <h3 className="mn-titre-carte mb-3 text-foreground">Sécuriser les trajectoires</h3>
+                <p className="text-muted-foreground">
                   Accompagner les entreprises à impact dans leur croissance et leur passage à l'échelle
                 </p>
               </div>
@@ -318,7 +318,7 @@ const About = () => {
       </section>
 
       {/* 3. Valeurs : liste à filets, numérotée, titre collant */}
-      <section className="mn-section !py-16 md:!py-32">
+      <section className="mn-section">
         <div className="mn-cadre grid gap-10 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-4">
             <div className="lg:sticky lg:top-32">
@@ -340,7 +340,7 @@ const About = () => {
       </section>
 
       {/* 4. Équipe : mur de portraits à filets */}
-      <section className="mn-section !py-16 md:!py-32" style={{ background: "radial-gradient(ellipse 50% 40% at 15% 100%, hsl(var(--mn-turquoise) / 0.07), transparent 70%)" }}>
+      <section className="mn-section" style={{ background: "radial-gradient(ellipse 50% 40% at 15% 100%, hsl(var(--mn-turquoise) / 0.07), transparent 70%)" }}>
         <div className="mn-cadre">
           <div className="max-w-3xl mb-12 md:mb-16">
             <h2 className="mn-titre-section" data-r>Notre équipe</h2>
@@ -366,7 +366,7 @@ const About = () => {
       </section>
 
       {/* 5. Rayonnement : photo qui s'ouvre à côté du texte */}
-      <section className="mn-section !py-16 md:!py-32">
+      <section className="mn-section">
         <div className="mn-cadre grid items-center gap-10 lg:grid-cols-2 lg:gap-20">
           <div>
             <h2 className="mn-titre-section mb-6" data-r>Notre rayonnement</h2>
@@ -384,7 +384,7 @@ const About = () => {
       </section>
 
       {/* 6. Chiffres clés : chiffres géants à filets, compteurs */}
-      <section className="mn-section !py-16 md:!py-32" style={{ background: "radial-gradient(ellipse 60% 45% at 50% 0%, hsl(var(--mn-turquoise) / 0.12), transparent 70%), hsl(var(--mn-nuit))" }}>
+      <section className="mn-section" style={{ background: "radial-gradient(ellipse 60% 45% at 50% 0%, hsl(var(--mn-turquoise) / 0.12), transparent 70%), hsl(var(--mn-nuit))" }}>
         <div className="mn-cadre">
           <div className="max-w-3xl mb-12 md:mb-16">
             <h2 className="mn-titre-section mb-5" data-r>Nos chiffres clés</h2>
@@ -415,7 +415,7 @@ const About = () => {
       </section>
 
       {/* 7. Réseau : panneau à bord vivant + grille de pays */}
-      <section className="mn-section !py-16 md:!py-32">
+      <section className="mn-section">
         <div className="mn-cadre">
           <div className="mn-panneau mn-bord-vivant p-8 md:p-14 lg:p-16" data-r>
             <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
@@ -473,7 +473,7 @@ const About = () => {
       </section>
 
       {/* 9. Appel final */}
-      <section className="mn-section !py-16 md:!py-32 relative overflow-hidden">
+      <section className="mn-section relative overflow-hidden">
         <FondPhoto src={photoFondAppel} cote="droite" />
         <div className="mn-fond-heros" aria-hidden="true"><span className="mn-faisceau" style={{ left: "30%" }} /></div>
         <div className="mn-cadre relative z-10">

@@ -14,6 +14,7 @@ import { useAnalyticsPageView } from "@/hooks/useAnalyticsPageView";
 const ChatBot = lazy(() => import("@/components/ChatBot"));
 const ExitIntentPopup = lazy(() => import("@/components/ExitIntentPopup"));
 const BottomNav = lazy(() => import("@/components/BottomNav"));
+const EffetsClic = lazy(() => import("@/components/EffetsClic"));
 const CookieBanner = lazy(() => import("@/components/CookieBanner"));
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
@@ -181,6 +182,7 @@ const AppContent = () => {
         {!quiet && auRepos && <ErrorBoundary fallback={null}><ChatBot /></ErrorBoundary>}
         {!bare && <ErrorBoundary fallback={null}><BottomNav /></ErrorBoundary>}
         {!bare && <ErrorBoundary fallback={null}><CookieBanner /></ErrorBoundary>}
+        <ErrorBoundary fallback={null}><EffetsClic /></ErrorBoundary>
         {!quiet && auRepos && <ErrorBoundary fallback={null}><ExitIntentPopup /></ErrorBoundary>}
       </Suspense>
 

@@ -409,6 +409,37 @@ All colors MUST be HSL.
   }
   .card-interactive:active { transform: scale(0.99); transition-duration: 0.1s; }
 
+  /* Effets au clic (EffetsClic.tsx) : onde dans le bouton, cercle à l'endroit touché. */
+  .mn-btn { position: relative; overflow: hidden; isolation: isolate; }
+  .mn-onde-bouton {
+    position: absolute; z-index: -1; border-radius: 9999px; pointer-events: none;
+    background: hsl(var(--mn-voile) / 0.35); transform: scale(0); opacity: 1;
+    animation: mn-onde-bouton 0.55s var(--ease-mn) forwards;
+  }
+  .mn-btn-lift .mn-onde-bouton { background: hsl(0 0% 100% / 0.45); }
+  @keyframes mn-onde-bouton { to { transform: scale(1); opacity: 0; } }
+  .mn-onde-ecran {
+    position: fixed; z-index: 9999; width: 44px; height: 44px; margin: -22px 0 0 -22px;
+    border-radius: 9999px; pointer-events: none;
+    border: 2px solid hsl(var(--mn-turquoise) / 0.7); background: hsl(var(--mn-turquoise) / 0.12);
+    transform: scale(0.2); opacity: 1;
+    animation: mn-onde-ecran 0.5s var(--ease-mn) forwards;
+  }
+  @keyframes mn-onde-ecran { to { transform: scale(1.4); opacity: 0; } }
+
+  /* Appui sur les cartes cliquables, pastilles et onglets : même retour que les boutons. */
+  a:is(.mn-bento, .mn-panneau, .mn-spot), .mn-bento:has(> a:only-child) {
+    transition: transform 0.15s var(--ease-mn), border-color 0.15s var(--ease-mn), background-color 0.15s var(--ease-mn);
+  }
+  a:is(.mn-bento, .mn-panneau, .mn-spot):active { transform: scale(0.985); transition-duration: 0.1s; }
+  :is(button, a)[aria-pressed]:active, :is(button, a).rounded-full:not(.mn-btn):active {
+    transform: scale(0.95); transition: transform 0.1s var(--ease-mn);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    a:is(.mn-bento, .mn-panneau, .mn-spot):active,
+    :is(button, a)[aria-pressed]:active, :is(button, a).rounded-full:not(.mn-btn):active { transform: none; }
+  }
+
   /* Supprime le délai de 300 ms que certains navigateurs mobiles ajoutent avant
      de réagir à un appui (attente d'un éventuel double-tap). Aucun élément de ce
      site n'utilise le double-tap : on ne paie pas ce coût pour rien. */
@@ -442,7 +473,7 @@ All colors MUST be HSL.
 
   /* Grille de page : marges égales, largeur max 1216 px (multiples de 4). */
   .mn-cadre { width: 100%; max-width: 1280px; margin-inline: auto; padding-inline: clamp(20px, 4vw, 32px); }
-  .mn-section { padding-block: clamp(64px, 7vw, 104px); position: relative; }
+  .mn-section { padding-block: clamp(56px, 6vw, 88px); position: relative; }
   .mn-section-serree { padding-block: clamp(48px, 5vw, 72px); position: relative; }
 
   /* Titres. Héros : grand et serré. Section : aligné à gauche, 32–56 px. */

@@ -8,6 +8,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { supabase } from "@/integrations/supabase/client";
 import { EVT, track } from "@/lib/analytics";
 import { useFocusTrap } from "@/hooks/useFocusTrap";
+import { useAntiRobot } from "@/hooks/useAntiRobot";
 
 const STORAGE_KEY   = "mn_exit_popup_dismissed";
 const SESSION_KEY   = "mn_exit_popup_shown";
@@ -77,8 +78,10 @@ export default function ExitIntentPopup() {
 
   const valid = prenom.trim() !== "" && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) && zone !== "" && rgpd;
 
+  const antiRobot = useAntiRobot();
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (antiRobot.estRobot()) return;
     if (!valid || loading) return;
     setLoading(true);
     setError("");
@@ -157,6 +160,7 @@ export default function ExitIntentPopup() {
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-3" noValidate>
+              {antiRobot.champPiege}
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1">
                   <Label htmlFor="ep-prenom" className="text-sm text-muted-foreground">Prénom *</Label>

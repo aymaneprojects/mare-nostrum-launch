@@ -18,6 +18,7 @@ import Footer from "@/components/Footer";
 import EnhancedSEOHead from "@/components/EnhancedSEOHead";
 import livreBlancCover from "@/assets/livre-blanc-cover.png";
 import { EVT, track } from "@/lib/analytics";
+import { useAntiRobot } from "@/hooks/useAntiRobot";
 const formSchema = z.object({
   firstName: z.string().trim().min(2, {
     message: "Le prénom doit contenir au moins 2 caractères"
@@ -68,7 +69,9 @@ const LivreEntrepreneuriat = () => {
       rgpd: false
     }
   });
+  const antiRobot = useAntiRobot();
   const onSubmit = async (data: FormData) => {
+    if (antiRobot.estRobot()) return;
     setIsSubmitting(true);
     try {
       // Save to database
@@ -196,6 +199,7 @@ const LivreEntrepreneuriat = () => {
 
                       <Form {...form}>
                         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+                          {antiRobot.champPiege}
                           <div className="grid md:grid-cols-2 gap-4">
                             <FormField control={form.control} name="firstName" render={({
                           field

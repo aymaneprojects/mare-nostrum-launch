@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useRef, useCallback, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Calendar, User, ArrowRight, Search, ChevronLeft, ChevronRight } from "lucide-react";
 import Header from "@/components/Header";
@@ -6,7 +6,7 @@ import Footer from "@/components/Footer";
 import PageHero from "@/components/PageHero";
 import photoFond from "@/assets/francophonie-scientifique.jpg";
 import { Input } from "@/components/ui/input";
-import { Badge, badgeVariants } from "@/components/ui/badge";
+import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import EnhancedSEOHead from "@/components/EnhancedSEOHead";
@@ -75,6 +75,20 @@ const Blog = () => {
 
   const categories = Array.from(new Set(articles.map((a: BlogArticle) => a.category)));
 
+  const rangee = useRef<HTMLDivElement>(null);
+  const [defil, setDefil] = useState({ gauche: false, droite: false });
+  const majDefil = useCallback(() => {
+    const el = rangee.current;
+    if (!el) return;
+    setDefil({ gauche: el.scrollLeft > 4, droite: el.scrollLeft + el.clientWidth < el.scrollWidth - 4 });
+  }, []);
+  useEffect(() => {
+    majDefil();
+    window.addEventListener("resize", majDefil);
+    return () => window.removeEventListener("resize", majDefil);
+  }, [majDefil, categories.length]);
+  const defiler = (sens: number) => rangee.current?.scrollBy({ left: sens * 320 });
+
   return (
     <div className="min-h-dvh flex flex-col">
       <EnhancedSEOHead
@@ -106,40 +120,54 @@ const Blog = () => {
         fond={photoFond}
       />
 
-      {/* Recherche + filtres : barre collante à filets (Stripe / OpenAI) */}
-      <section className="border-y border-border">
-        <div className="mn-cadre py-6 md:py-8 grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,360px)_minmax(0,1fr)] lg:items-center">
-          <div className="relative">
-            <Search aria-hidden="true" className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-foreground/60" />
+      {/* Recherche + filtres : une seule ligne d'onglets défilants, recherche à droite (Vercel / Stripe) */}
+      <section className="border-b border-border">
+        <div className="mn-cadre flex flex-col-reverse gap-3 py-3 lg:flex-row lg:items-center lg:gap-6">
+          <div className="relative min-w-0 flex-1">
+            {defil.gauche && (
+              <button type="button" aria-label="Catégories précédentes" onClick={() => defiler(-1)}
+                className="absolute left-0 top-1/2 z-10 hidden h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-background text-foreground shadow-[0_0_0_1px_hsl(var(--mn-voile)/0.14),0_0_24px_16px_hsl(var(--background))] hover:text-turquoise md:flex">
+                <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+              </button>
+            )}
+            {defil.droite && (
+              <button type="button" aria-label="Catégories suivantes" onClick={() => defiler(1)}
+                className="absolute right-0 top-1/2 z-10 hidden h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-background text-foreground shadow-[0_0_0_1px_hsl(var(--mn-voile)/0.14),0_0_24px_16px_hsl(var(--background))] hover:text-turquoise md:flex">
+                <ChevronRight className="h-4 w-4" aria-hidden="true" />
+              </button>
+            )}
+            <div ref={rangee} onScroll={majDefil} className="flex gap-1 overflow-x-auto scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" role="group" aria-label="Catégories">
+              <button
+                type="button"
+                aria-pressed={selectedCategory === null}
+                className={cn("shrink-0 h-9 rounded-full px-4 text-sm font-medium whitespace-nowrap transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring", selectedCategory === null ? "bg-foreground text-background" : "text-muted-foreground hover:text-foreground hover:bg-[hsl(var(--mn-voile)/0.06)]")}
+                onClick={() => handleCategoryChange(null)}
+              >
+                Tous les articles
+              </button>
+              {categories.map((category) => (
+                <button
+                  type="button"
+                  key={category}
+                  aria-pressed={selectedCategory === category}
+                  className={cn("shrink-0 h-9 rounded-full px-4 text-sm font-medium whitespace-nowrap transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring", selectedCategory === category ? "bg-foreground text-background" : "text-muted-foreground hover:text-foreground hover:bg-[hsl(var(--mn-voile)/0.06)]")}
+                  onClick={() => handleCategoryChange(category)}
+                >
+                  {category}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="relative w-full lg:w-72 shrink-0">
+            <Search aria-hidden="true" className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-foreground/60" />
             <Input
               type="search"
               aria-label="Rechercher un article"
               placeholder="Rechercher un article..."
               value={searchQuery}
               onChange={(e) => handleSearchChange(e.target.value)}
-              className="pl-12 h-12"
+              className="pl-10 h-10 rounded-full"
             />
-          </div>
-          <div className="min-w-0 -mx-5 flex gap-2 overflow-x-auto px-5 pb-1 lg:mx-0 lg:flex-wrap lg:overflow-visible lg:px-0 lg:pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            <button
-              type="button"
-              aria-pressed={selectedCategory === null}
-              className={cn(badgeVariants({ variant: selectedCategory === null ? "default" : "outline" }), "cursor-pointer shrink-0 px-4 py-2 min-h-11 text-[13px] whitespace-nowrap transition-colors")}
-              onClick={() => handleCategoryChange(null)}
-            >
-              Tous les articles
-            </button>
-            {categories.map((category) => (
-              <button
-                type="button"
-                key={category}
-                aria-pressed={selectedCategory === category}
-                className={cn(badgeVariants({ variant: selectedCategory === category ? "default" : "outline" }), "cursor-pointer shrink-0 px-4 py-2 min-h-11 text-[13px] whitespace-nowrap transition-colors")}
-                onClick={() => handleCategoryChange(category)}
-              >
-                {category}
-              </button>
-            ))}
           </div>
         </div>
       </section>
