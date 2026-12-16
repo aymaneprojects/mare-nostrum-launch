@@ -18,7 +18,6 @@ const corps = "text-muted-foreground leading-relaxed space-y-3 [&_ul]:list-disc 
 const FicheFormation = ({ eyebrow, titre, vedettes, lignes }: FicheFormationProps) => (
   <section className="mn-section pt-8 md:pt-12">
     <div className="mn-cadre">
-      <div className="mn-eyebrow-turquoise mb-2" data-r>{eyebrow}</div>
       <h2 className="max-w-3xl mb-10 text-base font-semibold text-muted-foreground md:mb-12 md:text-lg" data-r>{titre}</h2>
 
       <div className="grid gap-4 md:grid-cols-6 mb-4 md:mb-6">
@@ -51,7 +50,6 @@ export const ContactFiche = ({ bouton }: { bouton: ReactNode }) => (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(ellipse at 20% 0%, hsl(var(--mn-turquoise) / 0.14), transparent 55%)" }} />
     <div className="mn-cadre relative grid items-center gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16">
       <div>
-        <div className="mn-eyebrow-turquoise mb-4" data-r>Contact</div>
         <h2 className="mn-titre-section text-foreground mb-6" data-r>Demander la fiche formation détaillée</h2>
         <p className="mn-chapo" data-r>Julienne MUKABUCYANA, directrice du centre de formation</p>
       </div>

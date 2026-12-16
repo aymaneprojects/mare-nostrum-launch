@@ -372,7 +372,6 @@ const NiteoCandidature = () => {
         <div className="mn-cadre relative z-10">
           <div className="max-w-4xl">
             <img src={logoNiteo} alt="Logo Niteo Toulouse 2026" className="mn-entree mb-8 h-20 md:h-28 w-auto" style={{ ["--i" as string]: 0 }} />
-            <div className="mn-annonce mn-entree mb-6 block w-fit" style={{ ["--i" as string]: 1 }}>4ème édition · Toulouse</div>
             <h1 className="mn-titre-heros mn-entree text-foreground mb-6 break-words" style={{ ["--i" as string]: 2 }}>
               Apprends à transformer ton idée en projet qui génère des revenus
             </h1>

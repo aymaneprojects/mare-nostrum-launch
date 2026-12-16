@@ -142,9 +142,6 @@ const Expertise = () => {
         eyebrow="Pôle d'expertise de Mare Nostrum"
         title={
           <>
-            <span className="mn-annonce mb-6 block w-fit !text-[14px] !font-medium !tracking-normal normal-case md:mb-8">
-              partenaire stratégique des directions d’établissement
-            </span>
             <span className="block">Accompagner l'enseignement supérieur en concevant et déployant les transformations dans les établissements</span>
           </>
         }
@@ -167,7 +164,6 @@ const Expertise = () => {
       {/* Offres : trois colonnes à filets (Vercel)*/}
       <section className="mn-section-serree">
         <div className="mn-cadre">
-          <div className="mn-eyebrow-turquoise mb-4" data-r>Une expertise transversale, un réseau mobilisable</div>
           <h2 className="mn-titre-section text-foreground max-w-3xl mb-4" data-r>
             Notre intervention est à un niveau stratégique
           </h2>
@@ -260,7 +256,6 @@ const Expertise = () => {
       <section className="mn-section border-t border-border">
         <div className="mn-cadre grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
           <div className="lg:sticky lg:top-32 lg:self-start">
-            <div className="mn-eyebrow-turquoise mb-4" data-r>Pourquoi choisir Mare Nostrum ?</div>
             <h2 className="mn-titre-section text-foreground" data-r>
               Une capacité d'intervention qui relie stratégie, ingénierie de projet et terrain.
             </h2>
@@ -294,7 +289,6 @@ const Expertise = () => {
         <div className="mn-cadre">
           <div className="mb-12 grid gap-4 md:mb-16 md:grid-cols-2 md:items-end">
             <div>
-              <div className="mn-eyebrow-turquoise mb-4" data-r>Ecoles et établissements partenaires</div>
               <h2 className="mn-titre-section text-foreground" data-r>Ils nous font confiance</h2>
             </div>
             <p className="mn-chapo md:justify-self-end" data-r>Comme ces établissements, faites appel à Mare Nostrum</p>

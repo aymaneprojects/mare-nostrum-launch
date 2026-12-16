@@ -119,7 +119,6 @@ const Partenaires = () => (
       <div className="mn-cadre">
         <div className="grid gap-8 lg:grid-cols-12 lg:gap-14 mb-10 md:mb-14">
           <div className="lg:col-span-6">
-            <div className="mn-eyebrow-turquoise mb-4" data-r>Partenaires</div>
             <h2 className="mn-titre-section" data-r>Institutions & acteurs économiques</h2>
           </div>
           <p className="mn-chapo lg:col-span-6 lg:self-end" data-r>
@@ -134,7 +133,6 @@ const Partenaires = () => (
       <div className="mn-cadre">
         <div className="grid gap-8 lg:grid-cols-12 lg:gap-14 mb-10 md:mb-14">
           <div className="lg:col-span-6">
-            <div className="mn-eyebrow-turquoise mb-4" data-r>Établissements partenaires</div>
             <h2 className="mn-titre-section" data-r>Écoles & universités</h2>
           </div>
           <p className="mn-chapo lg:col-span-6 lg:self-end" data-r>
@@ -149,7 +147,6 @@ const Partenaires = () => (
       <div className="mn-fond-heros" aria-hidden="true"><span className="mn-faisceau" style={{ left: "25%" }} /></div>
       <div className="mn-cadre relative z-10">
         <div className="max-w-3xl">
-          <div className="mn-eyebrow-turquoise mb-4" data-r>Rejoindre l'écosystème</div>
           <h2 className="mn-titre-section mb-6" data-r>Vous souhaitez devenir partenaire ?</h2>
           <p className="mn-chapo mb-10" data-r>
             Parlons de votre structure et de la façon dont nous pouvons construire ensemble un impact durable sur l'entrepreneuriat francophone.

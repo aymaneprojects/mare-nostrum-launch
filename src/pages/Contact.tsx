@@ -178,7 +178,6 @@ const Contact = () => {
           <div className="grid lg:grid-cols-12 gap-10 lg:gap-14">
             {/* Contact Info */}
             <div className="lg:col-span-5 lg:sticky lg:top-28 lg:self-start">
-              <div className="mn-eyebrow-turquoise mb-4" data-r>Nos bureaux</div>
               <h2 className="mb-4 text-sm font-medium text-muted-foreground" data-r>Nous contacter</h2>
               <p className="mn-chapo mb-8" data-r>
                 Que vous soyez une école, une université, un entrepreneur ou un dirigeant d'entreprise à impact, 
@@ -255,7 +254,6 @@ const Contact = () => {
             <div className="lg:col-span-7 mn-panneau mn-bord-vivant p-6 md:p-10 self-start" data-r>
               {!isSuccess && (
                 <div className="mb-6 pb-6 border-b border-border">
-                  <div className="mn-eyebrow-turquoise mb-2">Formulaire de contact</div>
                   <h3 className="mn-titre-carte text-foreground">Décrivez votre projet</h3>
                   <p className="text-sm text-muted-foreground mt-1">Réponse garantie sous 48h ouvrées</p>
                 </div>

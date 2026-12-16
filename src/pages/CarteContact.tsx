@@ -95,8 +95,6 @@ const CarteContact = () => {
               {portrait && <AvatarImage src={portrait} alt={name} className="object-cover" />}
               <AvatarFallback className="text-2xl md:text-3xl bg-primary text-primary-foreground">{initials(member)}</AvatarFallback>
             </Avatar>
-
-            <div className="mn-eyebrow-turquoise mn-entree mt-6 mb-2" style={{ ["--i" as string]: 2 }}>Mare Nostrum</div>
             <h1
               className="mn-titre-heros mn-entree !text-[clamp(34px,20px+3vw,56px)] text-foreground"
               style={{ ["--i" as string]: 3, textWrap: "balance" } as React.CSSProperties}

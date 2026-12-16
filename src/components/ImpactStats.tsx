@@ -11,7 +11,6 @@ const ImpactStats = () => (
   <section className="mn-section overflow-hidden">
     <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(ellipse 50% 60% at 15% 40%, hsl(var(--mn-nuit) / 0.8), transparent 70%)" }} />
     <div className="mn-cadre relative">
-      <div className="mn-eyebrow-light mb-4" data-r>Impact mesuré</div>
       <h2 className="mn-titre-section text-foreground max-w-4xl mb-12 md:mb-20" data-r>
         Résultats concrets de l'accompagnement entrepreneur Mare Nostrum
       </h2>

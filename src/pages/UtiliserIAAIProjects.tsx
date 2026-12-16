@@ -41,7 +41,6 @@ const UtiliserIAAIProjects = () => {
       }
       intro={
         <>
-          <div className="mn-eyebrow-turquoise mb-4" data-r>Le programme en un coup d'œil</div>
           <h2 className="mn-titre-section text-foreground" data-r>Utiliser l'IA dans la conduite de projets</h2>
         </>
       }
@@ -74,7 +73,6 @@ const UtiliserIAAIProjects = () => {
       }
       contact={
         <>
-          <div className="mn-eyebrow-light mb-6" data-r>Contact</div>
           <h2 className="mn-titre-section mx-auto mb-8 max-w-3xl break-words text-foreground" data-r>Demander la fiche formation détaillée</h2>
           <div className="mx-auto mb-8 flex items-center justify-center gap-4" data-r><img src={photoDirectrice} alt="" loading="lazy" decoding="async" className="h-14 w-14 rounded-full object-cover object-top ring-1 ring-border" /><p className="mn-chapo !mx-0 text-left">Julienne MUKABUCYANA, directrice du centre de formation</p></div>
           <p className="mb-10" data-r><a href="mailto:education@marenostrum.tech" className="inline-flex items-center gap-2 font-semibold text-turquoise underline underline-offset-4 hover:opacity-80"><Mail className="h-5 w-5" aria-hidden="true" />education@marenostrum.tech · réponse sous 48 h</a></p>

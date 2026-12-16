@@ -402,7 +402,6 @@ const Croissance = () => {
         <div className="mn-cadre relative">
           <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end mb-12 md:mb-16">
             <div>
-              <div className="mn-eyebrow-turquoise mb-4" data-r>Choisissez votre niveau</div>
               <h2 className="mn-titre-section text-foreground max-w-3xl mb-5" data-r>
                 Nos offres d'accompagnement entrepreneur, Toulouse et Afrique
               </h2>

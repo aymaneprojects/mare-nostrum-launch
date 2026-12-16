@@ -247,7 +247,6 @@ const Education = () => {
         <div className="mn-cadre grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
             <div className="lg:sticky lg:top-32">
-              <div className="mn-eyebrow-turquoise mb-4" data-r>À qui s'adressent nos formations ?</div>
               <h2 className="mn-titre-section !text-[clamp(28px,14px+2vw,40px)] text-foreground" data-r>
                 Trois portes d'entrée, une même exigence : des formateurs praticiens et un accompagnement individualisé.
               </h2>
@@ -314,7 +313,6 @@ const Education = () => {
         <div className="mn-cadre">
           <div className="mb-12 grid gap-6 md:mb-16 lg:grid-cols-2 lg:items-end lg:gap-16">
             <div>
-              <div className="mn-eyebrow-turquoise mb-4" data-r>Les formations certifiées en conformité avec Qualiopi</div>
               <h2 className="mn-titre-section text-foreground" data-r>
                 Ce que propose le centre de formation de Mare Nostrum
               </h2>
@@ -378,7 +376,6 @@ const Education = () => {
             <div className="pointer-events-none absolute inset-0" aria-hidden="true" style={{ background: "radial-gradient(ellipse 50% 70% at 90% 0%, hsl(var(--mn-turquoise) / 0.14), transparent 70%)" }} />
             <div className="relative grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
               <div className="lg:col-span-4">
-                <div className="mn-eyebrow-turquoise mb-4">Financement</div>
                 <h2 className="mn-titre-section text-foreground mb-8">
                   Financer votre formation
                 </h2>
@@ -407,7 +404,6 @@ const Education = () => {
         <div className="mn-cadre grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
             <div className="lg:sticky lg:top-32">
-              <div className="mn-eyebrow-turquoise mb-4" data-r>Les dispositifs pour les établissements</div>
               <h2 className="mn-titre-section !text-[clamp(28px,14px+2vw,40px)] text-foreground mb-6" data-r>
                 Les interventions dans l'enseignement supérieur
               </h2>
@@ -440,7 +436,6 @@ const Education = () => {
       <section className="relative overflow-hidden border-y border-border bg-[hsl(var(--mn-ink))] mn-section-serree">
         <div className="mn-fond-heros opacity-70" aria-hidden="true" />
         <div className="mn-cadre relative z-10">
-          <div className="mn-eyebrow-turquoise mb-4" data-r>Ils nous font confiance</div>
           <h2 className="mn-titre-section text-foreground mb-12 md:mb-16" data-r>
             Résultats & preuve sociale
           </h2>
@@ -465,7 +460,6 @@ const Education = () => {
         <div className="mn-cadre">
           <div className="mb-12 grid gap-6 md:mb-16 lg:grid-cols-2 lg:items-end lg:gap-16">
             <div>
-              <div className="mn-eyebrow-turquoise mb-4" data-r>Retours d'expérience</div>
               <h2 className="mn-titre-section text-foreground" data-r>
                 Exemples de nos actions
               </h2>
@@ -500,7 +494,6 @@ const Education = () => {
         <div className="mn-cadre">
           <div className="mb-10 grid gap-4 md:mb-14 md:grid-cols-2 md:items-end md:gap-16">
             <div>
-              <div className="mn-eyebrow-turquoise mb-4" data-r>Ecoles et établissements partenaires</div>
               <h2 className="mn-titre-section text-foreground" data-r>
                 Ils nous font confiance
               </h2>
@@ -522,7 +515,6 @@ const Education = () => {
       {/* ── 11. Témoignages : mur en colonnes décalées ── */}
       <section className="mn-section">
         <div className="mn-cadre">
-          <div className="mn-eyebrow-turquoise mb-4" data-r>Témoignages</div>
           <h2 className="mn-titre-section text-foreground max-w-3xl mb-12 md:mb-16" data-r>
             Que disent nos clients de notre centre de formation ?
           </h2>

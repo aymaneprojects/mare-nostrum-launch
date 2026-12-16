@@ -56,9 +56,6 @@ const Newsletter = () => {
             <span className="mn-faisceau" style={{ left: "70%" }} />
           </div>
           <div className="relative z-10 max-w-xl lg:ml-auto lg:pr-8">
-            <div className="mn-eyebrow-light mn-entree mb-8" style={{ ["--i" as string]: 0 }}>
-              ITER · La lettre Mare Nostrum
-            </div>
 
             <div className="mn-entree mb-10 flex items-center gap-4" style={{ ["--i" as string]: 1 }}>
               <Link to="/" className="shrink-0 rounded-xl"><img src="/logo.jpg" alt="Mare Nostrum" className="h-14 w-14 rounded-xl object-contain bg-ivory p-1" /></Link>
@@ -69,9 +66,6 @@ const Newsletter = () => {
             </div>
 
             <div className="mn-entree border-l-2 border-turquoise pl-6" style={{ ["--i" as string]: 2 }}>
-              <div className="mn-eyebrow-light mb-3.5">
-                Phrase d'inspiration
-              </div>
               <div className="text-2xl md:text-3xl font-semibold leading-snug tracking-tight text-foreground">
                 «&nbsp;Le meilleur moment pour planter un arbre était il y a vingt ans. Le deuxième meilleur moment, c'est maintenant.&nbsp;»
               </div>
@@ -107,11 +101,6 @@ const Newsletter = () => {
             </div>
           ) : (
             <>
-              <div className="mb-2">
-                <div className="mr-2.5 inline-block h-0.5 w-6 align-middle bg-turquoise" />
-                <span className="mn-eyebrow">Inscription</span>
-              </div>
-
               <div className="mt-3.5 mb-2 text-3xl md:text-4xl font-bold tracking-tight leading-tight text-foreground">
                 Transforme ton idée utile en entreprise solide.
               </div>
