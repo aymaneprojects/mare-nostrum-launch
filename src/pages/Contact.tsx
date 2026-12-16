@@ -44,9 +44,17 @@ const Contact = () => {
   // Signature de la dernière ligne déjà enregistrée : un nouvel essai après échec
   // de l'envoi ne réinsère pas le même message en base.
   const dejaInsere = useRef<string | null>(null);
+  const premierPole = useRef<HTMLInputElement | null>(null);
+  const [essaye, setEssaye] = useState(false);
+  const polesManquants = essaye && poles.length === 0;
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (isSubmitting || poles.length === 0) return;
+    if (isSubmitting) return;
+    if (poles.length === 0) {
+      setEssaye(true);
+      premierPole.current?.focus();
+      return;
+    }
     setIsSubmitting(true);
     try {
       const {
@@ -164,23 +172,6 @@ const Contact = () => {
         size="sm"
       />
 
-      {/* Trust Strip */}
-      <section className="mn-cadre pb-4 md:pb-8">
-        <div className="mn-grille-filets grid-cols-2 md:grid-cols-4">
-          {[
-            { value: "24", label: "entreprises accompagnées" },
-            { value: "135+", label: "experts actifs" },
-            { value: "95%", label: "satisfaction clients" },
-            { value: "48h", label: "délai de réponse max" },
-          ].map(({ value, label }) => (
-            <div key={label} className="p-5 md:p-7" data-r>
-              <div className="mn-chiffre !text-[clamp(32px,20px+2.4vw,52px)] mb-2" data-compte>{value}</div>
-              <span className="text-sm text-muted-foreground">{label}</span>
-            </div>
-          ))}
-        </div>
-      </section>
-
       {/* Contact Section */}
       <section className="mn-section-serree">
         <div className="mn-cadre">
@@ -188,7 +179,7 @@ const Contact = () => {
             {/* Contact Info */}
             <div className="lg:col-span-5 lg:sticky lg:top-28 lg:self-start">
               <div className="mn-eyebrow-turquoise mb-4" data-r>Nos bureaux</div>
-              <h2 className="mn-titre-section mb-6 md:mb-8 text-foreground" data-r>Nous contacter</h2>
+              <h2 className="mb-4 text-sm font-medium text-muted-foreground" data-r>Nous contacter</h2>
               <p className="mn-chapo mb-8" data-r>
                 Que vous soyez une école, une université, un entrepreneur ou un dirigeant d'entreprise à impact, 
                 nous sommes là pour vous accompagner.
@@ -288,29 +279,29 @@ const Contact = () => {
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-6">
                 {/* Honeypot anti-bot - ne pas modifier */}
-                <div style={{ position: "absolute", left: "-9999px", top: "-9999px", width: "1px", height: "1px", overflow: "hidden" }} aria-hidden="true">
+                <div style={{ position: "fixed", left: "-9999px", top: "0", width: "1px", height: "1px", overflow: "hidden", clipPath: "inset(50%)", pointerEvents: "none" }} aria-hidden="true">
                   <label htmlFor="website">Ne pas remplir</label>
-                  <input id="website" name="website" type="text" value={formData.website} onChange={e => handleChange("website", e.target.value)} tabIndex={-1} autoComplete="off" />
+                  <input id="website" name="website" type="text" value={formData.website} onChange={e => handleChange("website", e.target.value)} tabIndex={-1} autoComplete="off" aria-hidden="true" />
                 </div>
                 <div>
                   <Label htmlFor="name">Nom complet *</Label>
-                  <Input id="name" type="text" required value={formData.name} onChange={e => handleChange("name", e.target.value)} placeholder="Votre nom" className="mt-2" />
+                  <Input id="name" type="text" required value={formData.name} onChange={e => handleChange("name", e.target.value)} placeholder="Votre nom" className="mt-2 h-11" />
                 </div>
 
                 <div>
                   <Label htmlFor="email">Email *</Label>
-                  <Input id="email" type="email" required value={formData.email} onChange={e => handleChange("email", e.target.value)} placeholder="votre@email.com" className="mt-2" />
+                  <Input id="email" type="email" required value={formData.email} onChange={e => handleChange("email", e.target.value)} placeholder="votre@email.com" className="mt-2 h-11" />
                 </div>
 
                 <div>
                   <Label htmlFor="phone">Téléphone</Label>
-                  <Input id="phone" type="tel" value={formData.phone} onChange={e => handleChange("phone", e.target.value)} placeholder="+33 X XX XX XX XX" className="mt-2" />
+                  <Input id="phone" type="tel" value={formData.phone} onChange={e => handleChange("phone", e.target.value)} placeholder="+33 X XX XX XX XX" className="mt-2 h-11" />
                 </div>
 
                 <div>
                   <Label htmlFor="country">Pays *</Label>
                   <Select required value={formData.country} onValueChange={value => handleChange("country", value)}>
-                    <SelectTrigger className="mt-2">
+                    <SelectTrigger className="mt-2 h-11">
                       <SelectValue placeholder="Sélectionnez votre pays" />
                     </SelectTrigger>
                     <SelectContent>
@@ -332,7 +323,7 @@ const Contact = () => {
                 <div>
                   <Label htmlFor="type">Vous êtes... *</Label>
                   <Select required value={formData.type} onValueChange={value => handleChange("type", value)}>
-                    <SelectTrigger className="mt-2">
+                    <SelectTrigger className="mt-2 h-11">
                       <SelectValue placeholder="Sélectionnez votre profil" />
                     </SelectTrigger>
                     <SelectContent>
@@ -355,14 +346,16 @@ const Contact = () => {
                       return (
                         <label
                           key={p.cle}
-                          className={`flex min-h-11 cursor-pointer items-start gap-3 rounded-[10px] border p-3 transition-[border-color,background-color,box-shadow] duration-150 focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2 ${
+                          className={`flex min-h-12 w-full cursor-pointer items-center gap-3 rounded-[10px] border p-3 transition-[border-color,background-color,box-shadow] duration-150 focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2 ${
                             actif ? "border-turquoise bg-turquoise/10 shadow-soft" : "border-foreground/10 hover:border-turquoise/50 hover:-translate-y-0.5"
                           }`}
                         >
                           <input
                             type="checkbox"
-                            className="mt-0.5 h-5 w-5 shrink-0 accent-[hsl(var(--mn-turquoise))]"
+                            className="h-5 w-5 shrink-0 accent-[hsl(var(--mn-turquoise))]"
                             checked={actif}
+                            aria-invalid={polesManquants || undefined}
+                            ref={el => { if (p.cle === POLES[0].cle) premierPole.current = el; }}
                             onChange={() => basculerPole(p.cle)}
                           />
                           <span>
@@ -374,7 +367,7 @@ const Contact = () => {
                     })}
                   </div>
                   {poles.length === 0 && (
-                    <p className="mn-caption text-muted-foreground mt-2">Choisissez au moins un pôle.</p>
+                    <p className={`mn-caption mt-2 ${polesManquants ? "text-destructive" : "text-muted-foreground"}`} role={polesManquants ? "alert" : undefined}>Choisissez au moins un pôle.</p>
                   )}
                 </fieldset>
 
@@ -383,7 +376,7 @@ const Contact = () => {
                   <Textarea id="message" required value={formData.message} onChange={e => handleChange("message", e.target.value)} placeholder="Parlez-nous de votre projet, vos besoins, vos objectifs..." rows={6} className="mt-2" />
                 </div>
 
-                <Button type="submit" size="lg" className="w-full" disabled={isSubmitting || poles.length === 0}>
+                <Button type="submit" size="lg" className="w-full" disabled={isSubmitting}>
                   {isSubmitting ? (
                     <>
                       <Loader2 className="mr-2 h-5 w-5 animate-spin" />
@@ -405,6 +398,23 @@ const Contact = () => {
               )}
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Trust Strip */}
+      <section className="mn-cadre pt-4 pb-12 md:pb-20">
+        <div className="mn-grille-filets grid-cols-2 md:grid-cols-4">
+          {[
+            { value: "24", label: "entreprises accompagnées" },
+            { value: "135+", label: "experts actifs" },
+            { value: "95%", label: "satisfaction clients" },
+            { value: "48h", label: "délai de réponse max" },
+          ].map(({ value, label }) => (
+            <div key={label} className="p-5 md:p-7" data-r>
+              <div className="mn-chiffre !text-[clamp(32px,20px+2.4vw,52px)] mb-2" data-compte>{value}</div>
+              <span className="text-sm text-muted-foreground">{label}</span>
+            </div>
+          ))}
         </div>
       </section>
 

@@ -346,19 +346,21 @@ const About = () => {
             <h2 className="mn-titre-section" data-r>Notre équipe</h2>
           </div>
           <div className="mn-grille-filets grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
-            {EQUIPE.map((m) => (
-              <div key={m.nom} className="mn-spot group p-6 md:p-8 flex flex-col items-start gap-5 transition-colors hover:bg-foreground/[0.04]" data-r>
-                <Avatar className="h-20 w-20 md:h-24 md:w-24 shrink-0 ring-1 ring-foreground/15 transition-all duration-300 group-hover:ring-turquoise group-hover:scale-105">
+            {EQUIPE.map((m, i) => {
+              const vedette = i < 3;
+              return (
+              <div key={m.nom} className={`mn-spot group p-6 md:p-8 flex items-start gap-5 transition-colors hover:bg-foreground/[0.04] ${vedette ? "sm:col-span-2 flex-col sm:flex-row sm:items-center sm:gap-8" : "flex-col"}`} data-r>
+                <Avatar className={`shrink-0 ring-1 ring-foreground/15 transition-all duration-300 group-hover:ring-turquoise group-hover:scale-105 ${vedette ? "h-32 w-32 md:h-40 md:w-40" : "h-28 w-28 md:h-32 md:w-32"}`}>
                   <AvatarImage src={m.img} alt={m.nom} className="object-cover" />
                   <AvatarFallback>{m.init}</AvatarFallback>
                 </Avatar>
                 <div className="min-w-0">
-                  <h3 className="text-lg font-semibold leading-snug mb-1 text-foreground break-words">{m.nom}</h3>
+                  <h3 className={`font-semibold leading-snug mb-1 text-foreground break-words ${vedette ? "text-2xl" : "text-lg"}`}>{m.nom}</h3>
                   <p className="text-sm text-muted-foreground">{m.role}</p>
                 </div>
               </div>
-            ))}
-            {[0, 1, 2].map((k) => <div key={k} className="hidden lg:block" aria-hidden="true" />)}
+              );
+            })}
           </div>
         </div>
       </section>
@@ -382,7 +384,7 @@ const About = () => {
       </section>
 
       {/* 6. Chiffres clés : chiffres géants à filets, compteurs */}
-      <section className="mn-section" style={{ background: "radial-gradient(ellipse 60% 45% at 50% 0%, hsl(var(--mn-turquoise) / 0.1), transparent 70%)" }}>
+      <section className="mn-section" style={{ background: "radial-gradient(ellipse 60% 45% at 50% 0%, hsl(var(--mn-turquoise) / 0.12), transparent 70%), hsl(var(--mn-nuit))" }}>
         <div className="mn-cadre">
           <div className="max-w-3xl mb-12 md:mb-16">
             <div className="mn-eyebrow-turquoise mb-4" data-r>Impact mesuré</div>
@@ -391,9 +393,9 @@ const About = () => {
               Depuis 2023, Mare Nostrum accompagne entrepreneurs et établissements avec impact et excellence
             </p>
           </div>
-          <div className="mn-grille-filets grid-cols-2 lg:grid-cols-4">
-            {CHIFFRES.map((c) => (
-              <div key={c.v + c.l} className="mn-spot p-6 md:p-8 flex flex-col gap-3" data-r>
+          <div className="mn-grille-filets grid-cols-2 lg:grid-cols-4 lg:[grid-auto-flow:dense]">
+            {CHIFFRES.map((c, i) => (
+              <div key={c.v + c.l} className={`mn-spot p-6 md:p-8 flex flex-col gap-3 ${i === 0 || i === 6 || i === 12 ? "lg:col-span-2" : ""}`} data-r>
                 <div className="mn-chiffre" data-compte>{c.v}</div>
                 <div>
                   <div className="font-medium text-foreground">{c.l}</div>
@@ -401,7 +403,6 @@ const About = () => {
                 </div>
               </div>
             ))}
-            {[0, 1, 2].map((k) => <div key={k} className="hidden lg:block" aria-hidden="true" />)}
           </div>
           <div className="mt-12">
             <p className="text-sm text-muted-foreground mb-4 font-medium">Nos pays d'intervention</p>

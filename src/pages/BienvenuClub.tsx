@@ -96,7 +96,7 @@ const BienvenuClub = () => {
                       <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-turquoise/10 text-turquoise ring-1 ring-turquoise/25 transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none">
                         <Icon className="h-6 w-6" aria-hidden="true" />
                       </span>
-                      <span className="text-sm font-bold text-foreground/40" aria-hidden="true">0{i + 1}</span>
+                      <span className="text-sm font-bold text-foreground/65" aria-hidden="true">0{i + 1}</span>
                     </div>
                     <div>
                       <p className="text-lg font-bold text-foreground mb-2">

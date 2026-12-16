@@ -2,7 +2,9 @@ import type { ReactNode, ElementType } from "react";
 import { Check } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import PageHero from "@/components/PageHero";
+import PageHero, { HeroPhoto } from "@/components/PageHero";
+import atelierRose from "@/assets/atelier-rose.jpg";
+import formationWorkshop from "@/assets/formation-workshop.jpg";
 import Breadcrumbs from "@/components/Breadcrumbs";
 
 /** Carte d'une fiche formation : verre sombre, halo qui suit la souris, icône à gauche du titre. */
@@ -70,6 +72,8 @@ const FichePageFormation = ({ seo, annonce, title, subtitle, cta, fil, faits, in
       title={title}
       subtitle={subtitle}
       ctas={cta}
+      size="sm"
+      visuel={<HeroPhoto srcs={[atelierRose, formationWorkshop]} />}
       breadcrumbs={
         <>
           <Breadcrumbs items={fil} />
@@ -89,7 +93,7 @@ const FichePageFormation = ({ seo, annonce, title, subtitle, cta, fil, faits, in
           <div className="lg:sticky lg:top-32 lg:self-start">{intro}</div>
           <div className="space-y-4">
             {objectifs}
-            <div className="grid gap-4 md:grid-cols-2">{cartes}</div>
+            <div className="grid items-start gap-4 md:grid-cols-2">{cartes}</div>
           </div>
         </div>
       </section>

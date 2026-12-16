@@ -6,7 +6,8 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { useToast } from "@/hooks/use-toast";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import PageHero from "@/components/PageHero";
+import PageHero, { HeroPhoto } from "@/components/PageHero";
+import photoFresqueDoctorant from "@/assets/fresque-doctorant.jpg";
 import PainPoints from "@/components/PainPoints";
 import ImpactStats from "@/components/ImpactStats";
 import TestimonialCard from "@/components/TestimonialCard";
@@ -372,12 +373,14 @@ const Croissance = () => {
       <Header />
       <main id="contenu" className="flex-1">
 
-      {/* Hero Section */}
+      {/* Hero Section : le fond s'estompe vers le bas au lieu de se couper net */}
+      <div className="[&_.mn-fond-heros]:[mask-image:linear-gradient(180deg,#000_45%,transparent_100%)] [&_.mn-fond-heros]:[-webkit-mask-image:linear-gradient(180deg,#000_45%,transparent_100%)]">
       <PageHero
         eyebrow="Le Quai des Entrepreneurs · depuis Toulouse, dans tout l'espace francophone"
         title="Plongez dans Mare Nostrum"
         subtitle="Vos premiers outils d'IA, vos partenaires & clients, dans un seul espace digital. 50% de nos membres se rémunèrent en moins de 2 ans. Accès gratuit, offres payantes dès 30€/mois."
         size="lg"
+        visuel={<HeroPhoto srcs={[atelierRose, photoFresqueDoctorant]} />}
         ctas={
           <Button size="lg" variant="secondary" className="w-full sm:w-auto" onClick={() => {
             document.getElementById('offres')?.scrollIntoView({ behavior: 'smooth' });
@@ -387,6 +390,7 @@ const Croissance = () => {
           </Button>
         }
       />
+      </div>
       {/* Section 1 : Douleur Client */}
       <PainPoints />
       {/* Section 3 : Résultats Concrets */}
@@ -427,7 +431,7 @@ const Croissance = () => {
                 className={`min-h-11 px-5 py-2 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center gap-2 ${selectedBilling === "annual" ? "bg-foreground text-background shadow-sm" : "text-foreground/70 hover:text-foreground"}`}
               >
                 Annuel
-                <span className={`text-xs font-bold px-1.5 py-0.5 rounded-md ${selectedBilling === "annual" ? "bg-turquoise text-nuit" : "bg-turquoise/15 text-turquoise"}`}>
+                <span className={`text-[13px] font-bold px-2 py-0.5 rounded-md ${selectedBilling === "annual" ? "bg-turquoise text-nuit" : "bg-turquoise/15 text-turquoise"}`}>
                   {selectedLocation === "france" ? "-20%" : "2 mois offerts"}
                 </span>
               </button>
@@ -462,7 +466,7 @@ const Croissance = () => {
                 <p className="text-sm font-semibold text-foreground/70 mb-3">Avec Premium</p>
                 <ul className="space-y-3">
                   {premiumFeatures.slice(1).map((feature) => (
-                    <li key={feature.label} className="flex items-start gap-3 text-sm text-foreground/50">
+                    <li key={feature.label} className="flex items-start gap-3 text-sm text-foreground/70">
                       <Lock aria-hidden="true" className="h-4 w-4 flex-shrink-0 mt-0.5" />
                       <span>{feature.label}</span>
                     </li>
@@ -517,7 +521,7 @@ const Croissance = () => {
                 <div aria-hidden="true" className="pointer-events-none absolute -top-24 left-1/2 h-48 w-[120%] -translate-x-1/2" style={{ background: "radial-gradient(ellipse at 50% 0%, hsl(var(--mn-turquoise) / 0.22) 0%, transparent 70%)" }} />
                 <div className="relative mb-4 flex items-center justify-between gap-3">
                   <h3 className="text-xl font-bold text-foreground">Individualisé</h3>
-                  <span className="bg-turquoise text-nuit px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide">
+                  <span className="bg-turquoise text-nuit px-3 py-1 rounded-full text-[13px] font-bold uppercase tracking-wide">
                     Recommandé
                   </span>
                 </div>
@@ -562,7 +566,7 @@ const Croissance = () => {
           <div className="mt-20 md:mt-28" data-r>
             <p className="text-sm font-semibold text-foreground mb-5">Comparaison détaillée</p>
             <div className="mn-panneau overflow-x-auto">
-              <table className="w-full text-xs md:text-sm border-collapse">
+              <table className="w-full text-[13px] md:text-sm border-collapse">
                 <thead>
                   <tr className="border-b border-border">
                     <th scope="col" className="text-left py-4 px-4 md:px-6 text-foreground font-medium w-[34%] md:w-[40%]"><span className="sr-only">Avantage</span></th>
@@ -585,7 +589,7 @@ const Croissance = () => {
                     const cellule = (val: boolean | string, accent = false) => (
                       <td className={`py-3.5 px-1 md:px-4 text-center ${accent ? "bg-turquoise/[0.06]" : ""}`}>
                         {val === true ? <><CheckCircle2 aria-hidden="true" className="h-4 w-4 mx-auto text-turquoise" /><span className="sr-only">Inclus</span></> :
-                         val === false ? <><span aria-hidden="true" className="text-foreground/25 font-bold text-lg leading-none">-</span><span className="sr-only">Non inclus</span></> :
+                         val === false ? <><span aria-hidden="true" className="text-foreground/60 font-bold text-lg leading-none">-</span><span className="sr-only">Non inclus</span></> :
                          <span className="font-semibold text-turquoise">{val}</span>}
                       </td>
                     );
@@ -675,7 +679,7 @@ const Croissance = () => {
       </section>
 
       {/* Photos Ateliers : texte collant à gauche, photo qui s'ouvre à droite */}
-      <section className="mn-section border-t border-border" aria-label="Photos des ateliers et sessions d'accompagnement">
+      <section className="mn-section border-t border-border" style={{ background: "hsl(var(--mn-nuit))" }} aria-label="Photos des ateliers et sessions d'accompagnement">
         <div className="mn-cadre grid items-center gap-10 lg:grid-cols-[5fr_7fr] lg:gap-20">
           <div>
             <h2 className="mn-titre-section text-foreground mb-6" data-r>

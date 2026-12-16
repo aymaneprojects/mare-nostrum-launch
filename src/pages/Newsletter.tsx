@@ -47,7 +47,7 @@ const Newsletter = () => {
       />
 
 
-      <div className="grid flex-1 lg:grid-cols-2">
+      <main id="contenu" className="grid flex-1 lg:grid-cols-2">
 
         {/* ── Panneau ITER : faisceaux, logo, citation ── */}
         <div className="relative overflow-hidden px-6 pt-16 pb-12 sm:px-12 lg:flex lg:flex-col lg:justify-center lg:pt-28 lg:pb-20">
@@ -61,9 +61,9 @@ const Newsletter = () => {
             </div>
 
             <div className="mn-entree mb-10 flex items-center gap-4" style={{ ["--i" as string]: 1 }}>
-              <img src="/logo.jpg" alt="Mare Nostrum" className="h-14 w-14 rounded-xl object-contain bg-ivory p-1" />
+              <Link to="/" className="shrink-0 rounded-xl"><img src="/logo.jpg" alt="Mare Nostrum" className="h-14 w-14 rounded-xl object-contain bg-ivory p-1" /></Link>
               <div>
-                <div role="heading" aria-level={1} className="mn-titre-heros !text-[clamp(44px,30px+3vw,72px)] text-foreground">ITER</div>
+                <h1 className="mn-titre-heros !text-[clamp(44px,30px+3vw,72px)] text-foreground">ITER</h1>
                 <div className="mn-eyebrow-light mt-1.5">par Mare Nostrum</div>
               </div>
             </div>
@@ -121,7 +121,7 @@ const Newsletter = () => {
 
               <form onSubmit={handleSubmit} noValidate>
                 <div className="mb-5">
-                  <Label htmlFor="nom" className="mb-1.5 block text-xs font-bold text-foreground">
+                  <Label htmlFor="nom" className="mb-1.5 block text-[13px] font-bold text-foreground">
                     Nom et prénom *
                   </Label>
                   <Input
@@ -134,7 +134,7 @@ const Newsletter = () => {
                 </div>
 
                 <div className="mb-5">
-                  <Label htmlFor="email" className="mb-1.5 block text-xs font-bold text-foreground">
+                  <Label htmlFor="email" className="mb-1.5 block text-[13px] font-bold text-foreground">
                     Adresse email *
                   </Label>
                   <Input
@@ -147,7 +147,7 @@ const Newsletter = () => {
                 </div>
 
                 <div className="mb-5">
-                  <Label htmlFor="projet" className="mb-1.5 block text-xs font-bold text-foreground">
+                  <Label htmlFor="projet" className="mb-1.5 block text-[13px] font-bold text-foreground">
                     Nom de ton projet
                   </Label>
                   <Input
@@ -160,7 +160,7 @@ const Newsletter = () => {
                 </div>
 
                 <div className="mb-5">
-                  <Label htmlFor="telephone" className="mb-1.5 block text-xs font-bold text-foreground">
+                  <Label htmlFor="telephone" className="mb-1.5 block text-[13px] font-bold text-foreground">
                     Numéro de téléphone
                   </Label>
                   <Input
@@ -175,12 +175,13 @@ const Newsletter = () => {
                 <div className="mb-6 flex items-start gap-2.5">
                   <Checkbox
                     id="rgpd"
+                    aria-labelledby="rgpd-texte"
                     checked={rgpd}
                     onCheckedChange={checked => setRgpd(checked === true)}
                     required
                     className="mt-0.5"
                   />
-                  <Label htmlFor="rgpd" className="cursor-pointer text-[13px] font-normal leading-[1.55] text-foreground/70">
+                  <Label id="rgpd-texte" htmlFor="rgpd" className="cursor-pointer text-[13px] font-normal leading-[1.55] text-foreground/70">
                     J'accepte que mes données soient utilisées par Mare Nostrum pour m'envoyer la newsletter ITER et des informations liées à l'entrepreneuriat. Conformément au RGPD, je peux exercer mes droits à tout moment en écrivant à <span className="font-semibold text-foreground">contact@marenostrum.tech</span>. *
                   </Label>
                 </div>
@@ -212,7 +213,7 @@ const Newsletter = () => {
             </Link>
           </div>
         </div>
-      </div>
+      </main>
 
       <div className="mn-caption border-t border-border py-4 text-center text-foreground/60">
         © Mare Nostrum 2026 · ITER, la lettre hebdomadaire

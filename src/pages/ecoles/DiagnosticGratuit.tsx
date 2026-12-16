@@ -185,10 +185,12 @@ const DiagnosticGratuit = () => {
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-sm font-medium text-foreground mb-2">
+                    <label htmlFor="diag-name" className="block text-sm font-medium text-foreground mb-2">
                       Nom complet *
                     </label>
                     <Input
+                      id="diag-name"
+                      className="h-11"
                       required
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
@@ -196,10 +198,12 @@ const DiagnosticGratuit = () => {
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-foreground mb-2">
+                    <label htmlFor="diag-email" className="block text-sm font-medium text-foreground mb-2">
                       Email professionnel *
                     </label>
                     <Input
+                      id="diag-email"
+                      className="h-11"
                       type="email"
                       required
                       value={formData.email}
@@ -211,10 +215,12 @@ const DiagnosticGratuit = () => {
 
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-sm font-medium text-foreground mb-2">
+                    <label htmlFor="diag-phone" className="block text-sm font-medium text-foreground mb-2">
                       Téléphone
                     </label>
                     <Input
+                      id="diag-phone"
+                      className="h-11"
                       type="tel"
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
@@ -222,10 +228,12 @@ const DiagnosticGratuit = () => {
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-foreground mb-2">
+                    <label htmlFor="diag-organization" className="block text-sm font-medium text-foreground mb-2">
                       Établissement *
                     </label>
                     <Input
+                      id="diag-organization"
+                      className="h-11"
                       required
                       value={formData.organization}
                       onChange={(e) => setFormData({ ...formData, organization: e.target.value })}
@@ -236,10 +244,12 @@ const DiagnosticGratuit = () => {
 
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-sm font-medium text-foreground mb-2">
+                    <label htmlFor="diag-position" className="block text-sm font-medium text-foreground mb-2">
                       Votre fonction *
                     </label>
                     <Input
+                      id="diag-position"
+                      className="h-11"
                       required
                       value={formData.position}
                       onChange={(e) => setFormData({ ...formData, position: e.target.value })}
@@ -247,14 +257,14 @@ const DiagnosticGratuit = () => {
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-foreground mb-2">
+                    <label htmlFor="diag-schoolType" className="block text-sm font-medium text-foreground mb-2">
                       Type d'établissement *
                     </label>
                     <Select
                       value={formData.schoolType}
                       onValueChange={(value) => setFormData({ ...formData, schoolType: value })}
                     >
-                      <SelectTrigger>
+                      <SelectTrigger id="diag-schoolType" className="h-11">
                         <SelectValue placeholder="Sélectionnez" />
                       </SelectTrigger>
                       <SelectContent>
@@ -270,14 +280,14 @@ const DiagnosticGratuit = () => {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-foreground mb-2">
+                  <label htmlFor="diag-studentCount" className="block text-sm font-medium text-foreground mb-2">
                     Nombre d'étudiants concernés
                   </label>
                   <Select
                     value={formData.studentCount}
                     onValueChange={(value) => setFormData({ ...formData, studentCount: value })}
                   >
-                    <SelectTrigger>
+                    <SelectTrigger id="diag-studentCount" className="h-11">
                       <SelectValue placeholder="Sélectionnez" />
                     </SelectTrigger>
                     <SelectContent>
@@ -291,10 +301,11 @@ const DiagnosticGratuit = () => {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-foreground mb-2">
+                  <label htmlFor="diag-message" className="block text-sm font-medium text-foreground mb-2">
                     Vos objectifs / questions
                   </label>
                   <Textarea
+                    id="diag-message"
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     placeholder="Décrivez brièvement vos attentes..."

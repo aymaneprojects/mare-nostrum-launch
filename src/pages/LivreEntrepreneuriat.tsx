@@ -301,12 +301,13 @@ const LivreEntrepreneuriat = () => {
                       }) => <FormItem className="flex flex-row items-start space-x-3 space-y-0">
                                 <FormControl>
                                   <Checkbox
+                                    aria-labelledby="rgpd-livre-texte"
                                     checked={field.value}
                                     onCheckedChange={field.onChange}
                                   />
                                 </FormControl>
                                 <div className="space-y-1 leading-none">
-                                  <FormLabel className="text-sm font-normal">
+                                  <FormLabel id="rgpd-livre-texte" className="text-sm font-normal">
                                     J'accepte que mes données soient traitées conformément à la{" "}
                                     <a href="/confidentialite" target="_blank" className="mn-link-u text-turquoise">
                                       politique de confidentialité

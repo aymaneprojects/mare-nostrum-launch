@@ -3,7 +3,8 @@ import { Button } from "@/components/ui/button";
 import { Users, Lightbulb, Trophy, Route, Handshake, SlidersHorizontal, ShieldCheck, Compass, ArrowRight, Check } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import PageHero from "@/components/PageHero";
+import PageHero, { HeroPhoto } from "@/components/PageHero";
+import atelierRose from "@/assets/atelier-rose.jpg";
 import EnhancedSEOHead from "@/components/EnhancedSEOHead";
 import yasmine from "@/assets/team/yasmine-arezki.jpg";
 import formationWorkshop from "@/assets/formation-workshop.jpg";
@@ -136,6 +137,8 @@ const Expertise = () => {
       <main id="contenu" className="flex-1">
 
       <PageHero
+        size="sm"
+        visuel={<HeroPhoto srcs={[formationWorkshop, atelierRose]} />}
         eyebrow="Pôle d'expertise de Mare Nostrum"
         title={
           <>

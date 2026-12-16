@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X, ChevronDown, Home, GraduationCap, Compass, Users, Leaf, BookOpen, Info, Mail, Rocket } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import logo from "@/assets/logo.png";
+import logo from "@/assets/logo-sur-sombre.png";
 import { lienActif } from "@/lib/nav";
 import { useFocusTrap } from "@/hooks/useFocusTrap";
 
@@ -47,8 +47,11 @@ const Header = () => {
   }, []);
 
   useEffect(() => {
+    const html = document.documentElement;
     document.body.style.overflow = isMenuOpen ? "hidden" : "";
-    return () => { document.body.style.overflow = ""; };
+    html.style.overflow = isMenuOpen ? "hidden" : "";
+    if (isMenuOpen) html.dataset.menu = "ouvert"; else delete html.dataset.menu;
+    return () => { document.body.style.overflow = ""; html.style.overflow = ""; delete html.dataset.menu; };
   }, [isMenuOpen]);
 
   useEffect(() => { setIsMenuOpen(false); setOpenGroup(null); }, [location.pathname]);
@@ -74,26 +77,26 @@ const Header = () => {
   return (
     <>
       {/* Wrapper sticky - transparent, laisse passer les clics sur les zones vides */}
-      <header className={`sticky top-0 z-50 w-full h-[5.5rem] md:h-24 px-4 md:px-6 pb-2 pointer-events-none transition-[padding] duration-200 ${scrolled ? "pt-2" : "pt-4"}`}>
+      <header className={`sticky top-0 z-50 w-full h-[5.5rem] lg:h-24 px-4 lg:px-6 pb-2 pointer-events-none transition-[padding] duration-200 ${scrolled ? "pt-2" : "pt-4"}`}>
         <nav
           aria-label="Navigation principale"
           data-scrolled={scrolled}
-          className={`mn-header-surface pointer-events-auto mx-auto flex max-w-7xl items-center justify-between px-3 md:px-5 rounded-2xl ${scrolled ? "h-11 md:h-12" : "h-14 md:h-16"}`}
+          className={`mn-header-surface pointer-events-auto mx-auto flex max-w-7xl items-center justify-between px-3 lg:px-5 rounded-2xl ${scrolled ? "h-11 lg:h-12" : "h-14 lg:h-16"}`}
         >
           {/* Logo */}
-          <Link to="/" className="mn-logo-pastille flex items-center group shrink-0">
+          <Link to="/" className="flex items-center group shrink-0 rounded-lg">
             <img
               src={logo}
               alt="Mare Nostrum"
               width={400}
               height={156}
               decoding="async"
-              className={`w-auto transition-[height] duration-200 motion-reduce:transition-none ${scrolled ? "h-7 md:h-8" : "h-8 md:h-9"}`}
+              className={`w-auto transition-[height] duration-200 motion-reduce:transition-none ${scrolled ? "h-7 lg:h-8" : "h-8 lg:h-9"}`}
             />
           </Link>
 
           {/* Desktop nav links */}
-          <div className="hidden md:flex items-center gap-0.5 lg:gap-1">
+          <div className="hidden lg:flex items-center gap-1">
             {desktopNav.map((item) => {
               const linkClass = (active: boolean) => `mn-link-u [--mn-u-inset:0.75rem] [--mn-u-bottom:0.3rem] px-3 py-1.5 text-[15px] font-normal rounded-lg transition-colors duration-200 ${
                 active ? "bg-primary/10 text-primary" : "text-foreground/70 hover:text-foreground"
@@ -151,13 +154,13 @@ const Header = () => {
           </div>
 
           {/* CTA desktop */}
-          <div className="hidden md:flex items-center shrink-0">
+          <div className="hidden lg:flex items-center shrink-0">
             {["/education", "/niteo-toulouse"].includes(location.pathname) ? (
-              <Button asChild size="sm" className="md:h-9 md:px-4">
+              <Button asChild size="sm">
                 <Link to="/livre-entrepreneuriat">Livre Entrepreneuriat</Link>
               </Button>
             ) : (
-              <Button asChild size="sm" className="md:h-9 md:px-4 bg-primary text-primary-foreground hover:bg-primary/90">
+              <Button asChild size="sm">
                 <Link to="/club#offres">Rejoindre le Club</Link>
               </Button>
             )}
@@ -165,7 +168,7 @@ const Header = () => {
 
           {/* Mobile - hamburger */}
           <button
-            className="md:hidden w-11 h-11 flex items-center justify-center rounded-[10px] bg-muted/60 active:scale-90 transition-transform duration-150 text-primary"
+            className="lg:hidden w-11 h-11 flex items-center justify-center rounded-[10px] bg-muted/60 active:scale-90 transition-transform duration-150 text-primary"
             onClick={() => setIsMenuOpen(true)}
             aria-label="Ouvrir le menu"
             aria-expanded={isMenuOpen}
@@ -176,30 +179,22 @@ const Header = () => {
         </nav>
       </header>
 
-      {/* ── Mobile slide-over panel ─────────────────────────────── */}
-      <div
-        className={`fixed inset-0 z-[60] md:hidden bg-[hsl(var(--mn-ink)/0.5)] backdrop-blur-sm transition-opacity duration-300 ${
-          isMenuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
-        }`}
-        onClick={() => setIsMenuOpen(false)}
-        aria-hidden="true"
-      />
-
+      {/* ── Mobile plein écran ─────────────────────────────── */}
       <div
         id="menu-mobile"
         ref={panneauRef}
         tabIndex={-1}
-        className={`fixed top-0 right-0 bottom-0 z-[70] md:hidden w-[82vw] max-w-[340px]
-          bg-background flex flex-col shadow-lift
-          transition-[transform,visibility] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none
-          ${isMenuOpen ? "translate-x-0 visible" : "translate-x-full invisible pointer-events-none"}`}
+        className={`fixed inset-0 z-[70] lg:hidden h-dvh w-screen
+          bg-background flex flex-col
+          transition-[opacity,visibility] duration-200 motion-reduce:transition-none
+          ${isMenuOpen ? "opacity-100 visible" : "opacity-0 invisible pointer-events-none"}`}
         aria-modal="true"
         role="dialog"
         aria-label="Menu principal"
       >
         {/* Panel header */}
         <div className="flex items-center justify-between px-5 py-4 border-b border-border shrink-0">
-          <span className="mn-logo-pastille"><img src={logo} alt="Mare Nostrum" width={400} height={156} className="h-8 w-auto" /></span>
+          <span><img src={logo} alt="Mare Nostrum" width={400} height={156} className="h-8 w-auto" /></span>
           <button
             onClick={() => setIsMenuOpen(false)}
             className="w-11 h-11 flex items-center justify-center rounded-[10px] bg-muted active:scale-90 transition-transform duration-150"
@@ -210,16 +205,16 @@ const Header = () => {
         </div>
 
         {/* Nav links */}
-        <nav aria-label="Pages du site" className="flex-1 overflow-y-auto px-3 py-3">
+        <nav aria-label="Pages du site" className="flex-1 overflow-y-auto px-4 py-3 flex flex-col">
           {navLinks.map(({ to, label, Icon, external }) => {
             const active = !external && isActive(to);
-            const className = `flex items-center gap-3.5 px-4 py-3.5 rounded-xl mb-1 transition-colors duration-200 active:scale-[0.98] motion-reduce:active:scale-100 ${
-              active ? "bg-primary text-primary-foreground font-semibold" : "text-foreground/75 hover:bg-muted hover:text-foreground"
+            const className = `flex flex-1 min-h-14 max-h-20 items-center gap-3.5 px-4 rounded-xl mb-1 transition-colors duration-200 active:scale-[0.98] motion-reduce:active:scale-100 ${
+              active ? "bg-[hsl(var(--mn-ivory)/0.07)] text-foreground font-semibold" : "text-foreground/75 hover:bg-muted hover:text-foreground"
             }`;
             const content = <>
-              <Icon className={`h-4.5 w-4.5 shrink-0 ${active ? "text-primary-foreground" : "text-primary/70"}`} />
-              <span className="text-[15px]">{label}</span>
-              {active && <span className="ml-auto w-1.5 h-1.5 rounded-full bg-primary-foreground/70" />}
+              <Icon className={`h-4.5 w-4.5 shrink-0 ${active ? "text-turquoise" : "text-foreground/60"}`} />
+              <span className="text-lg">{label}</span>
+              {active && <span className="ml-auto w-1.5 h-1.5 rounded-full bg-turquoise" />}
             </>;
 
             return external ? (
@@ -231,13 +226,13 @@ const Header = () => {
         </nav>
 
         {/* CTAs */}
-        <div className="px-4 pb-10 pt-3 space-y-2.5 border-t border-border shrink-0">
+        <div className="px-4 pb-[calc(1.5rem+env(safe-area-inset-bottom))] pt-3 space-y-2.5 border-t border-border shrink-0">
           {["/education", "/niteo-toulouse"].includes(location.pathname) ? (
             <Button asChild size="lg" className="w-full">
               <Link to="/livre-entrepreneuriat">Livre Entrepreneuriat</Link>
             </Button>
           ) : (
-            <Button asChild size="lg" className="w-full bg-primary text-primary-foreground hover:bg-primary/90">
+            <Button asChild size="lg" className="w-full">
               <Link to="/club#offres">Rejoindre le Club</Link>
             </Button>
           )}

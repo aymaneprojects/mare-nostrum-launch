@@ -204,6 +204,7 @@ const Diagnostic = () => {
               <span className="mn-faisceau" style={{ left: "55%" }} />
             </div>
             <div className="mn-cadre relative z-10">
+              <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16">
               <div className="max-w-3xl">
                 <div className="mn-annonce mn-entree mb-8" style={{ ["--i" as string]: 0 }}>
                   <span aria-hidden="true" className="relative ml-2 flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-turquoise opacity-60 motion-reduce:animate-none" /><span className="relative inline-flex h-2 w-2 rounded-full bg-turquoise" /></span>
@@ -222,14 +223,35 @@ const Diagnostic = () => {
                 </div>
                 <p className="text-muted-foreground text-sm mt-5 mn-entree" style={{ ["--i" as string]: 4 }}>3 minutes · 100% gratuit · Diagnostic détaillé envoyé par email</p>
 
-                <ul className="mn-grille-filets grid-cols-3 mt-14 max-w-xl mn-entree" style={{ ["--i" as string]: 5 }}>
+              </div>
+              <div aria-hidden="true" className="mn-panneau mn-bord-vivant mn-entree overflow-hidden" style={{ ["--i" as string]: 3 }}>
+                <div className="flex items-center justify-between border-b border-border px-5 py-3 text-sm font-semibold">
+                  <span className="text-muted-foreground">Étape 1 / {QUESTIONS.length}</span>
+                  <span className="text-turquoise">{QUESTIONS[0].eyebrow}</span>
+                </div>
+                <div className="p-5 md:p-6">
+                  <div className="mb-5 flex gap-1.5">
+                    {QUESTIONS.map((qq, i) => <span key={qq.key} className={`h-1.5 flex-1 rounded-full ${i === 0 ? "bg-turquoise" : "bg-foreground/15"}`} />)}
+                  </div>
+                  <p className="mb-5 text-lg font-bold leading-snug tracking-tight text-foreground">{QUESTIONS[0].question}</p>
+                  <div className="space-y-2">
+                    {QUESTIONS[0].choices.map((c, i) => (
+                      <div key={c.label} className={`flex items-center gap-3 rounded-xl border px-3 py-2.5 text-sm ${i === 2 ? "border-turquoise bg-turquoise/10 text-foreground" : "border-border bg-foreground/[0.03] text-foreground/80"}`}>
+                        <span className={`flex h-6 w-6 flex-none items-center justify-center rounded-md text-xs font-bold ${i === 2 ? "bg-turquoise text-nuit" : "bg-foreground/10 text-muted-foreground"}`}>{["A", "B", "C", "D"][i]}</span>
+                        <span className="leading-snug">{c.label}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+                <ul className="mn-grille-filets grid-cols-3 !rounded-none !border-x-0 !border-b-0">
                   {[["135+", "experts"], ["12", "pays"], ["95%", "satisfaction"]].map(([n, l]) => (
-                    <li key={l} className="p-4 md:p-6">
-                      <div className="mn-chiffre !text-[clamp(28px,20px+2vw,44px)] mb-1">{n}</div>
-                      <div className="text-muted-foreground text-sm">{l}</div>
+                    <li key={l} className="p-4 text-center">
+                      <div className="mn-chiffre !text-[clamp(24px,18px+1.4vw,34px)] mb-1">{n}</div>
+                      <div className="text-sm text-muted-foreground">{l}</div>
                     </li>
                   ))}
                 </ul>
+              </div>
               </div>
             </div>
           </section>

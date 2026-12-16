@@ -2,7 +2,9 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Brain, BarChart3, Bot, Lightbulb, GraduationCap, Cog, TrendingUp, Users, ArrowRight, Check } from "lucide-react";
 import Header from "@/components/Header";
-import PageHero from "@/components/PageHero";
+import PageHero, { HeroPhoto } from "@/components/PageHero";
+import atelierRose from "@/assets/atelier-rose.jpg";
+import formationWorkshop from "@/assets/formation-workshop.jpg";
 import Footer from "@/components/Footer";
 import EnhancedSEOHead from "@/components/EnhancedSEOHead";
 import FAQSection from "@/components/FAQSection";
@@ -83,6 +85,7 @@ const OffreIA = () => {
 
       <PageHero
         size="lg"
+        visuel={<HeroPhoto srcs={[atelierRose, formationWorkshop]} />}
         eyebrow="Mare Nostrum IA"
         title="L'IA au service de votre projet entrepreneurial"
         subtitle="Transformez votre entreprise grâce à l'intelligence artificielle. De la formation aux solutions sur mesure, nous vous accompagnons."
@@ -133,8 +136,13 @@ const OffreIA = () => {
                 <span className="mb-8 flex h-12 w-12 items-center justify-center rounded-xl bg-turquoise/10 text-turquoise ring-1 ring-turquoise/25 transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none">
                   <service.icon className="h-6 w-6" aria-hidden="true" />
                 </span>
-                <h3 className={`mb-3 text-foreground ${index === 0 ? "mn-titre-section" : "mn-titre-carte"}`}>{service.title}</h3>
+                <h3 className={`mb-3 text-foreground ${index === 0 ? "mn-titre-carte md:!text-3xl" : "mn-titre-carte"}`}>{service.title}</h3>
                 <p className="mb-8 max-w-xl text-muted-foreground">{service.description}</p>
+                {index === 0 && (
+                  <div data-r="masque" className="mb-8 hidden min-h-48 flex-1 overflow-hidden rounded-xl ring-1 ring-border md:block" aria-hidden="true">
+                    <img src={formationWorkshop} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" />
+                  </div>
+                )}
                 <ul className="mt-auto flex flex-wrap gap-2">
                   {service.features.map((feature, idx) => (
                     <li key={idx} className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-[hsl(var(--mn-ivory)/0.04)] px-3 py-1.5 text-sm text-foreground/85 transition-colors group-hover:border-turquoise/40">

@@ -110,7 +110,8 @@ const Blog = () => {
           <div className="relative">
             <Search aria-hidden="true" className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-foreground/60" />
             <Input
-              type="text"
+              type="search"
+              aria-label="Rechercher un article"
               placeholder="Rechercher un article..."
               value={searchQuery}
               onChange={(e) => handleSearchChange(e.target.value)}
@@ -121,7 +122,7 @@ const Blog = () => {
             <button
               type="button"
               aria-pressed={selectedCategory === null}
-              className={cn(badgeVariants({ variant: selectedCategory === null ? "default" : "outline" }), "cursor-pointer shrink-0 px-4 py-2 min-h-11 whitespace-nowrap transition-colors")}
+              className={cn(badgeVariants({ variant: selectedCategory === null ? "default" : "outline" }), "cursor-pointer shrink-0 px-4 py-2 min-h-11 text-[13px] whitespace-nowrap transition-colors")}
               onClick={() => handleCategoryChange(null)}
             >
               Tous les articles
@@ -131,7 +132,7 @@ const Blog = () => {
                 type="button"
                 key={category}
                 aria-pressed={selectedCategory === category}
-                className={cn(badgeVariants({ variant: selectedCategory === category ? "default" : "outline" }), "cursor-pointer shrink-0 px-4 py-2 min-h-11 whitespace-nowrap transition-colors")}
+                className={cn(badgeVariants({ variant: selectedCategory === category ? "default" : "outline" }), "cursor-pointer shrink-0 px-4 py-2 min-h-11 text-[13px] whitespace-nowrap transition-colors")}
                 onClick={() => handleCategoryChange(category)}
               >
                 {category}
@@ -278,7 +279,14 @@ const Blog = () => {
                   </Button>
                   
                   <div className="flex items-center gap-1">
-                    {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
+                    {/* Fenêtre de pages (comme Stripe / GitHub) : première, dernière et voisines
+                        de la page courante ; les autres sont résumées par « … » pour tenir sur un téléphone. */}
+                    {Array.from({ length: totalPages }, (_, i) => i + 1)
+                      .filter((page) => page === 1 || page === totalPages || Math.abs(page - currentPage) <= 1)
+                      .flatMap((page, i, liste) => (i > 0 && page - liste[i - 1] > 1 ? [-page, page] : [page]))
+                      .map((page) => page < 0 ? (
+                      <span key={`ellipse${page}`} aria-hidden="true" className="w-6 text-center text-foreground/50">…</span>
+                    ) : (
                       <Button
                         key={page}
                         variant={currentPage === page ? "default" : "verre"}

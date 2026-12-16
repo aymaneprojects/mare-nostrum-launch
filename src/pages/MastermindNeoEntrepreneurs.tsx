@@ -4,7 +4,9 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import EnhancedSEOHead from "@/components/EnhancedSEOHead";
 import Breadcrumbs from "@/components/Breadcrumbs";
-import PageHero from "@/components/PageHero";
+import PageHero, { HeroPhoto } from "@/components/PageHero";
+import atelierRose from "@/assets/atelier-rose.jpg";
+import fresque1 from "@/assets/fresque-1.jpg";
 import { Button } from "@/components/ui/button";
 
 import FicheFormation, { ContactFiche } from "@/components/FicheFormation";
@@ -25,7 +27,7 @@ const MastermindNeoEntrepreneurs = () => {
         structuredData={{ "@context": "https://schema.org", "@type": "Course", name: "Mastermind néo-entrepreneurs", description: "Parcours de 12 mois en petit groupe destiné aux porteurs de projet et créateurs d'entreprise, combinant codéveloppement et mentorat individuel.", provider: { "@type": "Organization", name: "Mare Nostrum", url: "https://www.marenostrum.tech" }, educationalLevel: "Porteurs de projet et créateurs d'entreprise", timeRequired: "PT56H", locationCreated: { "@type": "Place", name: "Toulouse" } }}
       />
       <Header />
-      <PageHero breadcrumbs={<Breadcrumbs items={[{ label: "Centre de formation", href: "/education" }, { label: "Mastermind néo-entrepreneurs", href: "/mastermind" }]} />} eyebrow="Présentiel · Toulouse" title="Mastermind néo-entrepreneurs" subtitle="Parcours de 12 mois en petit groupe pour résoudre ses problématiques de jeune dirigeant par le codéveloppement, avec un entrepreneur invité à chaque session." ctas={brochureButton} />
+      <PageHero size="sm" visuel={<HeroPhoto srcs={[atelierRose, fresque1]} />} breadcrumbs={<Breadcrumbs items={[{ label: "Centre de formation", href: "/education" }, { label: "Mastermind néo-entrepreneurs", href: "/mastermind" }]} />} eyebrow="Présentiel · Toulouse" title="Mastermind néo-entrepreneurs" subtitle="Parcours de 12 mois en petit groupe pour résoudre ses problématiques de jeune dirigeant par le codéveloppement, avec un entrepreneur invité à chaque session." ctas={brochureButton} />
 
       <main id="contenu" className="flex-1">
         <FicheFormation

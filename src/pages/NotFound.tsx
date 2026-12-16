@@ -1,6 +1,8 @@
 import { useLocation, Link } from "react-router-dom";
 import { useEffect } from "react";
 import SEOHead from "@/components/SEOHead";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 
 const NotFound = () => {
@@ -11,7 +13,9 @@ const NotFound = () => {
   }, [location.pathname]);
 
   return (
-    <div className="relative flex min-h-dvh items-center justify-center overflow-hidden bg-background px-4">
+    <>
+    <Header />
+    <main id="contenu" className="relative flex min-h-[70dvh] items-center justify-center overflow-hidden bg-background px-4 py-16">
       <SEOHead 
         title="Page non trouvée - Mare Nostrum"
         description="La page que vous recherchez n'existe pas"
@@ -28,7 +32,9 @@ const NotFound = () => {
           <Link to="/">Return to Home</Link>
         </Button>
       </div>
-    </div>
+    </main>
+    <Footer />
+    </>
   );
 };
 

@@ -94,7 +94,7 @@ const CookieBanner = () => {
   return (
     <>
       {/* Bannière principale */}
-      <div role="region" aria-label="Gestion des cookies" className="fixed bottom-[calc(56px+env(safe-area-inset-bottom))] md:bottom-0 left-0 right-0 z-50 p-2 sm:p-4 md:p-6 animate-in slide-in-from-bottom duration-300 motion-reduce:animate-none">
+      <div role="region" aria-label="Gestion des cookies" className="fixed bottom-[calc(56px+env(safe-area-inset-bottom))] md:bottom-0 left-0 right-0 z-50 [html[data-menu=ouvert]_&]:hidden p-2 sm:p-4 md:p-6 animate-in slide-in-from-bottom duration-300 motion-reduce:animate-none">
         <div className="max-w-4xl mx-auto overflow-hidden rounded-2xl border border-foreground/15 bg-background/80 backdrop-blur-2xl backdrop-saturate-150 shadow-[0_24px_80px_-20px_hsl(var(--mn-ink)/0.95)]">
           <div className="p-3 sm:p-4 md:p-6">
             <div className="flex items-start gap-4">
@@ -102,21 +102,21 @@ const CookieBanner = () => {
                 <Cookie className="h-6 w-6 text-turquoise" />
               </div>
               <div className="flex-1">
-                <h3 className="font-semibold text-foreground text-base sm:text-lg mb-2">
+                <p className="font-semibold text-foreground text-sm sm:text-lg mb-1 sm:mb-2">
                   Gestion des cookies
-                </h3>
+                </p>
                 {/* Masqué sur mobile : la bannière y mangeait ~40 % de l'écran (retour d'audit).
                     Le lien vers la politique de confidentialité, dessous, reste visible. */}
-                <p className="hidden sm:block text-sm text-muted-foreground mb-4">
+                <p className="text-[13px] sm:text-sm leading-snug text-muted-foreground mb-3 sm:mb-4">
                   Nous utilisons des cookies pour améliorer votre expérience sur notre site. 
                   Les cookies nécessaires sont essentiels au fonctionnement du site. 
                   Vous pouvez personnaliser vos préférences ou accepter tous les cookies.
                 </p>
                 
-                <div className="grid grid-cols-[1.25fr_1fr_1.1fr] gap-2 sm:flex sm:flex-row sm:gap-3">
+                <div className="grid grid-cols-3 gap-2 sm:flex sm:flex-row sm:gap-3">
                   <Button 
                     onClick={acceptAll}
-                    className="w-full sm:w-auto px-1 sm:px-6 whitespace-nowrap text-[14px] sm:text-[15px]"
+                    className="w-full sm:w-auto px-1 sm:px-6 whitespace-nowrap"
                   >
                     <Check className="hidden sm:inline mr-2 h-4 w-4" />
                     Tout accepter
@@ -124,14 +124,14 @@ const CookieBanner = () => {
                   <Button 
                     variant="verre" 
                     onClick={rejectAll}
-                    className="w-full sm:w-auto px-1 sm:px-6 whitespace-nowrap text-[14px] sm:text-[15px]"
+                    className="w-full sm:w-auto px-1 sm:px-6 whitespace-nowrap"
                   >
                     Refuser
                   </Button>
                   <Button 
                     variant="ghost" 
                     onClick={() => setShowSettings(true)}
-                    className="w-full sm:w-auto px-1 sm:px-6 whitespace-nowrap text-[14px] sm:text-[15px]"
+                    className="w-full sm:w-auto px-1 sm:px-6 whitespace-nowrap"
                   >
                     <Settings className="hidden sm:inline mr-2 h-4 w-4" />
                     Personnaliser
@@ -149,7 +149,7 @@ const CookieBanner = () => {
           </div>
           
           {/* Lien vers politique de confidentialité */}
-          <div className="border-t border-foreground/10 px-3 sm:px-4 md:px-6 py-2 sm:py-3 bg-foreground/[0.04]">
+          <div className="border-t border-foreground/10 px-3 sm:px-4 md:px-6 py-1.5 sm:py-3 bg-foreground/[0.04]">
             <p className="text-sm text-muted-foreground">
               En savoir plus sur notre{" "}
               <Link to="/confidentialite" className="text-turquoise underline underline-offset-4 hover:text-foreground">
@@ -225,6 +225,19 @@ const CookieBanner = () => {
             </div>
           </div>
           
+          <div className="sm:hidden border-t pt-4">
+            <p className="text-sm text-muted-foreground">
+              En savoir plus sur notre{" "}
+              <Link to="/confidentialite" className="text-turquoise underline underline-offset-4 hover:text-foreground">
+                politique de confidentialité
+              </Link>{" "}
+              et notre{" "}
+              <Link to="/cgu" className="text-turquoise underline underline-offset-4 hover:text-foreground">
+                politique d'utilisation des cookies
+              </Link>.
+            </p>
+          </div>
+
           <div className="flex flex-col-reverse sm:flex-row gap-3 pt-4 border-t">
             <Button variant="verre" onClick={rejectAll} className="flex-1">
               Tout refuser

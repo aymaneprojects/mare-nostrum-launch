@@ -10,6 +10,7 @@ const EnjeuxIA = () => {
 
   return (
     <FichePageFormation
+      annonce="NUMÉRIQUE / IA · Dirigeants"
       seo={
         <EnhancedSEOHead
           title="Les enjeux de l'intelligence artificielle pour les dirigeants | Mare Nostrum"

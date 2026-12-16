@@ -77,7 +77,7 @@ All colors MUST be HSL.
     --input: 224 30% 30%;
     --ring: 181 67% 54%;
 
-    --radius: 0.875rem;
+    --radius: 0.75rem;
 
     --sidebar-background: 226 46% 15%;
     --sidebar-foreground: 40 38% 94%;
@@ -436,8 +436,8 @@ All colors MUST be HSL.
 
   /* Grille de page : marges égales, largeur max 1216 px (multiples de 4). */
   .mn-cadre { width: 100%; max-width: 1280px; margin-inline: auto; padding-inline: clamp(20px, 4vw, 32px); }
-  .mn-section { padding-block: clamp(80px, 10vw, 160px); position: relative; }
-  .mn-section-serree { padding-block: clamp(56px, 7vw, 96px); position: relative; }
+  .mn-section { padding-block: clamp(64px, 7vw, 104px); position: relative; }
+  .mn-section-serree { padding-block: clamp(48px, 5vw, 72px); position: relative; }
 
   /* Titres. Héros : grand et serré. Section : aligné à gauche, 32–56 px. */
   .mn-titre-heros {
@@ -621,7 +621,7 @@ All colors MUST be HSL.
   }
 
   .blog-article-content h2 {
-    @apply text-2xl md:text-3xl font-bold text-foreground mt-12 mb-6 pb-4 border-b-2 border-primary/30;
+    @apply text-2xl md:text-3xl font-bold text-foreground mt-12 mb-6 pb-4 border-b-2 border-turquoise/30;
     position: relative;
   }
 
@@ -632,7 +632,7 @@ All colors MUST be HSL.
     bottom: -2px;
     width: 60px;
     height: 3px;
-    background: hsl(var(--primary));
+    background: hsl(var(--mn-turquoise));
     border-radius: 2px;
   }
 
@@ -676,7 +676,7 @@ All colors MUST be HSL.
     top: 0.65em;
     width: 8px;
     height: 8px;
-    background: hsl(var(--primary));
+    background: hsl(var(--mn-turquoise));
     border-radius: 50%;
   }
 
@@ -700,8 +700,8 @@ All colors MUST be HSL.
     top: 0;
     width: 28px;
     height: 28px;
-    background: hsl(var(--primary));
-    color: hsl(var(--primary-foreground));
+    background: hsl(var(--mn-turquoise));
+    color: hsl(var(--mn-ink));
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -711,7 +711,7 @@ All colors MUST be HSL.
   }
 
   .blog-article-content blockquote {
-    @apply my-8 py-6 px-8 bg-secondary/50 border-l-4 border-primary rounded-r-sm;
+    @apply my-8 py-6 px-8 bg-[hsl(var(--mn-ivory)/0.04)] border-l-4 border-turquoise rounded-r-sm;
     position: relative;
   }
 
@@ -721,8 +721,8 @@ All colors MUST be HSL.
     top: -10px;
     left: 20px;
     font-size: 4rem;
-    color: hsl(var(--primary) / 0.2);
-    font-family: Georgia, serif;
+    color: hsl(var(--mn-turquoise) / 0.3);
+    font-family: 'Ubuntu', sans-serif;
     line-height: 1;
   }
 
@@ -732,7 +732,7 @@ All colors MUST be HSL.
   }
 
   .blog-article-content a {
-    @apply text-primary underline underline-offset-2 hover:text-primary/80 transition-colors;
+    @apply text-turquoise underline decoration-turquoise/40 underline-offset-4 hover:decoration-turquoise transition-colors;
   }
 
   .blog-article-content hr {

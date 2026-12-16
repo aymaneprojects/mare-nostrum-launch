@@ -18,8 +18,8 @@ const corps = "text-muted-foreground leading-relaxed space-y-3 [&_ul]:list-disc 
 const FicheFormation = ({ eyebrow, titre, vedettes, lignes }: FicheFormationProps) => (
   <section className="mn-section pt-8 md:pt-12">
     <div className="mn-cadre">
-      <div className="mn-eyebrow-turquoise mb-4" data-r>{eyebrow}</div>
-      <h2 className="mn-titre-section text-foreground max-w-3xl mb-12 md:mb-16" data-r>{titre}</h2>
+      <div className="mn-eyebrow-turquoise mb-2" data-r>{eyebrow}</div>
+      <h2 className="max-w-3xl mb-10 text-base font-semibold text-muted-foreground md:mb-12 md:text-lg" data-r>{titre}</h2>
 
       <div className="grid gap-4 md:grid-cols-6 mb-4 md:mb-6">
         {vedettes.map((v, i) => (

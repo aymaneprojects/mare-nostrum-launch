@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, ArrowLeft, CheckCircle2, Sparkles, Rocket, Users } from "lucide-react";
@@ -95,6 +95,26 @@ const TestMaturiteProjet = () => {
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [answers, setAnswers] = useState<number[]>([]);
   const [showResults, setShowResults] = useState(false);
+  const titreQuestion = useRef<HTMLHeadingElement>(null);
+  const titreResultat = useRef<HTMLHeadingElement>(null);
+  const premierRendu = useRef(true);
+
+  // Après une réponse, le focus passe au titre de la question suivante (ou du résultat).
+  useEffect(() => {
+    if (premierRendu.current) { premierRendu.current = false; return; }
+    (showResults ? titreResultat.current : titreQuestion.current)?.focus({ preventScroll: true });
+  }, [currentQuestion, showResults]);
+
+  const naviguerChoix = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    const touches = ["ArrowDown", "ArrowRight", "ArrowUp", "ArrowLeft"];
+    if (!touches.includes(e.key)) return;
+    const choix = Array.from(e.currentTarget.querySelectorAll<HTMLElement>('[role="radio"]'));
+    const i = choix.indexOf(document.activeElement as HTMLElement);
+    if (i < 0) return;
+    e.preventDefault();
+    const pas = e.key === "ArrowDown" || e.key === "ArrowRight" ? 1 : -1;
+    choix[(i + pas + choix.length) % choix.length].focus();
+  };
 
   const handleAnswer = (score: number) => {
     const newAnswers = [...answers, score];
@@ -204,10 +224,10 @@ const TestMaturiteProjet = () => {
                 {/* Progress */}
                 <div className="mb-8">
                   <div className="flex justify-between text-sm text-muted-foreground mb-3">
-                    <span>Question {currentQuestion + 1} / {questions.length}</span>
+                    <span aria-live="polite" aria-atomic="true">Question {currentQuestion + 1} / {questions.length}</span>
                     <span className="font-semibold text-turquoise">{Math.round(((currentQuestion + 1) / questions.length) * 100)}%</span>
                   </div>
-                  <div className="h-1.5 bg-foreground/10 rounded-full overflow-hidden">
+                  <div className="h-1.5 bg-foreground/10 rounded-full overflow-hidden" role="progressbar" aria-label="Progression du test" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(((currentQuestion + 1) / questions.length) * 100)}>
                     <div
                       className="h-full bg-turquoise rounded-full shadow-[0_0_12px_hsl(var(--mn-turquoise)/0.7)] transition-all duration-500 ease-out"
                       style={{ width: `${((currentQuestion + 1) / questions.length) * 100}%` }}
@@ -217,16 +237,18 @@ const TestMaturiteProjet = () => {
 
                 <div key={currentQuestion} className="mn-entree">
                   {/* Question */}
-                  <h2 className="mn-titre-section !text-[clamp(24px,20px+1.4vw,34px)] text-foreground mb-8">
+                  <h2 id="question-titre" ref={titreQuestion} tabIndex={-1} className="mn-titre-section !text-[clamp(24px,20px+1.4vw,34px)] text-foreground mb-8 outline-none">
                     {questions[currentQuestion].question}
                   </h2>
 
                   {/* Options */}
-                  <div className="space-y-3">
+                  <div className="space-y-3" role="radiogroup" aria-labelledby="question-titre" onKeyDown={naviguerChoix}>
                     {questions[currentQuestion].options.map((option, index) => (
                       <button
                         key={index}
                         type="button"
+                        role="radio"
+                        aria-checked="false"
                         onClick={() => handleAnswer(option.score)}
                         className="group w-full min-h-14 flex items-center gap-4 text-left px-4 sm:px-5 py-4 rounded-xl border border-border bg-foreground/[0.03] transition-all duration-200 hover:-translate-y-0.5 hover:border-turquoise/50 hover:bg-foreground/[0.06] focus-visible:border-turquoise focus-visible:bg-turquoise/10 active:border-turquoise active:bg-turquoise/10 active:scale-[0.99] motion-reduce:active:scale-100"
                       >
@@ -265,7 +287,7 @@ const TestMaturiteProjet = () => {
                 </div>
 
                 {/* Result Level */}
-                <h2 className="mn-titre-section !text-[clamp(26px,20px+1.6vw,38px)] text-foreground mb-4">
+                <h2 ref={titreResultat} tabIndex={-1} className="mn-titre-section !text-[clamp(26px,20px+1.6vw,38px)] text-foreground mb-4 outline-none">
                   Programme recommandé : {result.level}
                 </h2>
 

@@ -63,3 +63,16 @@ Branche de travail : `refonte/etape-1-2`. Ancien site archivé : branche
 - [ ] Toutes les pages capturées en 1440 et 390 de large, sans débordement.
 - [ ] `npm run lint` et `npm run build` au vert.
 - [ ] `DESIGN-SYSTEM.md` mis à jour (sombre, Ubuntu, bento).
+
+## Relectures par spécialité (16 déc.)
+
+- [x] Direction artistique (comparaison Vercel / Linear / Stripe / Raycast) : un seul bouton principal turquoise,
+      rythme vertical resserré, logo pour fond sombre (`src/assets/logo-sur-sombre.png`), pied de page raccourci,
+      photos dans les héros (`PageHero` prop `visuel`, `HeroPhoto`), /diagnostic et /offre-ia remplis.
+- [x] Mobile : menu plein écran, bannière cookies compacte (texte complet gardé), pagination du blog en fenêtre,
+      zones de clic 44 px, textes ≥ 14 px dans la barre du bas et le pied.
+- [x] Accessibilité : /iter avec h1 et main, cases RGPD nommées, champs avec label, quiz au clavier, erreurs du contact.
+- [x] Textes visibles comparés page par page à l'ancien site (script `textes-visibles.py`) : identiques.
+- [x] Vitesse mesurée en local (téléphone lent simulé) : premier affichage comparable à l'ancien site.
+- [ ] À valider par Aymane : traduction de la page 404 (en anglais), surtitres jamais affichés, titre doublé des fiches formation.
+- [ ] Mise en ligne : seulement après validation d'Aymane.

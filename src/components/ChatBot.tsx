@@ -501,7 +501,7 @@ const ChatBot = () => {
                 <MessageCircle className="h-5 w-5 text-turquoise" />
               </div>
               <div>
-                <h3 className="font-semibold text-foreground">Inès</h3>
+                <p className="font-semibold text-foreground">Inès</p>
                 <p className="text-sm text-foreground/70">Assistante virtuelle</p>
               </div>
             </div>

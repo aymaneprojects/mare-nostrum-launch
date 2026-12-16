@@ -18,7 +18,7 @@ const BottomNav = () => {
   return (
     <>
       <nav
-        className="fixed bottom-0 left-0 right-0 z-40 md:hidden
+        className="fixed bottom-0 left-0 right-0 z-40 md:hidden [html[data-menu=ouvert]_&]:hidden
           bg-background/80 backdrop-blur-2xl backdrop-saturate-150 border-t border-foreground/10
           shadow-[0_-12px_40px_-12px_hsl(var(--mn-ink)/0.9)] flex items-stretch"
         style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
@@ -40,7 +40,7 @@ const BottomNav = () => {
                 {active && <span aria-hidden="true" className="absolute -top-2 left-1/2 h-0.5 w-8 -translate-x-1/2 rounded-full bg-turquoise shadow-[0_0_12px_hsl(var(--mn-turquoise))]" />}
                 <Icon className={`h-5 w-5 ${active ? "stroke-[2.2]" : "stroke-[1.6]"}`} />
               </div>
-              <span className={`text-[13px] font-medium ${active ? "font-semibold" : ""}`}>
+              <span className={`text-sm font-medium ${active ? "font-semibold" : ""}`}>
                 {label}
               </span>
             </Link>

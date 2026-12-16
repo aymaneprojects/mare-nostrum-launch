@@ -242,7 +242,7 @@ export default function ExitIntentPopup() {
 
               <Button
                 type="submit"
-                className="w-full h-11 text-sm font-semibold mt-1"
+                className="w-full mt-1"
                 disabled={!valid || loading}
               >
                 {loading

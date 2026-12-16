@@ -12,10 +12,10 @@ import { cn } from "@/lib/utils";
  * Le libellé peut passer sur deux lignes (interligne serré, tient dans 44 px) :
  * avec whitespace-nowrap, un bouton dans une colonne étroite débordait sur ses
  * propres marges (carte collante des articles, oct. 2026).
- * - default  : filled Nuit  (CTA principal)
- * - outline  : ghost outline Nuit (CTA secondaire)
- * - ghost    : transparent, hover turquoise
- * - secondary: turquoise filled  (accent CTA)
+ * Refonte déc. 2026 (thème sombre) : UN seul bouton principal, turquoise, comme Vercel ou Linear
+ * n'ont qu'une couleur d'action. default et secondary sont donc identiques (turquoise, texte encre).
+ * - verre / outline : bouton secondaire (translucide ou filet clair)
+ * - ghost    : transparent
  * - destructive: rouge système
  * - link     : underline editorial
  */
@@ -25,25 +25,25 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "mn-btn-lift bg-primary text-primary-foreground hover:bg-primary/90 shadow-soft",
+          "mn-btn-lift bg-[hsl(var(--mn-turquoise))] text-[hsl(var(--mn-ink))] font-semibold hover:bg-[hsl(var(--mn-turquoise)/0.86)]",
         destructive:
           "mn-btn-lift bg-destructive text-destructive-foreground hover:bg-destructive/90",
         outline:
-          "mn-btn-lift border-[1.5px] border-primary bg-transparent text-primary hover:bg-primary hover:text-primary-foreground",
+          "border border-[hsl(var(--mn-ivory)/0.24)] bg-transparent text-foreground hover:bg-[hsl(var(--mn-ivory)/0.08)] hover:border-[hsl(var(--mn-ivory)/0.4)]",
         secondary:
-          "mn-btn-lift bg-accent text-accent-foreground hover:bg-accent/90 shadow-soft",
+          "mn-btn-lift bg-[hsl(var(--mn-turquoise))] text-[hsl(var(--mn-ink))] font-semibold hover:bg-[hsl(var(--mn-turquoise)/0.86)]",
         // Verre (Linear, Vercel) : bouton secondaire translucide sur fond sombre.
         verre:
           "bg-[hsl(var(--mn-ivory)/0.06)] text-foreground border border-[hsl(var(--mn-ivory)/0.14)] hover:bg-[hsl(var(--mn-ivory)/0.12)] hover:border-[hsl(var(--mn-ivory)/0.28)] backdrop-blur",
         ghost:
-          "bg-transparent text-primary hover:bg-primary/5 hover:text-primary",
+          "bg-transparent text-foreground hover:bg-[hsl(var(--mn-ivory)/0.06)]",
         link:
-          "text-primary underline-offset-4 hover:underline text-[15px]",
+          "text-turquoise underline-offset-4 hover:underline text-[15px]",
       },
       size: {
         default: "h-11 px-5",
         sm: "h-11 px-4 md:h-9 text-sm",
-        lg: "h-[52px] px-6 text-base",
+        lg: "h-12 px-6 text-base",
         icon: "h-10 w-10",
       },
     },

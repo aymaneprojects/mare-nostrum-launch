@@ -286,7 +286,7 @@ const BlogArticle = () => {
       <main id="contenu" className="flex-1">
       <PageHero
         size="sm"
-        breadcrumbs={<Breadcrumbs items={[{ label: "Blog", href: "/blog" }, { label: article.title, href: `/blog/${article.slug}` }]} />}
+        breadcrumbs={<div className="[&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center"><Breadcrumbs items={[{ label: "Blog", href: "/blog" }, { label: article.title, href: `/blog/${article.slug}` }]} /></div>}
         title={noEmDash(article.title)}
         meta={<Badge>{article.category}</Badge>}
       />
@@ -316,10 +316,10 @@ const BlogArticle = () => {
             {toc.length > 0 && (
               <nav aria-label="Sommaire" className="hidden lg:block sticky top-24 self-start max-h-[calc(100dvh-8rem)] overflow-y-auto text-sm">
                 <p className="mn-eyebrow-turquoise mb-4">Sommaire</p>
-                <ol className="space-y-2 border-l border-border">
+                <ol className="border-l border-border">
                   {toc.map((t) => (
                     <li key={t.id} className={t.level === 3 ? "pl-7" : "pl-4"}>
-                      <a href={`#${t.id}`} className="text-foreground/65 hover:text-turquoise transition-colors">{t.text}</a>
+                      <a href={`#${t.id}`} className="flex min-h-11 items-center text-foreground/65 hover:text-turquoise transition-colors">{t.text}</a>
                     </li>
                   ))}
                 </ol>
@@ -402,13 +402,13 @@ const BlogArticle = () => {
             {/* Partage par réseau */}
             <div className="mb-8 flex flex-wrap items-center gap-2">
               {shareLinks.map(({ name, Icon, href }) => (
-                <Button key={name} variant="verre" size="icon" asChild>
+                <Button key={name} variant="verre" size="icon" className="h-11 w-11" asChild>
                   <a href={href} target="_blank" rel="noopener noreferrer" aria-label={`Partager sur ${name}`}>
                     <Icon className="h-4 w-4" aria-hidden="true" />
                   </a>
                 </Button>
               ))}
-              <Button variant="verre" size="icon" onClick={copyLink} aria-label="Copier le lien">
+              <Button variant="verre" size="icon" className="h-11 w-11" onClick={copyLink} aria-label="Copier le lien">
                 <Link2 className="h-4 w-4" aria-hidden="true" />
               </Button>
             </div>
@@ -416,11 +416,11 @@ const BlogArticle = () => {
             {/* Sommaire mobile */}
             {toc.length > 0 && (
               <details className="lg:hidden mb-6 rounded-xl border border-border bg-[hsl(var(--mn-ivory)/0.03)] p-4">
-                <summary className="cursor-pointer font-semibold text-foreground">Sommaire</summary>
-                <ol className="mt-3 space-y-2 text-sm">
+                <summary className="flex min-h-11 cursor-pointer items-center font-semibold text-foreground">Sommaire</summary>
+                <ol className="mt-3 text-sm">
                   {toc.map((t) => (
                     <li key={t.id} className={t.level === 3 ? "pl-3" : ""}>
-                      <a href={`#${t.id}`} className="text-foreground/70 hover:text-turquoise transition-colors">{t.text}</a>
+                      <a href={`#${t.id}`} className="flex min-h-11 items-center text-foreground/70 hover:text-turquoise transition-colors">{t.text}</a>
                     </li>
                   ))}
                 </ol>
