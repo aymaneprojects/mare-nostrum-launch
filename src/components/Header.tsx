@@ -2,7 +2,10 @@ import { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X, ChevronDown, Home, GraduationCap, Compass, Users, Leaf, BookOpen, Info, Mail, Rocket } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import logo from "@/assets/logo-sur-sombre.png";
+import logoClair from "@/assets/logo.png";
+import logoSombre from "@/assets/logo-sur-sombre.png";
+import BasculeTheme from "@/components/BasculeTheme";
+import { useTheme } from "@/hooks/useTheme";
 import { lienActif } from "@/lib/nav";
 import { useFocusTrap } from "@/hooks/useFocusTrap";
 
@@ -13,7 +16,7 @@ type NavGroup = { label: string; children: NavItem[] };
 // regroupées sous « Services », la RSE sous « À propos ». Le logo sert de lien home.
 const desktopNav: (NavItem | NavGroup)[] = [
   { label: "Services", children: [
-    { to: "https://niteo.marenostrum.tech/", label: "Incubation", Icon: Rocket, external: true },
+    { to: "/niteo",              label: "Incubation", Icon: Rocket },
     { to: "/education",         label: "Formation professionnelle", Icon: GraduationCap },
     { to: "/expertise",         label: "Expertise",        Icon: Compass        },
   ] },
@@ -37,6 +40,9 @@ const Header = () => {
   const [scrolled, setScrolled]     = useState(false);
   const [openGroup, setOpenGroup]   = useState<string | null>(null);
   const location = useLocation();
+  const { theme } = useTheme();
+  // Le logo a un texte nuit : on prend la version « sur sombre » seulement en thème sombre.
+  const logo = theme === "clair" ? logoClair : logoSombre;
   const panneauRef = useRef<HTMLDivElement>(null);
   useFocusTrap(isMenuOpen, panneauRef);
 
@@ -154,7 +160,8 @@ const Header = () => {
           </div>
 
           {/* CTA desktop */}
-          <div className="hidden lg:flex items-center shrink-0">
+          <div className="hidden lg:flex items-center gap-2 shrink-0">
+            <BasculeTheme />
             {["/education", "/niteo-toulouse"].includes(location.pathname) ? (
               <Button asChild size="sm">
                 <Link to="/livre-entrepreneuriat">Livre Entrepreneuriat</Link>
@@ -195,13 +202,16 @@ const Header = () => {
         {/* Panel header */}
         <div className="flex items-center justify-between px-5 py-4 border-b border-border shrink-0">
           <span><img src={logo} alt="Mare Nostrum" width={400} height={156} className="h-8 w-auto" /></span>
-          <button
-            onClick={() => setIsMenuOpen(false)}
-            className="w-11 h-11 flex items-center justify-center rounded-[10px] bg-muted active:scale-90 transition-transform duration-150"
-            aria-label="Fermer le menu"
-          >
-            <X className="h-4.5 w-4.5 text-foreground/70" />
-          </button>
+          <div className="flex items-center gap-2">
+            <BasculeTheme />
+            <button
+              onClick={() => setIsMenuOpen(false)}
+              className="w-11 h-11 flex items-center justify-center rounded-[10px] bg-muted active:scale-90 transition-transform duration-150"
+              aria-label="Fermer le menu"
+            >
+              <X className="h-4.5 w-4.5 text-foreground/70" />
+            </button>
+          </div>
         </div>
 
         {/* Nav links */}
@@ -209,7 +219,7 @@ const Header = () => {
           {navLinks.map(({ to, label, Icon, external }) => {
             const active = !external && isActive(to);
             const className = `flex flex-1 min-h-14 max-h-20 items-center gap-3.5 px-4 rounded-xl mb-1 transition-colors duration-200 active:scale-[0.98] motion-reduce:active:scale-100 ${
-              active ? "bg-[hsl(var(--mn-ivory)/0.07)] text-foreground font-semibold" : "text-foreground/75 hover:bg-muted hover:text-foreground"
+              active ? "bg-[hsl(var(--mn-voile)/0.07)] text-foreground font-semibold" : "text-foreground/75 hover:bg-muted hover:text-foreground"
             }`;
             const content = <>
               <Icon className={`h-4.5 w-4.5 shrink-0 ${active ? "text-turquoise" : "text-foreground/60"}`} />

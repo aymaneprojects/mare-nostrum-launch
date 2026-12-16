@@ -22,15 +22,15 @@ const HeroMap = () => (
         return (
           <g key={b.nom}>
             <circle cx={b.x} cy={b.y} r="11" fill="hsl(var(--mn-turquoise) / 0.22)" />
-            <circle cx={b.x} cy={b.y} r="4.6" fill="hsl(var(--mn-turquoise))" stroke="hsl(var(--mn-ink))" strokeWidth="1.5" />
+            <circle cx={b.x} cy={b.y} r="4.6" fill="hsl(var(--mn-turquoise))" stroke="hsl(var(--background))" strokeWidth="1.5" />
             <text
               x={b.x + (gauche ? -15 : 15)}
               y={b.y + 5}
               textAnchor={gauche ? "end" : "start"}
               fontSize="15"
               fontWeight="600"
-              fill="hsl(var(--primary-foreground) / 0.9)"
-              style={{ paintOrder: "stroke", stroke: "hsl(var(--mn-ink) / 0.85)", strokeWidth: 3.5 }}
+              fill="hsl(var(--foreground))"
+              style={{ paintOrder: "stroke", stroke: "hsl(var(--background) / 0.9)", strokeWidth: 4 }}
             >
               {b.nom}
             </text>
@@ -38,8 +38,8 @@ const HeroMap = () => (
         );
       })}
     </svg>
-    {/* Voile sombre derrière le texte : la carte reste lisible sur les bords, le titre au centre */}
-    <div className="absolute inset-0" style={{ background: "radial-gradient(ellipse 34% 44% at 50% 50%, hsl(var(--mn-ink) / 0.6) 0%, hsl(var(--mn-ink) / 0.3) 60%, transparent 100%)" }} />
+    {/* Voile (couleur du fond) derrière le texte : la carte reste lisible sur les bords, le titre au centre */}
+    <div className="absolute inset-0" style={{ background: "radial-gradient(ellipse 34% 44% at 50% 50%, hsl(var(--background) / 0.6) 0%, hsl(var(--background) / 0.3) 60%, transparent 100%)" }} />
   </div>
 );
 

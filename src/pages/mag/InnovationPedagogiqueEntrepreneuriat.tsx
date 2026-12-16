@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Calendar, User, Clock, BookOpen, Lightbulb, Users, Target, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import PageHero from "@/components/PageHero";
+import photoFond from "@/assets/formation-workshop.jpg";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import EnhancedSEOHead from "@/components/EnhancedSEOHead";
@@ -44,6 +45,7 @@ const InnovationPedagogiqueEntrepreneuriat = () => {
 
       {/* Hero Article */}
       <PageHero
+        fond={photoFond}
         breadcrumbs={
           <Breadcrumbs
                         items={[

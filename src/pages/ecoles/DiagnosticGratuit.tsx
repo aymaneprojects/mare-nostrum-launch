@@ -13,6 +13,7 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import FAQSection from "@/components/FAQSection";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
+import formationWorkshopFond from "@/assets/formation-workshop.jpg";
 
 const DiagnosticGratuit = () => {
   const { toast } = useToast();
@@ -116,6 +117,7 @@ const DiagnosticGratuit = () => {
 
       {/* Hero Section */}
       <PageHero
+        fond={formationWorkshopFond}
         breadcrumbs={
           <Breadcrumbs
                         items={[

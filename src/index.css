@@ -27,6 +27,10 @@ All colors MUST be HSL.
     --mn-nuit: 222 44% 25%;
     --mn-turquoise: 181 67% 54%;
     --mn-ivory: 40 38% 94%;
+    /* « Voile » : la couleur des filets, fonds translucides et textes secondaires posés sur la
+       surface courante. Ivoire en sombre, nuit/encre en clair. À utiliser à la place de
+       --mn-ivory dès qu'un ivoire translucide servait de « blanc sur fond sombre ». */
+    --mn-voile: 40 38% 94%;
     --mn-ocre: 36 78% 45%;
     --mn-ink: 228 56% 13%;
     --mn-muted: 224 14% 42%;                /* 5,26:1 sur ivoire (50 % donnait 3,97:1) */
@@ -102,6 +106,8 @@ All colors MUST be HSL.
     --shadow-glass: 0 18px 40px -20px hsl(228 56% 13% / 0.45), inset 0 1px 0 hsl(0 0% 100% / 0.08);
     /* Survol d'un bouton : l'ombre grandit sous lui. */
     --shadow-btn-hover: 0 10px 22px -10px hsl(228 56% 13% / 0.35);
+    --ombre-barre: 0 -12px 40px -12px hsl(var(--mn-ink) / 0.9);
+    --ombre-en-tete: 0 8px 32px hsl(228 56% 6% / 0.5);
 
     /* Deux courbes, deux rôles. --ease-mn : toute transition d'interface.
        --ease-out-expo : ENTRÉES uniquement (apparition au défilement), départ vif, arrivée douce. */
@@ -214,7 +220,7 @@ All colors MUST be HSL.
   p, li, blockquote, figcaption { text-wrap: pretty; }
 
   /* Sélection de texte aux couleurs de la marque */
-  ::selection { background: hsl(var(--mn-turquoise) / 0.35); color: hsl(var(--mn-ivory)); }
+  ::selection { background: hsl(var(--mn-turquoise) / 0.35); color: hsl(var(--foreground)); }
 
   /* Accessibility — visible focus rings (UI/UX checklist) */
   :focus-visible {
@@ -245,7 +251,7 @@ All colors MUST be HSL.
     font-size: max(var(--fs-micro), 0.875rem);
     letter-spacing: 0.01em;
     font-weight: 700;
-    color: hsl(var(--mn-turquoise));
+    color: hsl(var(--mn-turquoise-texte));
   }
   .mn-eyebrow-muted {
     /* Casse normale : les surtitres en capitales espacées font « généré par IA »
@@ -263,7 +269,7 @@ All colors MUST be HSL.
     font-weight: 700;
     /* Nuit sur fond clair (le turquoise n'y atteint que 1,6:1). Sur fond sombre,
        ajouter text-[hsl(var(--mn-turquoise))] ou utiliser mn-eyebrow-light. */
-    color: hsl(var(--mn-turquoise));
+    color: hsl(var(--mn-turquoise-texte));
   }
 
   /* Card with brand border */
@@ -271,7 +277,7 @@ All colors MUST be HSL.
     /* Le fond vient du token de carte : un blanc brut était écrit ici, en
        contradiction avec la première règle du design system. */
     background: hsl(var(--card));
-    border: 1px solid hsl(var(--mn-ivory) / 0.1);
+    border: 1px solid hsl(var(--mn-voile) / 0.1);
     border-radius: 14px;
     transition: border-color 0.2s var(--ease-mn), transform 0.2s var(--ease-mn), box-shadow 0.2s var(--ease-mn);
   }
@@ -283,7 +289,7 @@ All colors MUST be HSL.
   .mn-card:hover { border-color: hsl(var(--mn-turquoise) / 0.4); }
 
   /* Plain hairline */
-  .mn-hairline { border-top: 1px solid hsl(var(--mn-ivory) / 0.1); }
+  .mn-hairline { border-top: 1px solid hsl(var(--mn-voile) / 0.1); }
 
   /* Eyebrow for dark (navy) panel backgrounds */
   /* Variante pastille : l'étiquette de section dans une capsule à ombre douce
@@ -337,7 +343,7 @@ All colors MUST be HSL.
     font-size: max(var(--fs-micro), 0.875rem);
     letter-spacing: 0.01em;
     font-weight: 700;
-    color: hsl(var(--mn-turquoise));
+    color: hsl(var(--mn-turquoise-texte));
   }
 
   /* ── Scroll reveal (respect prefers-reduced-motion) ──────────────── */
@@ -456,19 +462,19 @@ All colors MUST be HSL.
   }
   .mn-titre-carte { font-size: clamp(20px, 17px + 0.6vw, 24px); line-height: 1.2; letter-spacing: -0.015em; font-weight: 700; }
   /* Deuxième ton d'un titre (façon Linear) : même phrase, gris clair. */
-  .mn-ton-2 { color: hsl(var(--mn-ivory) / 0.55); }
+  .mn-ton-2 { color: hsl(var(--mn-voile) / 0.55); }
   .mn-chapo { font-size: clamp(18px, 16px + 0.45vw, 21px); line-height: 1.5; color: hsl(var(--muted-foreground)); max-width: 62ch; }
 
   /* Pastille d'annonce (Vercel, Linear). */
   .mn-annonce {
     display: inline-flex; align-items: center; gap: 10px;
     padding: 6px 14px 6px 6px; border-radius: 10px;
-    font-size: 14px; font-weight: 500; color: hsl(var(--mn-ivory) / 0.85);
-    background: hsl(var(--mn-ivory) / 0.06); border: 1px solid hsl(var(--mn-ivory) / 0.12);
+    font-size: 14px; font-weight: 500; color: hsl(var(--mn-voile) / 0.85);
+    background: hsl(var(--mn-voile) / 0.06); border: 1px solid hsl(var(--mn-voile) / 0.12);
     transition: background-color .25s var(--ease-mn), border-color .25s var(--ease-mn);
   }
-  .mn-annonce > :first-child:not([aria-hidden]) { padding: 3px 8px; border-radius: 6px; background: hsl(var(--mn-turquoise) / 0.16); color: hsl(var(--mn-turquoise)); font-weight: 700; }
-  a.mn-annonce:hover { background: hsl(var(--mn-ivory) / 0.1); border-color: hsl(var(--mn-turquoise) / 0.4); }
+  .mn-annonce > :first-child:not([aria-hidden]) { padding: 3px 8px; border-radius: 6px; background: hsl(var(--mn-turquoise) / 0.16); color: hsl(var(--mn-turquoise-texte)); font-weight: 700; }
+  a.mn-annonce:hover { background: hsl(var(--mn-voile) / 0.1); border-color: hsl(var(--mn-turquoise) / 0.4); }
 
   /* Fond de héros : halo turquoise qui respire, faisceaux en diagonale, grille fine. */
   .mn-fond-heros { position: absolute; inset: 0; overflow: hidden; pointer-events: none; isolation: isolate; }
@@ -482,15 +488,15 @@ All colors MUST be HSL.
   .mn-fond-heros::after {
     content: ""; position: absolute; inset: 0;
     background-image:
-      linear-gradient(hsl(var(--mn-ivory) / 0.045) 1px, transparent 1px),
-      linear-gradient(90deg, hsl(var(--mn-ivory) / 0.045) 1px, transparent 1px);
+      linear-gradient(hsl(var(--mn-voile) / 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--mn-voile) / 0.045) 1px, transparent 1px);
     background-size: 64px 64px;
     -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 20%, transparent 75%);
     mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 20%, transparent 75%);
   }
   .mn-faisceau {
     position: absolute; top: -30%; width: 2px; height: 160%;
-    background: linear-gradient(180deg, transparent, hsl(var(--mn-turquoise) / 0.9) 45%, hsl(var(--mn-ivory) / 0.9) 50%, transparent);
+    background: linear-gradient(180deg, transparent, hsl(var(--mn-turquoise) / 0.9) 45%, hsl(var(--mn-voile) / 0.9) 50%, transparent);
     filter: blur(0.5px); opacity: 0.55; transform: rotate(32deg);
     box-shadow: 0 0 24px 4px hsl(var(--mn-turquoise) / 0.35);
     animation: mn-faisceau 9s var(--ease-mn) infinite;
@@ -528,7 +534,7 @@ All colors MUST be HSL.
   .mn-bento {
     border-radius: 18px;
     background: linear-gradient(160deg, hsl(var(--mn-nuit) / 0.5), hsl(var(--mn-ink) / 0.55));
-    border: 1px solid hsl(var(--mn-ivory) / 0.09);
+    border: 1px solid hsl(var(--mn-voile) / 0.09);
     transition: border-color .3s var(--ease-mn), transform .3s var(--ease-mn), box-shadow .3s var(--ease-mn);
   }
   @media (hover: hover) and (pointer: fine) {
@@ -536,20 +542,20 @@ All colors MUST be HSL.
   }
   .mn-bento:active { transform: scale(0.99); }
   /* Panneau plein (Linear) : grande surface, sans survol. */
-  .mn-panneau { border-radius: 20px; background: hsl(var(--mn-ivory) / 0.03); border: 1px solid hsl(var(--mn-ivory) / 0.08); }
+  .mn-panneau { border-radius: 20px; background: hsl(var(--mn-voile) / 0.03); border: 1px solid hsl(var(--mn-voile) / 0.08); }
 
   /* Bordure dégradée qui tourne : réservée à LA carte mise en avant d'une section. */
   @property --mn-angle { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
   .mn-bord-vivant { position: relative; border: 1px solid transparent; background:
       linear-gradient(hsl(var(--card)), hsl(var(--card))) padding-box,
-      conic-gradient(from var(--mn-angle), hsl(var(--mn-turquoise) / 0.15), hsl(var(--mn-turquoise)), hsl(var(--mn-ivory) / 0.6), hsl(var(--mn-turquoise) / 0.15) 40%) border-box;
+      conic-gradient(from var(--mn-angle), hsl(var(--mn-turquoise) / 0.15), hsl(var(--mn-turquoise)), hsl(var(--mn-voile) / 0.6), hsl(var(--mn-turquoise) / 0.15) 40%) border-box;
     animation: mn-tourne 6s linear infinite; }
   @keyframes mn-tourne { to { --mn-angle: 360deg; } }
 
   /* Bouton rond à flèche en bas de carte (Linear). */
   .mn-fleche-ronde {
     display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; flex: none;
-    border-radius: 999px; border: 1px solid hsl(var(--mn-ivory) / 0.18); color: hsl(var(--mn-ivory));
+    border-radius: 999px; border: 1px solid hsl(var(--mn-voile) / 0.18); color: hsl(var(--mn-voile));
     transition: background-color .25s var(--ease-mn), color .25s var(--ease-mn), border-color .25s var(--ease-mn), transform .25s var(--ease-mn);
   }
   .group:hover .mn-fleche-ronde { background: hsl(var(--mn-turquoise)); color: hsl(var(--mn-nuit)); border-color: transparent; transform: translateX(2px); }
@@ -558,12 +564,12 @@ All colors MUST be HSL.
   .mn-chiffre {
     font-size: clamp(44px, 24px + 4vw, 80px); line-height: 1; font-weight: 700; letter-spacing: -0.04em;
     font-variant-numeric: tabular-nums;
-    background: linear-gradient(180deg, hsl(var(--mn-ivory)) 20%, hsl(var(--mn-turquoise)) 120%);
+    background: linear-gradient(180deg, hsl(var(--foreground)) 20%, hsl(var(--mn-turquoise-texte)) 120%);
     -webkit-background-clip: text; background-clip: text; color: transparent;
   }
 
   /* Filets de grille entre cartes (Vercel) : la grille a un fond filet, les cases le fond de page. */
-  .mn-grille-filets { display: grid; gap: 1px; background: hsl(var(--mn-ivory) / 0.08); border: 1px solid hsl(var(--mn-ivory) / 0.08); border-radius: 20px; overflow: hidden; }
+  .mn-grille-filets { display: grid; gap: 1px; background: hsl(var(--mn-voile) / 0.08); border: 1px solid hsl(var(--mn-voile) / 0.08); border-radius: 20px; overflow: hidden; }
   .mn-grille-filets > * { background: hsl(var(--background)); }
 
   /* Fondu en bas d'un mur (témoignages). */
@@ -573,7 +579,7 @@ All colors MUST be HSL.
   .mn-zone-claire {
     --background: 40 38% 94%; --foreground: 228 56% 13%; --card: 0 0% 100%; --card-foreground: 228 56% 13%;
     --primary: 222 44% 25%; --primary-foreground: 40 38% 94%; --secondary: 40 30% 90%; --secondary-foreground: 222 44% 25%;
-    --muted: 40 25% 92%; --muted-foreground: 224 14% 42%; --border: 222 44% 25% / 0.14; --mn-turquoise-texte: 181 90% 22%;
+    --muted: 40 25% 92%; --muted-foreground: 224 14% 42%; --border: 222 44% 25% / 0.14; --mn-turquoise-texte: 181 90% 22%; --mn-voile: 228 56% 13%;
     background: hsl(var(--background)); color: hsl(var(--foreground));
   }
 
@@ -712,7 +718,7 @@ All colors MUST be HSL.
   }
 
   .blog-article-content blockquote {
-    @apply my-8 py-6 px-8 bg-[hsl(var(--mn-ivory)/0.04)] border-l-4 border-turquoise rounded-r-sm;
+    @apply my-8 py-6 px-8 bg-[hsl(var(--mn-voile)/0.04)] border-l-4 border-turquoise rounded-r-sm;
     position: relative;
   }
 
@@ -787,7 +793,7 @@ All colors MUST be HSL.
 
   .mn-grain {
     background-image:
-      radial-gradient(hsl(var(--mn-ivory) / 0.55) 0.5px, transparent 0.7px),
+      radial-gradient(hsl(var(--mn-voile) / 0.55) 0.5px, transparent 0.7px),
       radial-gradient(hsl(var(--mn-ink) / 0.6) 0.5px, transparent 0.7px);
     background-size: 3px 3px, 5px 5px;
     background-position: 0 0, 1px 2px;
@@ -834,16 +840,16 @@ All colors MUST be HSL.
   }
 
   .mn-header-surface {
-    background-color: hsl(var(--mn-ink) / 0.72);
+    background-color: hsl(var(--background) / 0.72);
     -webkit-backdrop-filter: blur(20px) saturate(1.4);
     backdrop-filter: blur(20px) saturate(1.4);
-    border: 1px solid hsl(var(--mn-ivory) / 0.1);
+    border: 1px solid hsl(var(--mn-voile) / 0.1);
     box-shadow: var(--shadow-soft);
     transition: background-color 0.2s var(--ease-mn), box-shadow 0.2s var(--ease-mn), height 0.2s var(--ease-mn);
   }
   .mn-header-surface[data-scrolled="true"] {
-    background-color: hsl(var(--mn-ink) / 0.86);
-    box-shadow: 0 8px 32px hsl(228 56% 6% / 0.5);
+    background-color: hsl(var(--background) / 0.86);
+    box-shadow: var(--ombre-en-tete);
   }
 
   /* Boutons flottants (chat, retour en haut) : s'effacent tant que la bannière cookies est ouverte,
@@ -872,8 +878,8 @@ All colors MUST be HSL.
   .mn-header-surface { background-color: hsl(var(--background)) !important; }
 }
 @media (prefers-contrast: more) {
-  .mn-card, .mn-header-surface { border-color: hsl(var(--mn-ivory) / 0.6) !important; }
-  .mn-btn { box-shadow: inset 0 0 0 1.5px hsl(var(--mn-ivory)); }
+  .mn-card, .mn-header-surface { border-color: hsl(var(--mn-voile) / 0.6) !important; }
+  .mn-btn { box-shadow: inset 0 0 0 1.5px hsl(var(--mn-voile)); }
 }
 
 /* Barre de défilement aux couleurs de la marque (retour d'audit, oct. 2026). */
@@ -882,3 +888,148 @@ html { scrollbar-color: hsl(var(--mn-nuit)) hsl(var(--mn-ink)); color-scheme: da
 ::-webkit-scrollbar-track { background: hsl(var(--mn-ink)); }
 ::-webkit-scrollbar-thumb { background: hsl(var(--mn-nuit)); border-radius: 999px; border: 2px solid hsl(var(--mn-ink)); }
 ::-webkit-scrollbar-thumb:hover { background: hsl(var(--mn-turquoise)); }
+
+/* ══ Thème clair (déc. 2026) ═════════════════════════════════════════════════
+   Le sombre reste le thème de base (:root). Le clair se pose avec
+   <html data-theme="clair">, posé avant le rendu par le script de index.html et
+   piloté par src/hooks/useTheme.ts. Mêmes couleurs de marque : fond ivoire,
+   texte encre, cartes blanches, action turquoise. */
+html[data-theme="clair"] {
+  color-scheme: light;
+  --mn-voile: 228 56% 13%;                 /* encre : filets et voiles sur fond ivoire */
+  --mn-turquoise-texte: 181 90% 22%;       /* 6,5:1 sur blanc, 5,8:1 sur ivoire */
+
+  --background: 40 38% 94%;
+  --foreground: 228 56% 13%;
+  --card: 0 0% 100%;
+  --card-foreground: 228 56% 13%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 228 56% 13%;
+  --primary: 222 44% 25%;
+  --primary-foreground: 40 38% 94%;
+  --secondary: 40 30% 90%;
+  --secondary-foreground: 222 44% 25%;
+  --muted: 40 22% 89%;
+  --muted-foreground: 224 16% 38%;
+  --accent: 181 67% 54%;
+  --accent-foreground: 222 44% 25%;
+  --border: 222 44% 25% / 0.14;
+  --input: 224 14% 52%;
+  --ring: 181 90% 28%;
+
+  --sidebar-background: 40 30% 90%;
+  --sidebar-foreground: 228 56% 13%;
+  --sidebar-primary: 222 44% 25%;
+  --sidebar-primary-foreground: 40 38% 94%;
+  --sidebar-accent: 40 22% 89%;
+  --sidebar-accent-foreground: 228 56% 13%;
+  --sidebar-border: 222 44% 25% / 0.14;
+  --sidebar-ring: 181 90% 28%;
+
+  --shadow-glass: 0 12px 28px -16px hsl(228 56% 13% / 0.18), inset 0 1px 0 hsl(0 0% 100% / 0.7);
+  --shadow-btn-hover: 0 10px 22px -10px hsl(228 56% 13% / 0.25);
+  --ombre-barre: 0 -8px 24px -12px hsl(var(--mn-ink) / 0.18);
+  --ombre-en-tete: 0 8px 28px -8px hsl(228 56% 13% / 0.16);
+}
+
+/* Zones qui RESTENT sombres en thème clair (pied de page, bandes encre/nuit) :
+   elles reprennent les jetons sombres, pour que tout leur contenu (texte, cartes,
+   boutons, filets) garde ses contrastes d'origine. */
+html[data-theme="clair"] .mn-zone-sombre,
+html[data-theme="clair"] [style*="hsl(var(--mn-nuit)) 0%"],
+html[data-theme="clair"] [style*="background: hsl(var(--mn-ink))"],
+html[data-theme="clair"] [style*="background: hsl(var(--mn-nuit))"],
+html[data-theme="clair"] [style*="rgb(36, 53, 92) 0%"],
+html[data-theme="clair"] .bg-ink,
+html[data-theme="clair"] [class*="bg-[hsl(var(--mn-ink))]"],
+html[data-theme="clair"] [class*="bg-[hsl(var(--mn-nuit))]"] {
+  color-scheme: dark;
+  --mn-voile: 40 38% 94%;
+  --mn-turquoise-texte: 181 67% 54%;
+  --background: 228 56% 13%;
+  --foreground: 40 38% 94%;
+  --card: 226 46% 17%;
+  --card-foreground: 40 38% 94%;
+  --popover: 226 46% 17%;
+  --popover-foreground: 40 38% 94%;
+  --muted: 224 38% 21%;
+  --muted-foreground: 225 22% 74%;
+  --input: 224 30% 30%;
+  --ring: 181 67% 54%;
+  color: hsl(var(--foreground));
+}
+
+/* Texte turquoise : le turquoise de marque tombe à 1,6:1 sur ivoire, on prend la
+   variante sombre (le jeton vaut le turquoise de marque dans les zones sombres). */
+html[data-theme="clair"] .text-turquoise,
+html[data-theme="clair"] [class*="text-turquoise/"],
+html[data-theme="clair"] .text-accent,
+html[data-theme="clair"] [class*="text-[hsl(var(--mn-turquoise))]"],
+html[data-theme="clair"] .blog-article-content a { color: hsl(var(--mn-turquoise-texte)); }
+html[data-theme="clair"] .blog-article-content a { text-decoration-color: hsl(var(--mn-turquoise-texte) / 0.4); }
+html[data-theme="clair"] :focus-visible { --tw-ring-color: hsl(var(--ring)); }
+
+/* Boîte à outils : les surfaces pensées pour le sombre. */
+html[data-theme="clair"] .mn-ton-2 { color: hsl(var(--mn-voile) / 0.62); }
+html[data-theme="clair"] .mn-fond-heros::before {
+  background:
+    radial-gradient(ellipse 50% 45% at 30% 20%, hsl(var(--mn-turquoise) / 0.22), transparent 70%),
+    radial-gradient(ellipse 40% 40% at 85% 10%, hsl(var(--mn-nuit) / 0.1), transparent 70%);
+}
+html[data-theme="clair"] .mn-fond-heros::after {
+  background-image:
+    linear-gradient(hsl(var(--mn-nuit) / 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, hsl(var(--mn-nuit) / 0.07) 1px, transparent 1px);
+}
+html[data-theme="clair"] .mn-faisceau {
+  background: linear-gradient(180deg, transparent, hsl(var(--mn-turquoise) / 0.8) 50%, transparent);
+  box-shadow: 0 0 24px 4px hsl(var(--mn-turquoise) / 0.2);
+}
+html[data-theme="clair"] .mn-bento {
+  background: linear-gradient(160deg, hsl(var(--card)), hsl(var(--secondary) / 0.7));
+  border-color: hsl(var(--mn-nuit) / 0.1);
+  box-shadow: var(--shadow-soft);
+}
+html[data-theme="clair"] .mn-bento:hover { box-shadow: 0 24px 60px -28px hsl(var(--mn-nuit) / 0.3); }
+html[data-theme="clair"] .mn-panneau { background: hsl(var(--card) / 0.7); border-color: hsl(var(--mn-nuit) / 0.1); }
+html[data-theme="clair"] .mn-card { border-color: hsl(var(--mn-nuit) / 0.12); }
+html[data-theme="clair"] .mn-card:hover { border-color: hsl(var(--mn-turquoise-texte) / 0.5); }
+html[data-theme="clair"] .mn-grille-filets { background: hsl(var(--mn-nuit) / 0.12); border-color: hsl(var(--mn-nuit) / 0.12); }
+html[data-theme="clair"] .mn-bord-vivant {
+  background:
+    linear-gradient(hsl(var(--card)), hsl(var(--card))) padding-box,
+    conic-gradient(from var(--mn-angle), hsl(var(--mn-turquoise) / 0.2), hsl(var(--mn-turquoise)), hsl(var(--mn-nuit) / 0.35), hsl(var(--mn-turquoise) / 0.2) 40%) border-box;
+}
+html[data-theme="clair"] .mn-grain { opacity: 0.05; }
+html[data-theme="clair"] .mn-annonce { background: hsl(var(--card) / 0.8); border-color: hsl(var(--mn-nuit) / 0.14); color: hsl(var(--mn-voile) / 0.85); }
+html[data-theme="clair"] .mn-annonce > :first-child:not([aria-hidden]) { background: hsl(var(--mn-turquoise) / 0.2); }
+html[data-theme="clair"] .mn-header-surface { border-color: hsl(var(--mn-nuit) / 0.12); }
+html[data-theme="clair"] .blog-article-content blockquote { background: hsl(var(--mn-nuit) / 0.05); }
+@media (hover: hover) and (pointer: fine) {
+  html[data-theme="clair"] .hover-lift:hover { box-shadow: 0 16px 40px -16px hsl(228 56% 13% / 0.25), 0 0 0 1px hsl(var(--mn-turquoise) / 0.3); }
+}
+
+/* Barre de défilement et sélection, version claire. */
+html[data-theme="clair"] { scrollbar-color: hsl(var(--mn-nuit) / 0.4) hsl(var(--background)); }
+html[data-theme="clair"] ::-webkit-scrollbar-track { background: hsl(var(--background)); }
+html[data-theme="clair"] ::-webkit-scrollbar-thumb { background: hsl(var(--mn-nuit) / 0.4); border-color: hsl(var(--background)); }
+html[data-theme="clair"] ::-webkit-scrollbar-thumb:hover { background: hsl(var(--mn-turquoise-texte)); }
+html[data-theme="clair"] ::selection { background: hsl(var(--mn-turquoise) / 0.4); color: hsl(var(--mn-ink)); }
+
+@media (prefers-reduced-transparency: reduce) {
+  html[data-theme="clair"] header { background-color: hsl(var(--background)) !important; }
+}
+
+/* Photo d'arrière-plan atténuée (FondPhoto.tsx) : jamais derrière le texte, fondue dans le fond. */
+@layer components {
+  .mn-fond-photo { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+  .mn-fond-photo img { width: 100%; height: 100%; object-fit: cover; opacity: 0.18; filter: saturate(0.85); }
+  html[data-theme="clair"] .mn-fond-photo img { opacity: 0.12; filter: saturate(0.7); }
+  .mn-fond-photo--droite { -webkit-mask-image: linear-gradient(90deg, transparent 30%, #000 75%), linear-gradient(180deg, #000 60%, transparent);
+                           mask-image: linear-gradient(90deg, transparent 30%, #000 75%); }
+  .mn-fond-photo--gauche { -webkit-mask-image: linear-gradient(270deg, transparent 30%, #000 75%);
+                           mask-image: linear-gradient(270deg, transparent 30%, #000 75%); }
+  .mn-fond-photo--plein  { -webkit-mask-image: radial-gradient(ellipse at 50% 40%, #000 20%, transparent 75%);
+                           mask-image: radial-gradient(ellipse at 50% 40%, #000 20%, transparent 75%); }
+  .mn-fond-photo--plein img { opacity: 0.12; }
+}

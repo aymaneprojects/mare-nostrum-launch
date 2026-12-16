@@ -5,7 +5,12 @@ import { ArrowRight, CheckCircle2, GraduationCap, Users, Lightbulb, Trophy, Book
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import StructuredData from "@/components/StructuredData";
-import NiteoHeader from "@/components/NiteoHeader";
+import Header from "@/components/Header";
+import FondPhoto from "@/components/FondPhoto";
+import fondFresque from "@/assets/fresque-1.jpg";
+import fondWorkshop from "@/assets/formation-workshop.jpg";
+import Footer from "@/components/Footer";
+import EnhancedSEOHead from "@/components/EnhancedSEOHead";
 
 import logoNiteo from "@/assets/niteo/logo-niteo-2026.png";
 import bertrandSerp from "@/assets/niteo/bertrand-serp.png";
@@ -155,57 +160,10 @@ const SEO = {
   title: "Niteo Toulouse 2026 · Programme d'entrepreneuriat étudiant gratuit | Mare Nostrum",
   description: "Niteo Toulouse : programme gratuit de 50h pour étudiants et jeunes diplômés. Coaching individuel, e-learning, ateliers collectifs et Demo Day devant 30 décideurs. +10 000 € de dotations. Candidatures ouvertes en liste d'attente.",
   keywords: "Niteo, Niteo Toulouse, Niteo 2026, programme Niteo, entrepreneuriat étudiant Toulouse, entrepreneuriat étudiant, incubateur étudiant Toulouse, accélérateur étudiant, programme gratuit entrepreneuriat, Demo Day Toulouse, Mare Nostrum, soft skills entrepreneuriat, jeunes diplômés Toulouse, startup étudiante, créer son entreprise étudiant",
-  canonical: "https://niteo.marenostrum.tech/",
   image: "https://www.marenostrum.tech/favicon.png",
 };
 
-const useNiteoSEO = () => {
-  useEffect(() => {
-    document.title = SEO.title;
-    document.documentElement.lang = "fr";
-
-    const setMeta = (key: string, value: string, asProperty = false) => {
-      const attr = asProperty ? "property" : "name";
-      let el = document.querySelector(`meta[${attr}="${key}"]`);
-      if (!el) {
-        el = document.createElement("meta");
-        el.setAttribute(attr, key);
-        document.head.appendChild(el);
-      }
-      el.setAttribute("content", value);
-    };
-
-    setMeta("description", SEO.description);
-    setMeta("keywords", SEO.keywords);
-    setMeta("robots", "index, follow, max-image-preview:large, max-snippet:-1");
-    setMeta("googlebot", "index, follow, max-snippet:-1, max-image-preview:large");
-
-    setMeta("og:type", "website", true);
-    setMeta("og:url", SEO.canonical, true);
-    setMeta("og:title", SEO.title, true);
-    setMeta("og:description", SEO.description, true);
-    setMeta("og:image", SEO.image, true);
-    setMeta("og:locale", "fr_FR", true);
-    setMeta("og:site_name", "Niteo Toulouse · Mare Nostrum", true);
-
-    setMeta("twitter:card", "summary_large_image");
-    setMeta("twitter:url", SEO.canonical);
-    setMeta("twitter:title", SEO.title);
-    setMeta("twitter:description", SEO.description);
-    setMeta("twitter:image", SEO.image);
-
-    let canonical = document.querySelector('link[rel="canonical"]');
-    if (!canonical) {
-      canonical = document.createElement("link");
-      canonical.setAttribute("rel", "canonical");
-      document.head.appendChild(canonical);
-    }
-    canonical.setAttribute("href", SEO.canonical);
-  }, []);
-};
-
 const NiteoCandidature = () => {
-  useNiteoSEO();
   const structuredData = [
     {
       "@context": "https://schema.org",
@@ -359,11 +317,13 @@ const NiteoCandidature = () => {
   return (
     <div className="min-h-dvh flex flex-col bg-background text-foreground">
       <StructuredData data={structuredData} />
-
-      <NiteoHeader />
+      <EnhancedSEOHead title={SEO.title} description={SEO.description} keywords={SEO.keywords} image={SEO.image} disableAutoEnhancement />
+      <Header />
+      <main id="contenu" className="flex-1">
 
       {/* ===== HERO ===== */}
-      <section className="relative overflow-hidden pt-28 pb-16 md:pt-40 md:pb-28">
+      <section className="relative overflow-hidden -mt-24 pt-36 pb-16 md:-mt-28 md:pt-52 md:pb-28">
+        <div className="absolute inset-y-0 right-0 hidden w-1/2 md:block"><FondPhoto src={fondFresque} cote="plein" /></div>
         <div className="mn-fond-heros" aria-hidden="true">
           <span className="mn-faisceau" style={{ left: "10%" }} />
           <span className="mn-faisceau" style={{ left: "50%" }} />
@@ -371,7 +331,9 @@ const NiteoCandidature = () => {
         </div>
         <div className="mn-cadre relative z-10">
           <div className="max-w-4xl">
-            <img src={logoNiteo} alt="Logo Niteo Toulouse 2026" className="mn-entree mb-8 h-20 md:h-28 w-auto" style={{ ["--i" as string]: 0 }} />
+            <div className="mn-zone-sombre mn-entree mb-8 inline-flex rounded-2xl bg-[hsl(var(--mn-ink))] px-6 py-3 ring-1 ring-border" style={{ ["--i" as string]: 0 }}>
+              <img src={logoNiteo} alt="Logo Niteo Toulouse 2026" className="h-16 md:h-24 w-auto" />
+            </div>
             <h1 className="mn-titre-heros mn-entree text-foreground mb-6 break-words" style={{ ["--i" as string]: 2 }}>
               Apprends à transformer ton idée en projet qui génère des revenus
             </h1>
@@ -383,7 +345,7 @@ const NiteoCandidature = () => {
             </p>
             <div className="mn-cta-row mn-entree" style={{ ["--i" as string]: 4 }}>
               <Button asChild size="lg" variant="secondary">
-                <Link to="/reservation">
+                <Link to="/niteo/reservation">
                   Réserver ma place au Demo Day
                   <ArrowRight aria-hidden="true" />
                 </Link>
@@ -545,7 +507,7 @@ const NiteoCandidature = () => {
           <div className="lg:col-span-7">
             <div className="space-y-3">
               {timeline.map((t, i) => (
-                <div key={i} className={`group flex items-center gap-4 rounded-2xl border p-4 transition-colors ${t.active ? "border-turquoise/60 bg-turquoise/10" : "border-border bg-[hsl(var(--mn-ivory)/0.03)] hover:border-turquoise/30"}`} data-r>
+                <div key={i} className={`group flex items-center gap-4 rounded-2xl border p-4 transition-colors ${t.active ? "border-turquoise/60 bg-turquoise/10" : "border-border bg-[hsl(var(--mn-voile)/0.03)] hover:border-turquoise/30"}`} data-r>
                   <span className={`flex h-10 w-10 flex-none items-center justify-center rounded-lg ${t.active ? "bg-turquoise text-[hsl(var(--mn-nuit))]" : "bg-turquoise/10 text-turquoise"}`}>
                     {t.icon}
                   </span>
@@ -638,7 +600,7 @@ const NiteoCandidature = () => {
           </h2>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5 md:gap-4">
             {partners.map((p, i) => (
-              <div key={i} className="group flex h-24 items-center justify-center rounded-xl bg-ivory p-4 transition-transform duration-300 hover:-translate-y-1 motion-reduce:transition-none" data-r>
+              <div key={i} className="group flex h-24 items-center justify-center rounded-xl bg-ivory p-4 transition-transform duration-300 hover:scale-[1.03] motion-reduce:transition-none" data-r>
                 <img src={p.src} alt={p.alt} className="max-h-full max-w-full object-contain grayscale transition-[filter] duration-300 group-hover:grayscale-0" loading="lazy" decoding="async" />
               </div>
             ))}
@@ -659,7 +621,7 @@ const NiteoCandidature = () => {
               Accueil café · Pitchs · Remise des prix · Cocktail · Résidence Baragnon, 14h – 19h30
             </p>
             <Button asChild size="lg" variant="secondary" className="w-full sm:w-auto">
-              <Link to="/reservation">
+              <Link to="/niteo/reservation">
                 Réserver ma présence - 25 €
                 <ArrowRight aria-hidden="true" />
               </Link>
@@ -691,6 +653,7 @@ const NiteoCandidature = () => {
 
       {/* ===== CTA FINAL ===== */}
       <section className="relative overflow-hidden mn-section text-center">
+        <FondPhoto src={fondWorkshop} cote="plein" />
         <div className="mn-fond-heros" aria-hidden="true">
           <span className="mn-faisceau" style={{ left: "20%" }} />
           <span className="mn-faisceau" style={{ left: "60%" }} />
@@ -707,7 +670,7 @@ const NiteoCandidature = () => {
           </p>
           <div data-r>
             <Button asChild size="lg" variant="secondary" className="w-full sm:w-auto" style={{ boxShadow: "var(--shadow-cta)" }}>
-              <Link to="/reservation">
+              <Link to="/niteo/reservation">
                 Réserver ma place au Demo Day - 25 €
                 <ArrowRight aria-hidden="true" />
               </Link>
@@ -716,6 +679,8 @@ const NiteoCandidature = () => {
         </div>
       </section>
 
+      </main>
+      <Footer />
     </div>
   );
 };

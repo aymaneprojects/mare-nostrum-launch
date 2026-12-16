@@ -1,3 +1,5 @@
+import FondPhoto from "@/components/FondPhoto";
+import photoFond from "@/assets/fresque-doctorant.jpg";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
@@ -51,6 +53,7 @@ const Newsletter = () => {
 
         {/* ── Panneau ITER : faisceaux, logo, citation ── */}
         <div className="relative overflow-hidden px-6 pt-16 pb-12 sm:px-12 lg:flex lg:flex-col lg:justify-center lg:pt-28 lg:pb-20">
+          <FondPhoto src={photoFond} cote="plein" />
           <div className="mn-fond-heros" aria-hidden="true">
             <span className="mn-faisceau" style={{ left: "20%" }} />
             <span className="mn-faisceau" style={{ left: "70%" }} />

@@ -10,6 +10,7 @@ import fresque1 from "@/assets/fresque-1.jpg";
 import { Button } from "@/components/ui/button";
 
 import FicheFormation, { ContactFiche } from "@/components/FicheFormation";
+import ylookProgramme from "@/assets/ylook-programme.jpg";
 
 const MastermindDigital = () => {
   const brochureButton = <Button asChild size="lg" variant="secondary"><Link to="/contact">Demander de recevoir la fiche formation détaillée<Download className="ml-2 h-5 w-5" /></Link></Button>;
@@ -23,7 +24,7 @@ const MastermindDigital = () => {
         structuredData={{ "@context": "https://schema.org", "@type": "Course", name: "Mastermind digital", description: "Formation 100 % à distance pour jeunes créateurs d'entreprise de l'espace francophone.", provider: { "@type": "Organization", name: "Mare Nostrum", url: "https://www.marenostrum.tech" }, timeRequired: "PT39H", courseMode: "online" }}
       />
       <Header />
-      <PageHero size="sm" visuel={<HeroPhoto srcs={[atelierRose, fresque1]} />} breadcrumbs={<Breadcrumbs items={[{ label: "Centre de formation", href: "/education" }, { label: "Mastermind digital", href: "/mastermind-digital" }]} />} eyebrow="100 % à distance · Espace francophone" title="Mastermind digital" subtitle="Codévelopper entre jeunes dirigeants francophones : résoudre ses problématiques de jeune dirigeant par l'intelligence collective." ctas={brochureButton} />
+      <PageHero size="sm" fond={ylookProgramme} visuel={<HeroPhoto srcs={[atelierRose, fresque1]} />} breadcrumbs={<Breadcrumbs items={[{ label: "Centre de formation", href: "/education" }, { label: "Mastermind digital", href: "/mastermind-digital" }]} />} eyebrow="100 % à distance · Espace francophone" title="Mastermind digital" subtitle="Codévelopper entre jeunes dirigeants francophones : résoudre ses problématiques de jeune dirigeant par l'intelligence collective." ctas={brochureButton} />
 
       <main id="contenu" className="flex-1">
         <FicheFormation

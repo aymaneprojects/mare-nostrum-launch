@@ -20,7 +20,7 @@ const BottomNav = () => {
       <nav
         className="fixed bottom-0 left-0 right-0 z-40 md:hidden [html[data-menu=ouvert]_&]:hidden
           bg-background/80 backdrop-blur-2xl backdrop-saturate-150 border-t border-foreground/10
-          shadow-[0_-12px_40px_-12px_hsl(var(--mn-ink)/0.9)] flex items-stretch"
+          shadow-[var(--ombre-barre)] flex items-stretch"
         style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
         aria-label="Navigation mobile"
       >

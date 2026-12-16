@@ -6,7 +6,11 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { supabase } from "@/integrations/supabase/client";
-import NiteoHeader from "@/components/NiteoHeader";
+import Header from "@/components/Header";
+import FondPhoto from "@/components/FondPhoto";
+import fondFresque from "@/assets/fresque-1.jpg";
+import Footer from "@/components/Footer";
+import EnhancedSEOHead from "@/components/EnhancedSEOHead";
 import { CheckCircle2, Calendar, MapPin, Clock, ArrowRight, Loader2, Trophy, Users } from "lucide-react";
 import logoNiteo from "@/assets/niteo/logo-niteo-2026.png";
 
@@ -77,11 +81,13 @@ export default function NiteoReservation() {
 
   return (
     <div className="min-h-dvh flex flex-col">
-      <NiteoHeader />
+      <EnhancedSEOHead title="Demo Day Niteo Toulouse 2026 · Réserver ma place | Mare Nostrum" description="Réservez votre place au Demo Day Niteo Toulouse du 16 juin 2026 à la Résidence Baragnon : pitchs des étudiants entrepreneurs, remise des prix, cocktail et networking." disableAutoEnhancement />
+      <Header />
+      <main id="contenu" className="flex-1">
 
       {/* Hero 2 colonnes */}
       <section
-        className="relative pt-24 pb-12 md:pt-28 md:pb-16 overflow-hidden"
+        className="relative -mt-24 pt-32 pb-12 md:-mt-28 md:pt-40 md:pb-16 overflow-hidden"
         style={{
           background: "linear-gradient(135deg, hsl(var(--mn-nuit)) 0%, hsl(var(--mn-ink)) 100%)",
           backgroundImage: [
@@ -90,6 +96,7 @@ export default function NiteoReservation() {
           ].join(", "),
         }}
       >
+        <div className="absolute inset-y-0 right-0 hidden w-1/2 md:block"><FondPhoto src={fondFresque} cote="plein" /></div>
         <div className="mn-fond-heros" aria-hidden="true">
           <span className="mn-faisceau" style={{ left: "30%" }} />
           <span className="mn-faisceau" style={{ left: "70%" }} />
@@ -230,7 +237,7 @@ export default function NiteoReservation() {
                   Un email de confirmation avec tous les détails de la journée vient de vous être envoyé.
                   Rendez-vous le <strong>mardi 16 juin 2026</strong> à la Résidence Baragnon, Toulouse.
                 </p>
-                <Link to="/" className="text-sm underline" style={{ color: "hsl(var(--mn-turquoise))" }}>
+                <Link to="/niteo" className="text-sm underline" style={{ color: "hsl(var(--mn-turquoise))" }}>
                   ← Retour à la page Niteo
                 </Link>
               </div>
@@ -360,6 +367,8 @@ export default function NiteoReservation() {
         </div>
       </section>
 
+      </main>
+      <Footer />
     </div>
   );
 }

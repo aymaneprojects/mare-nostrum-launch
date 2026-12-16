@@ -3,6 +3,7 @@ import { ArrowRight, Download, MapPin, Users } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import PageHero from "@/components/PageHero";
+import photoFondHero from "@/assets/fresque-1.jpg";
 import EnhancedSEOHead from "@/components/EnhancedSEOHead";
 import StructuredData from "@/components/StructuredData";
 import { Button } from "@/components/ui/button";
@@ -44,6 +45,7 @@ const Equipe = () => {
         <PageHero
           eyebrow="Les visages de Mare Nostrum"
           title="Notre équipe"
+          fond={photoFondHero}
           subtitle="Une fiche par personne, un contact enregistré en un geste - sur iPhone comme sur Android."
           size="sm"
           ctas={

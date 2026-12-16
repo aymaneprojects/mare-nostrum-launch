@@ -2,6 +2,9 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, CheckCircle2, GraduationCap, Users, Lightbulb, Trophy, BookOpen, Calendar, Star, Briefcase, Target, Clock, Award, Mic } from "lucide-react";
 import Header from "@/components/Header";
+import FondPhoto from "@/components/FondPhoto";
+import fondFresque from "@/assets/fresque-1.jpg";
+import fondYlook from "@/assets/ylook-programme.jpg";
 import Footer from "@/components/Footer";
 import EnhancedSEOHead from "@/components/EnhancedSEOHead";
 import Breadcrumbs from "@/components/Breadcrumbs";
@@ -187,6 +190,7 @@ const NiteoToulouse = () => {
 
       {/* ── 1. Héros : logo, annonce, titre à gauche, bandeau de preuves ── */}
       <section className="relative overflow-hidden -mt-24 pt-24 md:-mt-28 md:pt-28">
+        <div className="absolute inset-y-0 right-0 hidden w-1/2 md:block"><FondPhoto src={fondFresque} cote="plein" /></div>
         <div className="mn-fond-heros" aria-hidden="true">
           <span className="mn-faisceau" style={{ left: "10%" }} />
           <span className="mn-faisceau" style={{ left: "45%" }} />
@@ -468,7 +472,7 @@ const NiteoToulouse = () => {
                 rel="noopener noreferrer"
                 title={partner.alt}
                 data-r
-                className="group flex h-24 items-center justify-center rounded-xl bg-ivory p-4 transition-transform duration-300 hover:-translate-y-1 motion-reduce:transition-none"
+                className="group flex h-24 items-center justify-center rounded-xl bg-ivory p-4 transition-transform duration-300 hover:scale-[1.03] motion-reduce:transition-none"
               >
                 <img loading="lazy" decoding="async" src={partner.src} alt={partner.alt} className="max-h-full max-w-full object-contain grayscale transition-[filter] duration-300 group-hover:grayscale-0" />
               </a>
@@ -482,6 +486,7 @@ const NiteoToulouse = () => {
 
       {/* ── 9. Appel final ── */}
       <section className="relative overflow-hidden mn-section text-center">
+        <FondPhoto src={fondYlook} cote="plein" />
         <div className="mn-fond-heros" aria-hidden="true">
           <span className="mn-faisceau" style={{ left: "20%" }} />
           <span className="mn-faisceau" style={{ left: "60%" }} />

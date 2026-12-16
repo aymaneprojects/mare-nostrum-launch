@@ -7,6 +7,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import EnhancedSEOHead from "@/components/EnhancedSEOHead";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import ylookProgramme from "@/assets/ylook-programme.jpg";
 
 const questions = [
   {
@@ -203,6 +204,7 @@ const TestMaturiteProjet = () => {
 
       {/* Hero Section */}
       <PageHero
+        fond={ylookProgramme}
         breadcrumbs={
           <Breadcrumbs
                         items={[

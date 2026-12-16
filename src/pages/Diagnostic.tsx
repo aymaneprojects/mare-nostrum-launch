@@ -10,6 +10,8 @@ import Footer from "@/components/Footer";
 import EnhancedSEOHead from "@/components/EnhancedSEOHead";
 import { supabase } from "@/integrations/supabase/client";
 import { EVT, track } from "@/lib/analytics";
+import FondPhoto from "@/components/FondPhoto";
+import fresqueDoctorant from "@/assets/fresque-doctorant.jpg";
 
 // ─── questions ────────────────────────────────────────────────
 // Chaque choix = score interne 1–4 (A=1, B=2, C=3, D=4)
@@ -199,6 +201,7 @@ const Diagnostic = () => {
         {/* ── cover ─────────────────────────────────────────── */}
         {step === -1 && (
           <section className="relative flex-1 flex items-center py-16 md:py-24 overflow-hidden -mt-24 pt-32 md:-mt-28 md:pt-36">
+            <FondPhoto src={fresqueDoctorant} cote="droite" />
             <div className="mn-fond-heros" aria-hidden="true">
               <span className="mn-faisceau" style={{ left: "15%" }} />
               <span className="mn-faisceau" style={{ left: "55%" }} />

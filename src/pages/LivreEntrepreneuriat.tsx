@@ -12,6 +12,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { BookOpen, Download, GraduationCap, Target, Users, Loader2 } from "lucide-react";
 import { Checkbox } from "@/components/ui/checkbox";
 import Header from "@/components/Header";
+import FondPhoto from "@/components/FondPhoto";
+import fondAtelier from "@/assets/atelier-rose.jpg";
 import Footer from "@/components/Footer";
 import EnhancedSEOHead from "@/components/EnhancedSEOHead";
 import livreBlancCover from "@/assets/livre-blanc-cover.png";
@@ -141,6 +143,7 @@ const LivreEntrepreneuriat = () => {
       <main id="contenu" className="flex-1">
         {/* ── Héros : titre et couverture à gauche, formulaire à droite ── */}
         <section className="relative overflow-hidden -mt-24 pt-24 md:-mt-28 md:pt-28">
+          <div className="absolute inset-y-0 right-0 hidden w-1/2 md:block"><FondPhoto src={fondAtelier} cote="plein" /></div>
           <div className="mn-fond-heros" aria-hidden="true">
             <span className="mn-faisceau" style={{ left: "12%" }} />
             <span className="mn-faisceau" style={{ left: "58%" }} />

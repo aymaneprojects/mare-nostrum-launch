@@ -52,6 +52,9 @@ const EntrepreneuriatSocialFrancophonie = lazy(() => import("./pages/mag/Entrepr
 const InnovationPedagogiqueEntrepreneuriat = lazy(() => import("./pages/mag/InnovationPedagogiqueEntrepreneuriat"));
 const ImpactMesureStartup = lazy(() => import("./pages/mag/ImpactMesureStartup"));
 const NiteoToulouse = lazy(() => import("./pages/NiteoToulouse"));
+const NiteoCandidature = lazy(() => import("./pages/NiteoCandidature"));
+const NiteoReservation = lazy(() => import("./pages/NiteoReservation"));
+const NiteoEvaluation = lazy(() => import("./pages/NiteoEvaluation"));
 const Newsletter = lazy(() => import("./pages/Newsletter"));
 const Unsubscribed = lazy(() => import("./pages/Unsubscribed"));
 const Diagnostic = lazy(() => import("./pages/Diagnostic"));
@@ -234,6 +237,9 @@ const AppContent = () => {
         <Route path="/mag/impact-mesure-startup" element={<ImpactMesureStartup />} />
         
         {/* Niteo */}
+        <Route path="/niteo" element={<NiteoCandidature />} />
+        <Route path="/niteo/reservation" element={<NiteoReservation />} />
+        <Route path="/niteo/evaluation" element={<NiteoEvaluation />} />
         <Route path="/niteo-toulouse" element={<NiteoToulouse />} />
         
         {/* ITER Newsletter */}

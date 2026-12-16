@@ -29,6 +29,7 @@ import schoolExpertiseFrance from "@/assets/schools/expertise-france-afd.png";
 import schoolUtm from "@/assets/schools/universite-toulouse-mirail.png";
 import schoolCadiAyyad from "@/assets/schools/universite-cadi-ayyad.png";
 import schoolSenghor from "@/assets/schools/universite-senghor.png";
+import fresqueDoctorant from "@/assets/fresque-doctorant.jpg";
 const Expertise = () => {
   const expertiseSchema = [{
     "@context": "https://schema.org",
@@ -138,6 +139,7 @@ const Expertise = () => {
 
       <PageHero
         size="sm"
+        fond={fresqueDoctorant}
         visuel={<HeroPhoto srcs={[formationWorkshop, atelierRose]} />}
         eyebrow="Pôle d'expertise de Mare Nostrum"
         title={
@@ -268,7 +270,7 @@ const Expertise = () => {
                 { Icon: SlidersHorizontal, title: "Des méthodes éprouvées, adaptées", text: "Nous ne plaquons pas de modèle : nos dispositifs sont ajustés à vos réglementations, vos ressources et vos priorités, et co-construits avec vos équipes." },
                 { Icon: ShieldCheck, title: "Un résultat qui vous appartient", text: "Outils documentés, équipes formées, appropriation vérifiée : l'objectif est votre autonomie, sans dépendance aux experts externes." },
               ].map(({ Icon, title, text }) => (
-                <article key={title} className="group p-6 md:p-8 transition-colors duration-300 hover:!bg-[hsl(var(--mn-ivory)/0.04)]">
+                <article key={title} className="group p-6 md:p-8 transition-colors duration-300 hover:!bg-[hsl(var(--mn-voile)/0.04)]">
                   <span className="mb-6 flex h-12 w-12 items-center justify-center rounded-xl bg-turquoise/10 text-turquoise ring-1 ring-turquoise/25 transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none"><Icon className="h-6 w-6" aria-hidden="true" /></span>
                   <h3 className="mn-titre-carte mb-3 text-foreground">{title}</h3>
                   <p className="text-muted-foreground">{text}</p>

@@ -29,14 +29,14 @@ const buttonVariants = cva(
         destructive:
           "mn-btn-lift bg-destructive text-destructive-foreground hover:bg-destructive/90",
         outline:
-          "border border-[hsl(var(--mn-ivory)/0.24)] bg-transparent text-foreground hover:bg-[hsl(var(--mn-ivory)/0.08)] hover:border-[hsl(var(--mn-ivory)/0.4)]",
+          "border border-[hsl(var(--mn-voile)/0.24)] bg-transparent text-foreground hover:bg-[hsl(var(--mn-voile)/0.08)] hover:border-[hsl(var(--mn-voile)/0.4)]",
         secondary:
           "mn-btn-lift bg-[hsl(var(--mn-turquoise))] text-[hsl(var(--mn-ink))] font-semibold hover:bg-[hsl(var(--mn-turquoise)/0.86)]",
         // Verre (Linear, Vercel) : bouton secondaire translucide sur fond sombre.
         verre:
-          "bg-[hsl(var(--mn-ivory)/0.06)] text-foreground border border-[hsl(var(--mn-ivory)/0.14)] hover:bg-[hsl(var(--mn-ivory)/0.12)] hover:border-[hsl(var(--mn-ivory)/0.28)] backdrop-blur",
+          "bg-[hsl(var(--mn-voile)/0.06)] text-foreground border border-[hsl(var(--mn-voile)/0.14)] hover:bg-[hsl(var(--mn-voile)/0.12)] hover:border-[hsl(var(--mn-voile)/0.28)] backdrop-blur",
         ghost:
-          "bg-transparent text-foreground hover:bg-[hsl(var(--mn-ivory)/0.06)]",
+          "bg-transparent text-foreground hover:bg-[hsl(var(--mn-voile)/0.06)]",
         link:
           "text-turquoise underline-offset-4 hover:underline text-[15px]",
       },
