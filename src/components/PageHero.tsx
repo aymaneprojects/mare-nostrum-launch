@@ -1,13 +1,5 @@
 import { ReactNode } from "react";
-import atelierRose from "@/assets/atelier-rose.jpg";
-import formationWorkshop from "@/assets/formation-workshop.jpg";
-import fresque1 from "@/assets/fresque-1.jpg";
-import fresqueDoctorant from "@/assets/fresque-doctorant.jpg";
-import francophonieScientifique from "@/assets/francophonie-scientifique.jpg";
-import ylookProgramme from "@/assets/ylook-programme.jpg";
-
-/* Photos réelles du site, dans l'ordre de rotation de la mosaïque des héros. */
-const PHOTOS = [fresqueDoctorant, atelierRose, ylookProgramme, fresque1, formationWorkshop, francophonieScientifique];
+import { photosPour, photoPour } from "@/data/photos";
 
 interface PageHeroProps {
   eyebrow?: string;
@@ -86,30 +78,25 @@ export const HeroPhoto = ({ srcs }: { srcs: string[] }) => (
   <div className={`grid gap-3 ${srcs.length > 1 ? "grid-cols-2" : ""}`} aria-hidden="true">
     {srcs.map((src, i) => (
       <div key={src} data-r="masque" className={`overflow-hidden rounded-2xl ring-1 ring-border ${srcs.length > 1 && i === 0 ? "col-span-2 aspect-[16/10]" : srcs.length === 2 ? "col-span-2 aspect-[21/9]" : srcs.length > 1 ? "aspect-[4/3]" : "aspect-[4/3] lg:aspect-[5/4]"}`}>
-        <img src={src} alt="" loading="eager" decoding="async" className="h-full w-full object-cover" />
+        <img src={photoPour(src).src} srcSet={photoPour(src).srcSet || undefined} sizes="(min-width: 1024px) 40vw, 100vw" alt="" loading="eager" decoding="async" className="h-full w-full object-cover" />
       </div>
     ))}
   </div>
 );
 
-/** Rangée de 3 photos nettes sous le texte du héros (Apple, Airbnb) : la photo de la page d'abord,
- *  puis les deux suivantes de la rotation. Les photos du site sont petites (600-1200 px) :
- *  3 colonnes les gardent nettes, là où une seule photo pleine largeur serait floue. */
-export const MosaiqueHeros = ({ premiere }: { premiere: string }) => {
-  const i = Math.max(0, PHOTOS.indexOf(premiere));
-  const autres = PHOTOS.filter((p) => p !== premiere);
-  const suite = [autres[i % autres.length], autres[(i + 1) % autres.length]];
-  return (
-    <div className="grid gap-3 md:grid-cols-3 md:gap-4" aria-hidden="true">
-      {[premiere, ...suite].map((src, n) => (
-        <div
-          key={src}
-          className={`mn-entree overflow-hidden rounded-2xl ring-1 ring-border aspect-[4/3] ${n > 0 ? "hidden md:block" : ""}`}
-          style={{ ["--i" as string]: 4 + n } as React.CSSProperties}
-        >
-          <img src={src} alt="" loading="eager" decoding="async" className="h-full w-full object-cover transition-transform duration-700 ease-out hover:scale-[1.03] motion-reduce:transition-none" />
-        </div>
-      ))}
-    </div>
-  );
-};
+/** Rangée de 3 photos nettes sous le texte du héros (Apple, Airbnb) : photos HD des événements,
+ *  choisies selon la photo de la page (voir src/data/photos.ts). */
+export const MosaiqueHeros = ({ premiere }: { premiere: string }) => (
+  <div className="grid gap-3 md:grid-cols-3 md:gap-4" aria-hidden="true">
+    {photosPour(premiere).slice(0, 3).map((ph, n) => (
+      <div
+        key={ph.src}
+        className={`mn-entree overflow-hidden rounded-2xl ring-1 ring-border aspect-[4/3] ${n > 0 ? "hidden md:block" : ""}`}
+        style={{ ["--i" as string]: 4 + n } as React.CSSProperties}
+      >
+        <img src={ph.src} srcSet={ph.srcSet || undefined} sizes="(min-width: 768px) 33vw, 100vw" alt="" loading="eager" decoding="async"
+          className="h-full w-full object-cover transition-transform duration-700 ease-out hover:scale-[1.03] motion-reduce:transition-none" />
+      </div>
+    ))}
+  </div>
+);

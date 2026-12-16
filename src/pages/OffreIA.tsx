@@ -11,6 +11,7 @@ import FAQSection from "@/components/FAQSection";
 import FondPhoto from "@/components/FondPhoto";
 import ylookProgramme from "@/assets/ylook-programme.jpg";
 import francoFond from "@/assets/francophonie-scientifique.jpg";
+import { photoPour } from "@/data/photos";
 
 const OffreIA = () => {
   const services = [
@@ -144,7 +145,7 @@ const OffreIA = () => {
                 <p className="mb-8 max-w-xl text-muted-foreground">{service.description}</p>
                 {index === 0 && (
                   <div data-r="masque" className="mb-8 hidden min-h-48 flex-1 overflow-hidden rounded-xl ring-1 ring-border md:block" aria-hidden="true">
-                    <img src={formationWorkshop} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" />
+                    <img src={photoPour(formationWorkshop).src} srcSet={photoPour(formationWorkshop).srcSet || undefined} sizes="(min-width: 1024px) 50vw, 100vw" alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" />
                   </div>
                 )}
                 <ul className="mt-auto flex flex-wrap gap-2">

@@ -1,3 +1,5 @@
+import { photoPour } from "@/data/photos";
+
 /**
  * Photo d'arrière-plan atténuée (demande d'Aymane, 16 déc.) : la photo occupe le côté
  * opposé au texte et se fond dans le fond de page par un dégradé, pour ne jamais gêner
@@ -17,7 +19,7 @@ const CLASSES = { droite: "mn-fond-photo--droite", gauche: "mn-fond-photo--gauch
 
 const FondPhoto = ({ src, cote = "droite", position = "center" }: Props) => (
   <div aria-hidden="true" className={`mn-fond-photo ${CLASSES[cote]}`}>
-    <img src={src} alt="" loading="lazy" decoding="async" style={{ objectPosition: position }} />
+    <img src={photoPour(src).src} alt="" loading="lazy" decoding="async" style={{ objectPosition: position }} />
   </div>
 );
 

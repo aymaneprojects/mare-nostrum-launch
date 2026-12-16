@@ -11,6 +11,7 @@ import photoFrancophonie from "@/assets/francophonie-scientifique.jpg";
 import FondPhoto from "@/components/FondPhoto";
 import atelierRoseFond from "@/assets/atelier-rose.jpg";
 import fresqueDoctorant from "@/assets/fresque-doctorant.jpg";
+import { photoPour } from "@/data/photos";
 
 const AccompagnementFrancophonie = () => {
   const pageSchema = [
@@ -94,7 +95,7 @@ const AccompagnementFrancophonie = () => {
         <div className="mn-cadre">
           <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20 mb-16 md:mb-24">
             <figure className="relative aspect-[4/3] overflow-hidden rounded-[18px]" data-r="masque">
-              <img src={photoFrancophonie} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" />
+              <img src={photoPour(photoFrancophonie).src} srcSet={photoPour(photoFrancophonie).srcSet || undefined} sizes="(min-width: 1024px) 50vw, 100vw" alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" />
             </figure>
             <div>
               <h2 className="mn-titre-section text-foreground mb-6" data-r>
