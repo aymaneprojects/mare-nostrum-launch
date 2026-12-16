@@ -2,6 +2,9 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { GraduationCap, Users, Lightbulb, Trophy, BookOpen, Network, Monitor, BrainCircuit, Bot, Target, ArrowRight, CheckCircle2, ShieldCheck, Award } from "lucide-react";
 import Header from "@/components/Header";
+import FondPhoto from "@/components/FondPhoto";
+import atelierRose from "@/assets/atelier-rose.jpg";
+import francophonieScientifique from "@/assets/francophonie-scientifique.jpg";
 import Footer from "@/components/Footer";
 import PageHero from "@/components/PageHero";
 import TestimonialCard from "@/components/TestimonialCard";
@@ -204,6 +207,7 @@ const Education = () => {
       {/* ── 1. Héros ── */}
       <PageHero
         size="sm"
+        fond={atelierRose}
         eyebrow="Centre de formation de Mare Nostrum"
         title="Se former pour créer, diriger et faire grandir son entreprise."
         subtitle="Organisme de formation certifié Qualiopi, basé à Toulouse et actif dans l'espace francophone. Nous formons celles et ceux qui entreprennent, et les organisations qui les accompagnent."
@@ -339,7 +343,7 @@ const Education = () => {
                   <span className="flex h-12 w-12 flex-none items-center justify-center rounded-xl bg-turquoise/10 text-turquoise ring-1 ring-turquoise/25 transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none">
                     <Icon className="h-6 w-6" aria-hidden="true" />
                   </span>
-                  <span className="rounded-md border border-border bg-[hsl(var(--mn-ivory)/0.05)] px-2.5 py-1 text-xs font-bold tracking-wide text-foreground/80">
+                  <span className="rounded-md border border-border bg-[hsl(var(--mn-voile)/0.05)] px-2.5 py-1 text-xs font-bold tracking-wide text-foreground/80">
                     {badge}
                   </span>
                 </div>
@@ -434,6 +438,7 @@ const Education = () => {
 
       {/* ── 8. Résultats : chiffres géants dans une grille à filets ── */}
       <section className="relative overflow-hidden border-y border-border bg-[hsl(var(--mn-ink))] mn-section-serree">
+        <FondPhoto src={francophonieScientifique} cote="plein" />
         <div className="mn-fond-heros opacity-70" aria-hidden="true" />
         <div className="mn-cadre relative z-10">
           <h2 className="mn-titre-section text-foreground mb-12 md:mb-16" data-r>
@@ -504,7 +509,7 @@ const Education = () => {
           </div>
           <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 md:gap-4">
             {ecoles.map((school) => (
-              <li key={school.alt} className="flex h-24 items-center justify-center rounded-xl bg-ivory p-4 transition-transform duration-300 hover:-translate-y-1 motion-reduce:transition-none" data-r>
+              <li key={school.alt} className="flex h-24 items-center justify-center rounded-xl bg-ivory p-4 transition-transform duration-300 hover:scale-[1.03] motion-reduce:transition-none" data-r>
                 <img src={school.src} alt={school.alt} width={160} height={80} loading="lazy" className="max-h-full max-w-full object-contain grayscale transition-[filter] duration-300 hover:grayscale-0" />
               </li>
             ))}

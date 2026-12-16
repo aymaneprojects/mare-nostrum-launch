@@ -9,6 +9,9 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import FAQSection from "@/components/FAQSection";
 import photoFresque from "@/assets/fresque-1.jpg";
 import photoAtelier from "@/assets/formation-workshop.jpg";
+import FondPhoto from "@/components/FondPhoto";
+import ylookProgramme from "@/assets/ylook-programme.jpg";
+import francoFond from "@/assets/francophonie-scientifique.jpg";
 
 const TransformationEntrepreneuriale = () => {
   const pageSchema = [
@@ -65,6 +68,7 @@ const TransformationEntrepreneuriale = () => {
 
       <PageHero
         size="lg"
+        fond={ylookProgramme}
         eyebrow="Mare Nostrum pour les Écoles"
         title="Programmes d'Entrepreneuriat pour Écoles"
         subtitle="Une alternative agile aux dispositifs traditionnels. Intégrez l'esprit d'entreprendre dans votre établissement avec des programmes sur-mesure."
@@ -163,7 +167,7 @@ const TransformationEntrepreneuriale = () => {
               { Icon: Users, titre: "Ateliers & Hackathons", texte: "Sessions intensives sur 1 à 3 jours pour développer des projets concrets en équipe.", points: ["Projets concrets", "Jury d'experts"], place: "md:col-span-2" },
               { Icon: GraduationCap, titre: "Programme Premium", texte: "Accompagnement complet sur plusieurs mois pour structurer les projets entrepreneuriaux.", points: ["Suivi personnalisé", "Réseau d'experts"], place: "md:col-span-6 md:min-h-[320px]", photo: photoAtelier },
             ].map(({ Icon, titre, texte, points, place, photo }) => (
-              <article key={titre} className={`mn-bento mn-spot group relative flex flex-col overflow-hidden p-6 md:p-8 ${place}`} data-r>
+              <article key={titre} className={`mn-bento mn-spot group relative flex flex-col overflow-hidden p-6 md:p-8 ${photo ? "mn-zone-sombre" : ""} ${place}`} data-r>
                 {photo && (
                   <>
                     <img src={photo} alt="" aria-hidden="true" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover opacity-40 transition-transform duration-[1.2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105 motion-reduce:transition-none" />
@@ -193,6 +197,7 @@ const TransformationEntrepreneuriale = () => {
 
       {/* Appel : panneau à bordure vivante */}
       <section className="mn-section relative overflow-hidden pt-0">
+        <FondPhoto src={francoFond} cote="plein" />
         <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(ellipse at 50% 100%, hsl(var(--mn-turquoise) / 0.16), transparent 60%)" }} />
         <div className="mn-cadre relative">
           <div className="mn-bord-vivant mn-spot rounded-[24px] px-6 py-14 md:px-16 md:py-20" data-r>

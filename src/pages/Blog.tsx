@@ -4,6 +4,7 @@ import { Calendar, User, ArrowRight, Search, ChevronLeft, ChevronRight } from "l
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import PageHero from "@/components/PageHero";
+import photoFond from "@/assets/francophonie-scientifique.jpg";
 import { Input } from "@/components/ui/input";
 import { Badge, badgeVariants } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
@@ -102,6 +103,7 @@ const Blog = () => {
         title="Blog Entrepreneuriat"
         subtitle="Guides pratiques et ressources pour réussir votre aventure entrepreneuriale"
         eyebrow="Ressources · Stratégie · Impact"
+        fond={photoFond}
       />
 
       {/* Recherche + filtres : barre collante à filets (Stripe / OpenAI) */}
@@ -149,16 +151,16 @@ const Blog = () => {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
               {[1, 2, 3, 4, 5, 6].map((i) => (
                 <div key={i} className="mn-panneau overflow-hidden animate-pulse motion-reduce:animate-none">
-                  <div className="h-48 bg-[hsl(var(--mn-ivory)/0.06)]" />
+                  <div className="h-48 bg-[hsl(var(--mn-voile)/0.06)]" />
                   <div className="p-6 space-y-4">
-                    <div className="h-6 bg-[hsl(var(--mn-ivory)/0.06)] rounded w-3/4" />
+                    <div className="h-6 bg-[hsl(var(--mn-voile)/0.06)] rounded w-3/4" />
                     <div className="space-y-2">
-                      <div className="h-4 bg-[hsl(var(--mn-ivory)/0.06)] rounded" />
-                      <div className="h-4 bg-[hsl(var(--mn-ivory)/0.06)] rounded w-5/6" />
+                      <div className="h-4 bg-[hsl(var(--mn-voile)/0.06)] rounded" />
+                      <div className="h-4 bg-[hsl(var(--mn-voile)/0.06)] rounded w-5/6" />
                     </div>
                     <div className="flex justify-between">
-                      <div className="h-4 bg-[hsl(var(--mn-ivory)/0.06)] rounded w-20" />
-                      <div className="h-4 bg-[hsl(var(--mn-ivory)/0.06)] rounded w-24" />
+                      <div className="h-4 bg-[hsl(var(--mn-voile)/0.06)] rounded w-20" />
+                      <div className="h-4 bg-[hsl(var(--mn-voile)/0.06)] rounded w-24" />
                     </div>
                   </div>
                 </div>
@@ -187,7 +189,7 @@ const Blog = () => {
                   aria-label={`Lire l'article : ${featured.title}`}
                   data-r
                 >
-                  <div className="relative min-h-[240px] overflow-hidden bg-[hsl(var(--mn-ivory)/0.04)] lg:min-h-[420px]">
+                  <div className="relative min-h-[240px] overflow-hidden bg-[hsl(var(--mn-voile)/0.04)] lg:min-h-[420px]">
                     <img
                       src={optimizeImageUrl(featured.image, 1000)}
                       alt={featured.title}
@@ -229,7 +231,7 @@ const Blog = () => {
                     aria-label={`Lire l'article : ${article.title}`}
                     data-r
                   >
-                    <div className="relative h-48 overflow-hidden bg-[hsl(var(--mn-ivory)/0.04)]">
+                    <div className="relative h-48 overflow-hidden bg-[hsl(var(--mn-voile)/0.04)]">
                       <img
                         src={optimizeImageUrl(article.image, 600)}
                         alt={article.title}
@@ -285,7 +287,7 @@ const Blog = () => {
                       .filter((page) => page === 1 || page === totalPages || Math.abs(page - currentPage) <= 1)
                       .flatMap((page, i, liste) => (i > 0 && page - liste[i - 1] > 1 ? [-page, page] : [page]))
                       .map((page) => page < 0 ? (
-                      <span key={`ellipse${page}`} aria-hidden="true" className="w-6 text-center text-foreground/50">…</span>
+                      <span key={`ellipse${page}`} aria-hidden="true" className="w-6 text-center text-foreground/75">…</span>
                     ) : (
                       <Button
                         key={page}

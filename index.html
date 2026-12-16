@@ -2,6 +2,20 @@
 <html lang="fr">
   <head>
     <meta charset="UTF-8" />
+    <!-- Thème : choix mémorisé, sinon réglage du système. Posé avant le premier rendu (aucun flash). -->
+    <meta name="theme-color" content="#0F1733" />
+    <script>
+      (function () {
+        var t = null;
+        try { t = localStorage.getItem('mn-theme'); } catch (e) {}
+        if (t !== 'clair' && t !== 'sombre') {
+          t = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'clair' : 'sombre';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+        var m = document.querySelector('meta[name="theme-color"]');
+        if (m) m.setAttribute('content', t === 'clair' ? '#F6F2EA' : '#0F1733');
+      })();
+    </script>
     
     <!-- Google tag (gtag.js) - la mesure démarre REFUSÉE et n'est levée que par
          le choix du visiteur dans la bannière cookies (src/lib/analytics.ts). -->

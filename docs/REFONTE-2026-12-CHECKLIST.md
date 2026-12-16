@@ -76,3 +76,14 @@ Branche de travail : `refonte/etape-1-2`. Ancien site archivé : branche
 - [x] Vitesse mesurée en local (téléphone lent simulé) : premier affichage comparable à l'ancien site.
 - [ ] À valider par Aymane : traduction de la page 404 (en anglais), surtitres jamais affichés, titre doublé des fiches formation.
 - [ ] Mise en ligne : seulement après validation d'Aymane.
+
+## Matin du 16 déc. (rappel de 5h30)
+
+- [x] Relevé titres / images sur Vercel, Linear, Stripe, Cursor (Awwwards bloque les robots) → REFERENCES §8.
+- [x] Photos d'arrière-plan atténuées (`FondPhoto.tsx`, prop `fond` de `PageHero`) : 1 à 3 par page, photos du site.
+- [x] Niteo intégré au site : /niteo, /niteo/reservation, /niteo/evaluation ; niteo.marenostrum.tech redirige
+      (chemins et paramètres gardés, dont session_id de Stripe). À faire côté Supabase : `create-niteo-checkout`
+      return_url → www…/niteo/reservation (la redirection couvre en attendant).
+- [x] Thème clair + bascule (en-tête, menu mobile), choix mémorisé (`mn-theme`), anti-flash dans index.html,
+      jeton `--mn-voile` pour les voiles translucides dans les deux thèmes.
+- [x] Aucun texte qui monte ; textes visibles identiques (comparés à la version du matin et à l'ancien Niteo).

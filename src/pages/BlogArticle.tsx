@@ -113,11 +113,11 @@ const BlogArticle = () => {
         />
         <Header />
         <main id="contenu" className="flex-1" aria-busy="true">
-          <div className="h-[40vh] md:h-[50vh] bg-[hsl(var(--mn-ivory)/0.06)] animate-pulse motion-reduce:animate-none" aria-hidden="true" />
+          <div className="h-[40vh] md:h-[50vh] bg-[hsl(var(--mn-voile)/0.06)] animate-pulse motion-reduce:animate-none" aria-hidden="true" />
           <div className="container mx-auto px-4 max-w-4xl py-10 space-y-4" aria-hidden="true">
-            <div className="h-10 w-3/4 rounded bg-[hsl(var(--mn-ivory)/0.06)] animate-pulse motion-reduce:animate-none" />
+            <div className="h-10 w-3/4 rounded bg-[hsl(var(--mn-voile)/0.06)] animate-pulse motion-reduce:animate-none" />
             {[0, 1, 2, 3, 4, 5].map((i) => (
-              <div key={i} className={`h-4 rounded bg-[hsl(var(--mn-ivory)/0.06)] animate-pulse motion-reduce:animate-none ${i === 5 ? "w-2/3" : "w-full"}`} />
+              <div key={i} className={`h-4 rounded bg-[hsl(var(--mn-voile)/0.06)] animate-pulse motion-reduce:animate-none ${i === 5 ? "w-2/3" : "w-full"}`} />
             ))}
           </div>
           <p className="container mx-auto px-4 max-w-4xl pb-16 text-foreground/70" role="status">Chargement de l'article...</p>
@@ -180,7 +180,7 @@ const BlogArticle = () => {
   const partA = assainirHtml(contentHtml.slice(0, enBrefEnd));
   const partB = assainirHtml(contentHtml.slice(enBrefEnd, Math.max(ctaAt, enBrefEnd)));
   const partC = assainirHtml(contentHtml.slice(Math.max(ctaAt, enBrefEnd)));
-  const articleClass = "blog-article-content [&_p]:!text-foreground/85 [&_p]:!leading-[1.8] [&_li]:text-foreground/85 [&_h2]:!border-border [&_h2::before]:!bg-turquoise [&_h3]:!text-foreground [&_em]:!text-turquoise [&_a]:!text-turquoise [&_a]:!underline [&_a]:decoration-turquoise/50 [&_a]:underline-offset-4 [&_a:hover]:decoration-turquoise [&_td]:!text-foreground/80 [&_th]:!bg-[hsl(var(--mn-ivory)/0.06)] [&_code]:!bg-[hsl(var(--mn-ivory)/0.08)] [&_code]:!text-turquoise [&_.en-bref]:mb-8 [&_.en-bref]:rounded-xl [&_.en-bref]:border [&_.en-bref]:border-turquoise/30 [&_.en-bref]:bg-turquoise/5 [&_.en-bref]:p-5 [&_h2]:scroll-mt-24 [&_h3]:scroll-mt-24 [&_table]:block [&_table]:overflow-x-auto";
+  const articleClass = "blog-article-content [&_p]:!text-foreground/85 [&_p]:!leading-[1.8] [&_li]:text-foreground/85 [&_h2]:!border-border [&_h2::before]:!bg-turquoise [&_h3]:!text-foreground [&_em]:!text-[hsl(var(--mn-turquoise-texte))] [&_a]:!text-[hsl(var(--mn-turquoise-texte))] [&_a]:!underline [&_a]:decoration-[hsl(var(--mn-turquoise-texte)/0.5)] [&_a]:underline-offset-4 [&_a:hover]:decoration-[hsl(var(--mn-turquoise-texte))] [&_td]:!text-foreground/80 [&_th]:!bg-[hsl(var(--mn-voile)/0.06)] [&_code]:!bg-[hsl(var(--mn-voile)/0.08)] [&_code]:!text-[hsl(var(--mn-turquoise-texte))] [&_.en-bref]:mb-8 [&_.en-bref]:rounded-xl [&_.en-bref]:border [&_.en-bref]:border-turquoise/30 [&_.en-bref]:bg-turquoise/5 [&_.en-bref]:p-5 [&_h2]:scroll-mt-24 [&_h3]:scroll-mt-24 [&_table]:block [&_table]:overflow-x-auto";
 
   const showUpdated = article.updated_at && article.updated_at.slice(0, 10) !== article.published_at.slice(0, 10);
   const fmtDate = (d: string) => new Date(d).toLocaleDateString("fr-FR", { year: "numeric", month: "long", day: "numeric" });
@@ -415,7 +415,7 @@ const BlogArticle = () => {
 
             {/* Sommaire mobile */}
             {toc.length > 0 && (
-              <details className="lg:hidden mb-6 rounded-xl border border-border bg-[hsl(var(--mn-ivory)/0.03)] p-4">
+              <details className="lg:hidden mb-6 rounded-xl border border-border bg-[hsl(var(--mn-voile)/0.03)] p-4">
                 <summary className="flex min-h-11 cursor-pointer items-center font-semibold text-foreground">Sommaire</summary>
                 <ol className="mt-3 text-sm">
                   {toc.map((t) => (
@@ -486,7 +486,7 @@ const BlogArticle = () => {
                     to={`/blog/${related.slug}`}
                     className="mn-bento mn-spot group overflow-hidden flex flex-col" data-r
                   >
-                    <div className="h-44 overflow-hidden bg-[hsl(var(--mn-ivory)/0.04)] shrink-0">
+                    <div className="h-44 overflow-hidden bg-[hsl(var(--mn-voile)/0.04)] shrink-0">
                       {related.image && (
                         <img
                           src={optimizeImageUrl(related.image, 400)}

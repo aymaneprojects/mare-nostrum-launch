@@ -59,6 +59,7 @@ export default {
         turquoise: "hsl(var(--mn-turquoise))",
         "turquoise-texte": "hsl(var(--mn-turquoise-texte))",
         ivory: "hsl(var(--mn-ivory))",
+        voile: "hsl(var(--mn-voile) / <alpha-value>)",
         ocre: "hsl(var(--mn-ocre))",
         ink: "hsl(var(--mn-ink))",
         sidebar: {

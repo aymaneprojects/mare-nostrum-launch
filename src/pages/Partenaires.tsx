@@ -1,5 +1,8 @@
 import Header from "@/components/Header";
 import PageHero from "@/components/PageHero";
+import FondPhoto from "@/components/FondPhoto";
+import photoFondHero from "@/assets/francophonie-scientifique.jpg";
+import photoFondAppel from "@/assets/ylook-programme.jpg";
 import Footer from "@/components/Footer";
 import EnhancedSEOHead from "@/components/EnhancedSEOHead";
 import { Button } from "@/components/ui/button";
@@ -112,10 +115,11 @@ const Partenaires = () => (
     <PageHero
       eyebrow="Écosystème Mare Nostrum"
       title="Nos partenaires"
+      fond={photoFondHero}
       subtitle="Des institutions, des entreprises et des établissements d'enseignement engagés à nos côtés pour faire grandir l'entrepreneuriat dans la francophonie."
     />
 
-    <section className="mn-section">
+    <section className="mn-section !py-16 md:!py-32">
       <div className="mn-cadre">
         <div className="grid gap-8 lg:grid-cols-12 lg:gap-14 mb-10 md:mb-14">
           <div className="lg:col-span-6">
@@ -129,7 +133,7 @@ const Partenaires = () => (
       </div>
     </section>
 
-    <section className="mn-section" style={{ background: "radial-gradient(ellipse 60% 40% at 80% 0%, hsl(var(--mn-turquoise) / 0.08), transparent 70%)" }}>
+    <section className="mn-section !py-16 md:!py-32" style={{ background: "radial-gradient(ellipse 60% 40% at 80% 0%, hsl(var(--mn-turquoise) / 0.08), transparent 70%)" }}>
       <div className="mn-cadre">
         <div className="grid gap-8 lg:grid-cols-12 lg:gap-14 mb-10 md:mb-14">
           <div className="lg:col-span-6">
@@ -143,7 +147,8 @@ const Partenaires = () => (
       </div>
     </section>
 
-    <section className="mn-section relative overflow-hidden">
+    <section className="mn-section !py-16 md:!py-32 relative overflow-hidden">
+      <FondPhoto src={photoFondAppel} cote="droite" />
       <div className="mn-fond-heros" aria-hidden="true"><span className="mn-faisceau" style={{ left: "25%" }} /></div>
       <div className="mn-cadre relative z-10">
         <div className="max-w-3xl">

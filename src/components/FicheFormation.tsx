@@ -1,5 +1,7 @@
 import { ReactNode } from "react";
 import { Mail } from "lucide-react";
+import FondPhoto from "@/components/FondPhoto";
+import fresqueDoctorant from "@/assets/fresque-doctorant.jpg";
 
 export interface Fiche { title: string; children: ReactNode; }
 
@@ -47,6 +49,7 @@ const FicheFormation = ({ eyebrow, titre, vedettes, lignes }: FicheFormationProp
 
 export const ContactFiche = ({ bouton }: { bouton: ReactNode }) => (
   <section className="mn-section relative overflow-hidden border-t border-border">
+    <FondPhoto src={fresqueDoctorant} cote="plein" />
     <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(ellipse at 20% 0%, hsl(var(--mn-turquoise) / 0.14), transparent 55%)" }} />
     <div className="mn-cadre relative grid items-center gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16">
       <div>

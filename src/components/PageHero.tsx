@@ -1,3 +1,4 @@
+import FondPhoto from "@/components/FondPhoto";
 import { ReactNode } from "react";
 
 interface PageHeroProps {
@@ -15,17 +16,20 @@ interface PageHeroProps {
   size?: "sm" | "md" | "lg";
   /** Visuel (photo, mosaïque) affiché à droite sur grand écran ; sans lui, le rendu est inchangé. */
   visuel?: React.ReactNode;
+  /** Photo d'arrière-plan atténuée (côté droit, fondue) ; voir FondPhoto. */
+  fond?: string;
 }
 
 /** En-tête des pages intérieures (refonte déc. 2026, façon Linear / Vercel) :
  *  titre aligné à gauche, halo et faisceaux turquoise, entrée en cascade au chargement. */
-const PageHero = ({ title, subtitle, ctas, breadcrumbs, meta, align = "left", size = "md", visuel }: PageHeroProps) => {
+const PageHero = ({ title, subtitle, ctas, breadcrumbs, meta, align = "left", size = "md", visuel, fond }: PageHeroProps) => {
   const gauche = align === "left";
   const py = size === "sm" ? "pt-14 pb-14 md:pt-24 md:pb-20" : size === "lg" ? "pt-20 pb-20 md:pt-36 md:pb-32" : "pt-16 pb-16 md:pt-28 md:pb-24";
   const etape = (i: number) => ({ ["--i" as string]: i }) as React.CSSProperties;
 
   return (
     <section className={`relative overflow-hidden -mt-24 md:-mt-28 ${py}`}>
+      {fond && <FondPhoto src={fond} cote={visuel ? "plein" : "droite"} />}
       <div className="mn-fond-heros" aria-hidden="true">
         <span className="mn-faisceau" style={{ left: "15%" }} />
         <span className="mn-faisceau" style={{ left: "55%" }} />

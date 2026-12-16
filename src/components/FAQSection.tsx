@@ -13,7 +13,7 @@ interface FAQSectionProps {
 
 // Le schéma FAQ est géré uniquement par SEOHead (doublons signalés par la Search Console).
 const FAQSection = ({ title = "Questions fréquentes", faqs, className = "" }: FAQSectionProps) => (
-  <section className={`mn-section ${className}`}>
+  <section className={`mn-section !py-16 md:!py-32 ${className}`}>
     <div className="mn-cadre grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
       <h2 className="mn-titre-section text-foreground lg:sticky lg:top-32 lg:self-start" data-r>
         {title}

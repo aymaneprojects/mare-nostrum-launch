@@ -6,6 +6,9 @@ import PageHero, { HeroPhoto } from "@/components/PageHero";
 import atelierRose from "@/assets/atelier-rose.jpg";
 import formationWorkshop from "@/assets/formation-workshop.jpg";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import FondPhoto from "@/components/FondPhoto";
+import fresqueDoctorant from "@/assets/fresque-doctorant.jpg";
+import francoFond from "@/assets/francophonie-scientifique.jpg";
 
 /** Carte d'une fiche formation : verre sombre, halo qui suit la souris, icône à gauche du titre. */
 export const Bloc = ({ title, icon: Icon, children, className = "", vivant = false }: {
@@ -24,7 +27,7 @@ export const Bloc = ({ title, icon: Icon, children, className = "", vivant = fal
 
 /** Repère d'une grille à filets : icône, titre, texte. */
 export const Fait = ({ title, icon: Icon, children }: { title: string; icon: ElementType; children: ReactNode }) => (
-  <article className="group p-6 md:p-8 transition-colors duration-300 hover:!bg-[hsl(var(--mn-ivory)/0.04)]">
+  <article className="group p-6 md:p-8 transition-colors duration-300 hover:!bg-[hsl(var(--mn-voile)/0.04)]">
     <Icon className="mb-6 h-6 w-6 text-turquoise transition-transform duration-300 group-hover:-translate-y-1 motion-reduce:transition-none" aria-hidden="true" />
     <h2 className="mn-titre-carte mb-3 text-foreground">{title}</h2>
     <div className="space-y-3 leading-relaxed text-muted-foreground">{children}</div>
@@ -72,6 +75,7 @@ const FichePageFormation = ({ seo, title, subtitle, cta, fil, faits, intro, obje
       subtitle={subtitle}
       ctas={cta}
       size="sm"
+      fond={fresqueDoctorant}
       visuel={<HeroPhoto srcs={[atelierRose, formationWorkshop]} />}
       breadcrumbs={
         <>
@@ -107,6 +111,7 @@ const FichePageFormation = ({ seo, title, subtitle, cta, fil, faits, intro, obje
       </section>
 
       <section className="relative overflow-hidden mn-section border-t border-border">
+        <FondPhoto src={francoFond} cote="plein" />
         <div className="mn-fond-heros" aria-hidden="true">
           <span className="mn-faisceau" style={{ left: "25%" }} />
           <span className="mn-faisceau" style={{ left: "65%" }} />

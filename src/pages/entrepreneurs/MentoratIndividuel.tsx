@@ -12,6 +12,9 @@ import FAQSection from "@/components/FAQSection";
 import alexisJanicot from "@/assets/team/alexis-janicot.png";
 import alainJanicot from "@/assets/team/alain-janicot.png";
 import khalidEzzemani from "@/assets/team/khalid-ezzemani.png";
+import FondPhoto from "@/components/FondPhoto";
+import atelierRoseFond from "@/assets/atelier-rose.jpg";
+import formationWorkshopFond from "@/assets/formation-workshop.jpg";
 
 const mentors = [
   {
@@ -81,6 +84,7 @@ const MentoratIndividuel = () => {
 
       {/* Hero Section */}
       <PageHero
+        fond={atelierRoseFond}
         breadcrumbs={
           <Breadcrumbs
                         items={[
@@ -182,6 +186,7 @@ const MentoratIndividuel = () => {
 
       {/* Appel */}
       <section className="mn-section relative overflow-hidden pt-0">
+        <FondPhoto src={formationWorkshopFond} cote="plein" />
         <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(ellipse at 50% 100%, hsl(var(--mn-turquoise) / 0.16), transparent 60%)" }} />
         <div className="mn-cadre relative">
           <div className="mn-bord-vivant mn-spot rounded-[24px] px-6 py-14 md:px-16 md:py-20" data-r>

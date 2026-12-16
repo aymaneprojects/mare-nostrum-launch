@@ -4,6 +4,9 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight, GraduationCap, TrendingUp, Users, Target, Lightbulb, Globe, ShieldCheck, Star, Award, MapPin, Rocket, Compass, Bot } from "lucide-react";
 import photoFresque from "@/assets/fresque-1.jpg";
 import photoAtelier from "@/assets/formation-workshop.jpg";
+import FondPhoto from "@/components/FondPhoto";
+import photoFondChiffres from "@/assets/atelier-rose.jpg";
+import photoFondAppel from "@/assets/fresque-doctorant.jpg";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import TestimonialCard from "@/components/TestimonialCard";
@@ -168,7 +171,7 @@ const Index = () => {
       </section>
 
       {/* ── 3. Services : grille bento, légende « Titre. description » + flèche ronde (Linear) ── */}
-      <section className="mn-section">
+      <section className="mn-section !py-16 md:!py-32">
         <div className="mn-cadre">
           <h2 className="mn-titre-section text-foreground max-w-3xl mb-12 md:mb-16" data-r>
             Nous vous accompagnons à passer de l'idée à l'action.
@@ -176,7 +179,7 @@ const Index = () => {
 
           <div className="grid gap-4 md:grid-cols-6 md:auto-rows-[minmax(240px,auto)]">
             {[
-              { title: "Incubation", description: "Niteo : programme d’accompagnement", Icon: Rocket, href: "https://niteo.marenostrum.tech/", place: "md:col-span-4 md:row-span-2", photo: photoAtelier },
+              { title: "Incubation", description: "Niteo : programme d’accompagnement", Icon: Rocket, href: "/niteo", place: "md:col-span-4 md:row-span-2", photo: photoAtelier },
               { title: "Formation professionnelle", description: "Certifié Qualiopi", Icon: GraduationCap, href: "/education", place: "md:col-span-2" },
               { title: "Expertise", description: "Pôle d’expertise et d’ingénierie pour l’enseignement supérieur", Icon: Compass, href: "/expertise", place: "md:col-span-2" },
               { title: "Logiciel IA", description: "Veluo : agent IA des chefs de projet et des entrepreneurs", Icon: Bot, href: "https://veluo.marenostrum.tech/", place: "md:col-span-3" },
@@ -202,7 +205,7 @@ const Index = () => {
                   </span>
                 </>
               );
-              const cls = `mn-bento mn-spot group relative flex flex-col overflow-hidden p-6 md:p-8 text-left ${place} ${photo ? "min-h-[360px]" : ""}`;
+              const cls = `mn-bento mn-spot group relative flex flex-col overflow-hidden p-6 md:p-8 text-left ${place} ${photo ? "mn-zone-sombre min-h-[360px]" : ""}`;
               const label = `Découvrir ${title}`;
               return href.startsWith("/")
                 ? <Link key={title} to={href} className={cls} aria-label={label} data-r>{contenu}</Link>
@@ -216,10 +219,10 @@ const Index = () => {
       <PainPoints />
 
       {/* ── 5. Chiffres ── */}
-      <ImpactStats />
+      <ImpactStats fond={photoFondChiffres} />
 
       {/* ── 6. Qui sommes-nous : photo qui s'ouvre à gauche, texte à droite, valeurs en liste ── */}
-      <section className="mn-section">
+      <section className="mn-section !py-16 md:!py-32">
         <div className="mn-cadre grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
           <figure className="relative aspect-[4/5] overflow-hidden rounded-[18px]" data-r="masque">
             <img src={photoFresque} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" />
@@ -242,7 +245,7 @@ const Index = () => {
                 { Icon: TrendingUp, label: "Impact" },
                 { Icon: Globe, label: "Co-apprentissage" },
               ].map(({ Icon, label }) => (
-                <li key={label} className="inline-flex items-center gap-2 rounded-lg border border-border bg-[hsl(var(--mn-ivory)/0.04)] px-4 py-2.5 font-medium text-foreground transition-colors hover:border-turquoise/50 hover:text-turquoise">
+                <li key={label} className="inline-flex items-center gap-2 rounded-lg border border-border bg-[hsl(var(--mn-voile)/0.04)] px-4 py-2.5 font-medium text-foreground transition-colors hover:border-turquoise/50 hover:text-turquoise">
                   <Icon className="h-4 w-4 text-turquoise" aria-hidden="true" />
                   <span>{label}</span>
                 </li>
@@ -253,7 +256,7 @@ const Index = () => {
       </section>
 
       {/* ── 7. Témoignages : mur en colonnes décalées (Supabase) ── */}
-      <section className="mn-section">
+      <section className="mn-section !py-16 md:!py-32">
         <div className="mn-cadre">
           <h2 className="mn-titre-section text-foreground mb-12 md:mb-16" data-r>
             Ils nous font confiance
@@ -311,7 +314,8 @@ const Index = () => {
       <FAQSection faqs={faqs} />
 
       {/* ── 9. Appel final : faisceaux et halo, grand titre centré (seul moment centré de la page) ── */}
-      <section className="relative overflow-hidden mn-section text-center">
+      <section className="relative overflow-hidden mn-section !py-16 md:!py-32 text-center">
+        <FondPhoto src={photoFondAppel} cote="plein" position="center 30%" />
         <div className="mn-fond-heros" aria-hidden="true">
           <span className="mn-faisceau" style={{ left: "20%" }} />
           <span className="mn-faisceau" style={{ left: "60%" }} />

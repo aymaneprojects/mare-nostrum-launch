@@ -17,6 +17,9 @@ import FAQSection from "@/components/FAQSection";
 import ClubOnboarding, { type Offer, type PaidOffer } from "@/components/ClubOnboarding";
 import { supabase } from "@/integrations/supabase/client";
 import atelierRose from "@/assets/atelier-rose.jpg";
+import photoFormation from "@/assets/formation-workshop.jpg";
+import fondAppelClub from "@/assets/ylook-programme.jpg";
+import FondPhoto from "@/components/FondPhoto";
 
 type LocationType = "france" | "congo_brazzaville";
 
@@ -380,6 +383,7 @@ const Croissance = () => {
         title="Plongez dans Mare Nostrum"
         subtitle="Vos premiers outils d'IA, vos partenaires & clients, dans un seul espace digital. 50% de nos membres se rémunèrent en moins de 2 ans. Accès gratuit, offres payantes dès 30€/mois."
         size="lg"
+        fond={photoFormation}
         visuel={<HeroPhoto srcs={[atelierRose, photoFresqueDoctorant]} />}
         ctas={
           <Button size="lg" variant="secondary" className="w-full sm:w-auto" onClick={() => {
@@ -414,7 +418,7 @@ const Croissance = () => {
             </div>
 
             {/* Sélecteur de facturation : segmenté (Vercel). La zone est détectée seule. */}
-            <div className="flex items-center gap-1 rounded-xl border border-border bg-[hsl(var(--mn-ivory)/0.04)] p-1 self-start lg:self-end" role="group" aria-label="Facturation" data-r>
+            <div className="flex items-center gap-1 rounded-xl border border-border bg-[hsl(var(--mn-voile)/0.04)] p-1 self-start lg:self-end" role="group" aria-label="Facturation" data-r>
               <button
                 type="button"
                 onClick={() => setSelectedBilling("monthly")}
@@ -446,7 +450,7 @@ const Croissance = () => {
               </div>
               <p className="text-sm text-foreground/60">Sans paiement · Sans engagement</p>
 
-              <div className="my-6 rounded-lg border border-border bg-[hsl(var(--mn-ivory)/0.04)] p-3">
+              <div className="my-6 rounded-lg border border-border bg-[hsl(var(--mn-voile)/0.04)] p-3">
                 <p className="text-sm text-foreground/85">
                   Tu découvres le Club et son réseau
                 </p>
@@ -495,7 +499,7 @@ const Croissance = () => {
               <p className="text-sm text-turquoise font-semibold">1 micro-mentorat offert dès votre arrivée</p>
               <p className="text-sm text-foreground/60 mt-1">Pas de frais d'entrée · Sans engagement</p>
 
-              <div className="my-6 rounded-lg border border-border bg-[hsl(var(--mn-ivory)/0.04)] p-3">
+              <div className="my-6 rounded-lg border border-border bg-[hsl(var(--mn-voile)/0.04)] p-3">
                 <p className="text-sm text-foreground/85">
                   Tu lances ton activité et sors de l'isolement (0-12 mois, pré-revenu)
                 </p>
@@ -593,7 +597,7 @@ const Croissance = () => {
                       </td>
                     );
                     return (
-                      <tr key={feature} className="border-b border-border transition-colors hover:bg-[hsl(var(--mn-ivory)/0.03)]">
+                      <tr key={feature} className="border-b border-border transition-colors hover:bg-[hsl(var(--mn-voile)/0.03)]">
                         <th scope="row" className="py-3.5 pl-3 pr-1 md:px-6 text-left text-foreground/85 font-medium">{feature}</th>
                         {cellule(f)}
                         {cellule(c)}
@@ -620,7 +624,7 @@ const Croissance = () => {
             </div>
           </div>
 
-          <div className="mt-12 flex flex-col items-start gap-4 rounded-[20px] border border-border bg-[hsl(var(--mn-ivory)/0.03)] p-6 md:flex-row md:items-center md:justify-between md:p-8" data-r>
+          <div className="mt-12 flex flex-col items-start gap-4 rounded-[20px] border border-border bg-[hsl(var(--mn-voile)/0.03)] p-6 md:flex-row md:items-center md:justify-between md:p-8" data-r>
             <p className="text-lg font-semibold text-foreground">Pas sûr de quelle offre choisir ?</p>
             <Button asChild variant="verre" size="lg" className="w-full md:w-auto">
               <Link to="/contact">
@@ -704,6 +708,7 @@ const Croissance = () => {
 
       {/* Appel final : faisceaux et halo */}
       <section className="relative overflow-hidden mn-section text-center">
+        <FondPhoto src={fondAppelClub} cote="plein" />
         <div className="mn-fond-heros" aria-hidden="true">
           <span className="mn-faisceau" style={{ left: "20%" }} />
           <span className="mn-faisceau" style={{ left: "60%" }} />

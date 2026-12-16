@@ -17,7 +17,7 @@ const reduit = () => window.matchMedia("(prefers-reduced-motion: reduce)").match
 
 function compter(el: HTMLElement) {
   const texte = el.textContent ?? "";
-  const m = texte.match(/^(\D*)(\d[\d\s.,]*)(.*)$/s);
+  const m = texte.match(/^(\D*)(\d(?:[\d\s.,]*\d)?)(.*)$/s);
   if (!m) return;
   const cible = Number(m[2].replace(/[\s.,]/g, ""));
   // Une année (« Depuis 2023 ») ne défile pas : seuls les volumes comptent.

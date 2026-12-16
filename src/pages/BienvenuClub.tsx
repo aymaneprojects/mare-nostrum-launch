@@ -1,3 +1,5 @@
+import FondPhoto from "@/components/FondPhoto";
+import photoFond from "@/assets/fresque-1.jpg";
 import { Link, useSearchParams } from "react-router-dom";
 import { CheckCircle2, ArrowRight, Mail, Users, Calendar, BookOpen, Sparkles, Download, MessageSquare } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -44,6 +46,7 @@ const BienvenuClub = () => {
 
           {/* ── Hero : faisceaux, coche, citation ─────────────── */}
           <section className="relative overflow-hidden -mt-24 md:-mt-28 pt-24 md:pt-28">
+            <FondPhoto src={photoFond} cote="droite" />
             <div className="mn-fond-heros" aria-hidden="true">
               <span className="mn-faisceau" style={{ left: "15%" }} />
               <span className="mn-faisceau" style={{ left: "55%" }} />

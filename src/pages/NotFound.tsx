@@ -3,6 +3,8 @@ import { useEffect } from "react";
 import SEOHead from "@/components/SEOHead";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import FondPhoto from "@/components/FondPhoto";
+import photoFond from "@/assets/atelier-rose.jpg";
 import { Button } from "@/components/ui/button";
 
 const NotFound = () => {
@@ -21,6 +23,7 @@ const NotFound = () => {
         description="La page que vous recherchez n'existe pas"
         noindex={true}
       />
+      <FondPhoto src={photoFond} cote="plein" />
       <div className="mn-fond-heros" aria-hidden="true">
         <span className="mn-faisceau" style={{ left: "20%" }} />
         <span className="mn-faisceau" style={{ left: "60%" }} />

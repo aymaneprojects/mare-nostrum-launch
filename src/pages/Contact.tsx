@@ -8,6 +8,7 @@ import { Mail, Phone, MapPin, Calendar, Send, Loader2, CheckCircle2 } from "luci
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import PageHero from "@/components/PageHero";
+import photoFondHero from "@/assets/formation-workshop.jpg";
 import { useToast } from "@/hooks/use-toast";
 import EnhancedSEOHead from "@/components/EnhancedSEOHead";
 import { EVT, track } from "@/lib/analytics";
@@ -168,6 +169,7 @@ const Contact = () => {
       <PageHero
         eyebrow="Parlons de votre projet"
         title="Contactez-nous"
+        fond={photoFondHero}
         subtitle="Construisons ensemble votre projet entrepreneurial"
         size="sm"
       />

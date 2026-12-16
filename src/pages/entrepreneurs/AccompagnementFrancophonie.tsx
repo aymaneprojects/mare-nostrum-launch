@@ -8,6 +8,9 @@ import EnhancedSEOHead from "@/components/EnhancedSEOHead";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import FAQSection from "@/components/FAQSection";
 import photoFrancophonie from "@/assets/francophonie-scientifique.jpg";
+import FondPhoto from "@/components/FondPhoto";
+import atelierRoseFond from "@/assets/atelier-rose.jpg";
+import fresqueDoctorant from "@/assets/fresque-doctorant.jpg";
 
 const AccompagnementFrancophonie = () => {
   const pageSchema = [
@@ -65,6 +68,7 @@ const AccompagnementFrancophonie = () => {
 
       <PageHero
         size="lg"
+        fond={fresqueDoctorant}
         eyebrow="Toulouse · Casablanca"
         title="Incubateur pour Entrepreneurs à Impact"
         subtitle="Un accompagnement personnalisé pour transformer votre vision en réalité. Rejoignez une communauté d'entrepreneurs engagés dans l'espace francophone."
@@ -192,6 +196,7 @@ const AccompagnementFrancophonie = () => {
 
       {/* Appel final */}
       <section className="mn-section relative overflow-hidden pt-0">
+        <FondPhoto src={atelierRoseFond} cote="plein" />
         <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(ellipse at 50% 100%, hsl(var(--mn-turquoise) / 0.16), transparent 60%)" }} />
         <div className="mn-cadre relative">
           <div className="mn-bord-vivant mn-spot rounded-[24px] px-6 py-14 md:px-16 md:py-20" data-r>

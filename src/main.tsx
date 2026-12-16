@@ -1,7 +1,4 @@
 import { createRoot } from "react-dom/client";
-import { lazy, Suspense } from "react";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import App from "./App.tsx";
 import ErrorBoundary from "./components/ErrorBoundary.tsx";
 import "./index.css";
@@ -24,30 +21,13 @@ window.addEventListener("vite:preloadError", (event) => {
   window.location.reload();
 });
 
-const isNiteoSubdomain = window.location.hostname === "niteo.marenostrum.tech";
-
-if (isNiteoSubdomain) {
-  const NiteoCandidature = lazy(() => import("./pages/NiteoCandidature.tsx"));
-  const NiteoReservation = lazy(() => import("./pages/NiteoReservation.tsx"));
-  const NiteoEvaluation  = lazy(() => import("./pages/NiteoEvaluation.tsx"));
-  const queryClient = new QueryClient({
-    defaultOptions: { queries: { staleTime: 5 * 60 * 1000, refetchOnWindowFocus: false, retry: 1 } },
-  });
-
-  createRoot(document.getElementById("root")!).render(
-    <ErrorBoundary><QueryClientProvider client={queryClient}>
-      <BrowserRouter>
-        <Suspense fallback={<div style={{ minHeight: "100vh" }} />}>
-          <Routes>
-            <Route path="/" element={<NiteoCandidature />} />
-            <Route path="/reservation" element={<NiteoReservation />} />
-            <Route path="/evaluation" element={<NiteoEvaluation />} />
-            <Route path="*" element={<NiteoCandidature />} />
-          </Routes>
-        </Suspense>
-      </BrowserRouter>
-    </QueryClientProvider></ErrorBoundary>
-  );
+// Niteo vit désormais dans le site principal (/niteo). L'ancien sous-domaine renvoie vers www,
+// en gardant le sous-chemin et les paramètres (ex. session_id au retour de Stripe : la
+// confirmation se fait côté serveur à partir de ce seul identifiant, le domaine n'importe pas).
+if (window.location.hostname === "niteo.marenostrum.tech") {
+  const { pathname, search, hash } = window.location;
+  const sousChemin = /^\/(reservation|evaluation)\/?$/.exec(pathname);
+  window.location.replace(`https://www.marenostrum.tech/niteo${sousChemin ? `/${sousChemin[1]}` : ""}${search}${hash}`);
 } else {
   createRoot(document.getElementById("root")!).render(<ErrorBoundary><App /></ErrorBoundary>);
 }

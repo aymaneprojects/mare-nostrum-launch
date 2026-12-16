@@ -5,6 +5,9 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { CheckCircle2, Loader2, Star, UserPlus, ChevronRight, Search, Check } from "lucide-react";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import EnhancedSEOHead from "@/components/EnhancedSEOHead";
 import logoNiteo from "@/assets/niteo/logo-niteo-2026.png";
 
 const AXES = [
@@ -41,7 +44,7 @@ function StarRating({ value, onChange }: { value: number; onChange: (v: number) 
           <Star
             className="h-10 w-10 transition-colors duration-100"
             fill={(hover || value) >= star ? TURQUOISE : "none"}
-            stroke={(hover || value) >= star ? TURQUOISE : "hsl(var(--mn-ivory) / 0.2)"}
+            stroke={(hover || value) >= star ? TURQUOISE : "hsl(var(--mn-voile) / 0.2)"}
             strokeWidth={1.5}
           />
         </button>
@@ -61,7 +64,7 @@ function StarDisplay({ value }: { value: number }) {
       {[1, 2, 3, 4, 5].map((star) => (
         <Star key={star} className="h-3.5 w-3.5"
           fill={value >= star ? TURQUOISE : "none"}
-          stroke={value >= star ? TURQUOISE : "hsl(var(--mn-ivory) / 0.2)"}
+          stroke={value >= star ? TURQUOISE : "hsl(var(--mn-voile) / 0.2)"}
           strokeWidth={1.5} />
       ))}
       <span className="ml-1 text-xs font-bold tabular-nums" style={{ color: TURQUOISE }}>{value}/5</span>
@@ -76,7 +79,7 @@ function StepDots({ current }: { current: number }) {
         <div key={s} className="rounded-full transition-all duration-300"
           style={{
             width: s === current ? 20 : 8, height: 8,
-            background: s === current ? TURQUOISE : "hsl(var(--mn-ivory) / 0.2)",
+            background: s === current ? TURQUOISE : "hsl(var(--mn-voile) / 0.2)",
           }} />
       ))}
     </div>
@@ -203,22 +206,23 @@ export default function NiteoEvaluation() {
   return (
     <div className="min-h-dvh bg-background" style={{ paddingBottom: "env(safe-area-inset-bottom, 16px)" }}>
 
-      {/* ── Navbar style NiteoHeader */}
-      {/* ── Navbar style NiteoHeader */}
-      <div className="sticky top-0 z-50 backdrop-blur-xl border-b border-border bg-[hsl(var(--mn-ink)/0.72)]">
+      <EnhancedSEOHead title="Grille d'évaluation jury · Niteo Toulouse 2026 | Mare Nostrum" description="Saisissez le code jury qui vous a été attribué." disableAutoEnhancement noindex />
+      <Header />
+      {/* ── Barre jury */}
+      <div className="mn-zone-sombre border-b border-border bg-[hsl(var(--mn-ink))] text-primary-foreground">
         <div className="h-16 px-4 flex items-center justify-between relative">
           <img src={logoNiteo} alt="Niteo" className="h-12" />
 
           <div className="absolute left-1/2 -translate-x-1/2">
-            <span className="text-foreground/80 text-sm font-semibold">Jury</span>
+            <span className="text-primary-foreground/80 text-sm font-semibold">Jury</span>
           </div>
 
           {nomJure ? (
             <div className="text-right">
-              <p className="text-xs font-semibold text-foreground/90 truncate max-w-[110px]">
+              <p className="text-xs font-semibold text-primary-foreground/90 truncate max-w-[110px]">
                 {nomJure.split(" ")[0]}
               </p>
-              <p className="mn-caption text-foreground/70">
+              <p className="mn-caption text-primary-foreground/70">
                 {projetsEvalues.length}/{projets.length || "?"} évalué{projetsEvalues.length !== 1 ? "s" : ""}
               </p>
             </div>
@@ -228,7 +232,7 @@ export default function NiteoEvaluation() {
         </div>
       </div>
 
-      <main className="px-4 pt-5 pb-10">
+      <main id="contenu" className="px-4 pt-5 pb-10">
         <div className="w-full max-w-lg mx-auto">
 
           {phase !== "form" && phase !== "loading" && (
@@ -449,7 +453,7 @@ export default function NiteoEvaluation() {
                       <div className="flex gap-1">
                         {projets.map((p) => (
                           <div key={p} className="h-2 w-2 rounded-full"
-                            style={{ background: projetsEvalues.includes(p) ? TURQUOISE : "hsl(var(--mn-ivory) / 0.2)" }} />
+                            style={{ background: projetsEvalues.includes(p) ? TURQUOISE : "hsl(var(--mn-voile) / 0.2)" }} />
                         ))}
                       </div>
                     )}
@@ -543,7 +547,7 @@ export default function NiteoEvaluation() {
                     <div className="flex gap-1 flex-wrap justify-end shrink-0" style={{ maxWidth: 96 }}>
                       {AXES.map((a) => (
                         <div key={a.key} className="h-1.5 w-1.5 rounded-full transition-colors duration-200"
-                          style={{ background: (notes[a.key] ?? 0) > 0 ? TURQUOISE : "hsl(var(--mn-ivory) / 0.2)" }} />
+                          style={{ background: (notes[a.key] ?? 0) > 0 ? TURQUOISE : "hsl(var(--mn-voile) / 0.2)" }} />
                       ))}
                     </div>
                   </div>
@@ -707,6 +711,7 @@ export default function NiteoEvaluation() {
 
         </div>
       </main>
+      <Footer />
     </div>
   );
 }

@@ -8,6 +8,9 @@ import formationWorkshop from "@/assets/formation-workshop.jpg";
 import Footer from "@/components/Footer";
 import EnhancedSEOHead from "@/components/EnhancedSEOHead";
 import FAQSection from "@/components/FAQSection";
+import FondPhoto from "@/components/FondPhoto";
+import ylookProgramme from "@/assets/ylook-programme.jpg";
+import francoFond from "@/assets/francophonie-scientifique.jpg";
 
 const OffreIA = () => {
   const services = [
@@ -85,6 +88,7 @@ const OffreIA = () => {
 
       <PageHero
         size="lg"
+        fond={ylookProgramme}
         visuel={<HeroPhoto srcs={[atelierRose, formationWorkshop]} />}
         eyebrow="Mare Nostrum IA"
         title="L'IA au service de votre projet entrepreneurial"
@@ -111,7 +115,7 @@ const OffreIA = () => {
               { Icon: TrendingUp, title: "Scalabilité", text: "L'IA vous permet d'automatiser et de scaler vos opérations sans multiplier les ressources humaines" },
               { Icon: BarChart3, title: "Décisions data-driven", text: "Prenez des décisions éclairées basées sur l'analyse de données et les prédictions de vos modèles" },
             ].map(({ Icon, title, text }) => (
-              <article key={title} className="group p-6 md:p-10 transition-colors duration-300 hover:!bg-[hsl(var(--mn-ivory)/0.04)]">
+              <article key={title} className="group p-6 md:p-10 transition-colors duration-300 hover:!bg-[hsl(var(--mn-voile)/0.04)]">
                 <Icon className="mb-8 h-7 w-7 text-turquoise transition-transform duration-300 group-hover:-translate-y-1 motion-reduce:transition-none" aria-hidden="true" />
                 <h3 className="mn-titre-carte mb-3 text-foreground">{title}</h3>
                 <p className="text-muted-foreground">{text}</p>
@@ -145,7 +149,7 @@ const OffreIA = () => {
                 )}
                 <ul className="mt-auto flex flex-wrap gap-2">
                   {service.features.map((feature, idx) => (
-                    <li key={idx} className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-[hsl(var(--mn-ivory)/0.04)] px-3 py-1.5 text-sm text-foreground/85 transition-colors group-hover:border-turquoise/40">
+                    <li key={idx} className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-[hsl(var(--mn-voile)/0.04)] px-3 py-1.5 text-sm text-foreground/85 transition-colors group-hover:border-turquoise/40">
                       <Check className="h-3.5 w-3.5 text-turquoise" aria-hidden="true" />
                       <span>{feature}</span>
                     </li>
@@ -208,6 +212,7 @@ const OffreIA = () => {
 
       {/* Appel final : faisceaux, titre centré */}
       <section className="relative overflow-hidden mn-section text-center">
+        <FondPhoto src={francoFond} cote="plein" />
         <div className="mn-fond-heros" aria-hidden="true">
           <span className="mn-faisceau" style={{ left: "20%" }} />
           <span className="mn-faisceau" style={{ left: "60%" }} />
