@@ -94,7 +94,7 @@ const CookieBanner = () => {
   return (
     <>
       {/* Bannière principale */}
-      <div role="region" aria-label="Gestion des cookies" className="fixed bottom-[calc(56px+env(safe-area-inset-bottom))] md:bottom-0 left-0 right-0 z-50 [html[data-menu=ouvert]_&]:hidden p-2 sm:p-4 md:p-6 animate-in slide-in-from-bottom duration-300 motion-reduce:animate-none">
+      <div role="region" aria-label="Gestion des cookies" className="fixed bottom-[calc(56px+env(safe-area-inset-bottom))] md:bottom-0 left-0 right-0 z-50 [html[data-menu=ouvert]_&]:hidden p-2 sm:p-4 md:p-6 animate-in fade-in duration-300 motion-reduce:animate-none">
         <div className="max-w-4xl mx-auto overflow-hidden rounded-2xl border border-foreground/15 bg-background/80 backdrop-blur-2xl backdrop-saturate-150 shadow-[0_24px_80px_-20px_hsl(var(--mn-ink)/0.95)]">
           <div className="p-3 sm:p-4 md:p-6">
             <div className="flex items-start gap-4">
