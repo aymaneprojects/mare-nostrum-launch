@@ -502,10 +502,11 @@ All colors MUST be HSL.
 
   /* Entrée au chargement (héros) : CSS seul, finie en 1,2 s, jamais bloquante. */
   .mn-entree { animation: mn-entree 0.9s var(--ease-out-expo) both; animation-delay: calc(var(--i, 0) * 90ms + 60ms); }
-  @keyframes mn-entree { from { opacity: 0.35; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  /* Demande d'Aymane (16 déc.) : les textes ne montent plus, ils apparaissent sur place. */
+  @keyframes mn-entree { from { opacity: 0.35; } to { opacity: 1; } }
 
   /* Apparitions au défilement (src/hooks/useReveal.ts). */
-  .mn-anim [data-r]:not([data-in]) { opacity: 0; transform: translateY(28px); }
+  .mn-anim [data-r]:not([data-in]) { opacity: 0; }
   .mn-anim [data-r="echelle"]:not([data-in]) { transform: scale(0.96); }
   .mn-anim [data-r="masque"]:not([data-in]) { opacity: 1; transform: none; clip-path: inset(12% 12% 12% 12% round 18px); }
   .mn-anim [data-r] {
