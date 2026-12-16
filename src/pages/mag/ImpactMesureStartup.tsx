@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, Calendar, User, Clock, BarChart3, Target, TrendingUp, CheckCircle2, PieChart } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import PageHero from "@/components/PageHero";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -54,7 +55,7 @@ const ImpactMesureStartup = () => {
         eyebrow="Thought Leadership"
         title="Mesurer l'Impact Social de sa Startup : Guide Complet des Méthodes et Frameworks"
         meta={
-          <div className="flex flex-wrap items-center gap-6 text-primary-foreground/80">
+          <div className="flex flex-wrap items-center gap-6 text-foreground/75">
                         <div className="flex items-center gap-2">
                           <User className="h-4 w-4" />
                           <span>Mare Nostrum</span>
@@ -73,10 +74,10 @@ const ImpactMesureStartup = () => {
       />
 
       {/* Article Content */}
-      <article className="py-12 md:py-20 bg-background">
-        <div className="container mx-auto px-4">
-          <div className="max-w-3xl mx-auto">
-            <div className="blog-article-content">
+      <article className="mn-section-serree">
+        <div className="mn-cadre">
+          <div className="mx-auto max-w-[68ch]">
+            <div className="blog-article-content [&_p]:!text-foreground/85 [&_p]:!leading-[1.8] [&_li]:text-foreground/85 [&_h2]:!border-border [&_h2::before]:!bg-turquoise [&_h3]:!text-foreground [&_em]:!text-turquoise [&_a]:!text-turquoise [&_a]:!underline [&_a]:decoration-turquoise/50 [&_a]:underline-offset-4">
               
               <p>
                 "Quel est votre impact ?" Cette question, tout entrepreneur social finit par l'entendre. De la part des investisseurs, des partenaires, des clients, ou simplement de sa propre conscience. Car entreprendre avec une mission sociale implique de rendre des comptes, de démontrer que l'on contribue effectivement au changement que l'on prétend porter.
@@ -90,7 +91,7 @@ const ImpactMesureStartup = () => {
                 Ce guide explore les méthodes, frameworks et outils disponibles pour mesurer l'impact social de manière rigoureuse et utile.
               </p>
 
-              <h2 className="font-editorial italic">Pourquoi mesurer son impact ?</h2>
+              <h2>Pourquoi mesurer son impact ?</h2>
 
               <p>
                 Avant d'explorer le "comment", prenons le temps du "pourquoi". La mesure d'impact n'est pas une fin en soi : c'est un outil au service d'objectifs plus larges.
@@ -122,7 +123,7 @@ const ImpactMesureStartup = () => {
                 En documentant son impact, l'entrepreneur social contribue également à la construction d'un corpus de connaissances sur ce qui fonctionne en matière d'innovation sociale. Ses apprentissages peuvent inspirer d'autres acteurs, influencer les politiques publiques, alimenter la recherche.
               </p>
 
-              <h2 className="font-editorial italic">La théorie du changement : fondement de la mesure d'impact</h2>
+              <h2>La théorie du changement : fondement de la mesure d'impact</h2>
 
               <p>
                 Toute démarche sérieuse de mesure d'impact commence par l'élaboration d'une théorie du changement. Ce concept, emprunté au monde de l'évaluation des programmes sociaux, constitue le socle sur lequel repose l'ensemble de la démarche.
@@ -158,7 +159,7 @@ const ImpactMesureStartup = () => {
                 </p>
               </blockquote>
 
-              <h2 className="font-editorial italic">Les frameworks de mesure d'impact</h2>
+              <h2>Les frameworks de mesure d'impact</h2>
 
               <p>
                 Plusieurs frameworks ont été développés pour structurer la mesure d'impact social. Chacun a ses spécificités, ses forces et ses limites. Le choix du framework dépend du contexte, des ressources disponibles et des objectifs poursuivis.
@@ -212,7 +213,7 @@ const ImpactMesureStartup = () => {
                 Cet outil est particulièrement adapté aux entreprises qui souhaitent évaluer l'ensemble de leurs pratiques responsables, au-delà de leur seul impact sur les bénéficiaires.
               </p>
 
-              <h2 className="font-editorial italic">Les indicateurs clés de performance (KPIs)</h2>
+              <h2>Les indicateurs clés de performance (KPIs)</h2>
 
               <p>
                 Au-delà des frameworks généraux, la mesure d'impact repose sur la définition d'indicateurs spécifiques à chaque entreprise. Ces KPIs doivent être pertinents, mesurables et actionnables.
@@ -261,7 +262,7 @@ const ImpactMesureStartup = () => {
                 <li>Surface d'écosystèmes préservés</li>
               </ul>
 
-              <h2 className="font-editorial italic">Collecter les données : méthodes et outils</h2>
+              <h2>Collecter les données : méthodes et outils</h2>
 
               <p>
                 Une fois les indicateurs définis, se pose la question de la collecte des données. Cette étape est souvent sous-estimée, alors qu'elle conditionne la qualité de la mesure.
@@ -297,7 +298,7 @@ const ImpactMesureStartup = () => {
                 Il est important d'être humble sur ce point. Dans les systèmes complexes, le changement résulte toujours de facteurs multiples. L'objectif n'est pas de prouver une causalité absolue mais de documenter une contribution plausible.
               </p>
 
-              <h2 className="font-editorial italic">Communiquer sur son impact</h2>
+              <h2>Communiquer sur son impact</h2>
 
               <p>
                 La mesure d'impact ne prend tout son sens que si elle est communiquée de manière appropriée. Mais cette communication doit respecter certains principes pour rester crédible.
@@ -323,7 +324,7 @@ const ImpactMesureStartup = () => {
                 Une communication efficace adapte son format et son contenu à chaque audience, tout en restant cohérente sur le fond.
               </p>
 
-              <h2 className="font-editorial italic">Intégrer la mesure d'impact dans son organisation</h2>
+              <h2>Intégrer la mesure d'impact dans son organisation</h2>
 
               <p>
                 La mesure d'impact ne doit pas être un exercice ponctuel réalisé pour répondre à une demande externe. Elle gagne à être intégrée dans le fonctionnement de l'organisation, au même titre que le suivi financier.
@@ -341,7 +342,7 @@ const ImpactMesureStartup = () => {
                 Des outils numériques peuvent faciliter la collecte, l'analyse et la visualisation des données d'impact. Du simple tableur aux plateformes spécialisées, l'offre s'est considérablement développée ces dernières années.
               </p>
 
-              <h2 className="font-editorial italic">Conclusion : la mesure d'impact comme culture d'entreprise</h2>
+              <h2>Conclusion : la mesure d'impact comme culture d'entreprise</h2>
 
               <p>
                 Mesurer son impact n'est pas une contrainte mais une opportunité. C'est l'occasion de prendre du recul sur son action, d'apprendre de ses succès et de ses échecs, de renforcer sa légitimité auprès de ses parties prenantes.
@@ -359,18 +360,15 @@ const ImpactMesureStartup = () => {
 
             {/* Author / CTA */}
             <div className="mt-12 pt-8 border-t border-border">
-              <div className="bg-secondary/50 rounded-sm p-8">
+              <div className="mn-panneau mn-spot p-8" data-r>
                 <h3 className="font-bold text-foreground mb-4">À propos de Mare Nostrum</h3>
-                <p className="text-muted-foreground mb-6">
+                <p className="text-foreground/70 mb-6">
                   Mare Nostrum accompagne les entrepreneurs à impact dans la structuration de leur projet, y compris dans la définition et le suivi de leurs indicateurs d'impact. Notre approche combine rigueur méthodologique et pragmatisme opérationnel.
                 </p>
-                <Link 
-                  to="/contact"
-                  className="text-primary font-medium inline-flex items-center hover:text-primary/80"
-                >
-                  Découvrir notre accompagnement
-                  <ArrowRight className="ml-2 h-4 w-4" />
-                </Link>
+                <Button asChild variant="secondary" size="lg" className="w-full sm:w-auto">
+                  <Link to="/contact">Découvrir notre accompagnement
+                  <ArrowRight aria-hidden="true" /></Link>
+                </Button>
               </div>
             </div>
           </div>

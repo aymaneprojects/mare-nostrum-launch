@@ -1,12 +1,11 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Brain, BarChart3, Bot, Lightbulb, GraduationCap, Cog, TrendingUp, Users, ArrowRight, CheckCircle2 } from "lucide-react";
+import { Brain, BarChart3, Bot, Lightbulb, GraduationCap, Cog, TrendingUp, Users, ArrowRight, Check } from "lucide-react";
 import Header from "@/components/Header";
 import PageHero from "@/components/PageHero";
 import Footer from "@/components/Footer";
 import EnhancedSEOHead from "@/components/EnhancedSEOHead";
 import FAQSection from "@/components/FAQSection";
-import DarkSection from "@/components/DarkSection";
 
 const OffreIA = () => {
   const services = [
@@ -91,188 +90,138 @@ const OffreIA = () => {
           <Button asChild size="lg" variant="secondary" className="w-full sm:w-auto">
             <Link to="/contact">
               Discuter de votre projet
-              <ArrowRight className="ml-2 h-5 w-5" />
+              <ArrowRight aria-hidden="true" />
             </Link>
           </Button>
         }
       />
 
-      {/* Challenges Section */}
-      <section className="py-16 md:py-24 bg-background">
-        <div className="container mx-auto px-4">
-          <h2 className="font-editorial italic text-center mb-8 md:mb-12 text-foreground">
+      {/* Pourquoi : grille à filets, trois colonnes (Vercel) */}
+      <section className="mn-section-serree">
+        <div className="mn-cadre">
+          <h2 className="mn-titre-section text-foreground max-w-3xl mb-10 md:mb-14" data-r>
             Pourquoi intégrer l'IA dans votre projet ?
           </h2>
-          <div className="grid md:grid-cols-3 gap-6 md:gap-8 max-w-6xl mx-auto">
-            <div className="text-center p-6">
-              <div className="bg-primary/10 w-16 h-16 shape-hex flex items-center justify-center mx-auto mb-6">
-                <Lightbulb className="h-8 w-8 text-primary" />
-              </div>
-              <h3 className="text-xl mb-4 text-foreground">Avantage compétitif</h3>
-              <p className="text-muted-foreground">
-                Différenciez-vous en exploitant les technologies les plus avancées pour résoudre les problèmes de vos clients
-              </p>
-            </div>
-            <div className="text-center p-6">
-              <div className="bg-accent/10 w-16 h-16 shape-hex flex items-center justify-center mx-auto mb-6">
-                <TrendingUp className="h-8 w-8 text-accent" />
-              </div>
-              <h3 className="text-xl mb-4 text-foreground">Scalabilité</h3>
-              <p className="text-muted-foreground">
-                L'IA vous permet d'automatiser et de scaler vos opérations sans multiplier les ressources humaines
-              </p>
-            </div>
-            <div className="text-center p-6">
-              <div className="bg-primary/10 w-16 h-16 shape-hex flex items-center justify-center mx-auto mb-6">
-                <BarChart3 className="h-8 w-8 text-primary" />
-              </div>
-              <h3 className="text-xl mb-4 text-foreground">Décisions data-driven</h3>
-              <p className="text-muted-foreground">
-                Prenez des décisions éclairées basées sur l'analyse de données et les prédictions de vos modèles
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Services Section */}
-      <section className="py-16 md:py-24 bg-secondary/30">
-        <div className="container mx-auto px-4">
-          <h2 className="font-editorial italic text-center mb-4 text-foreground">
-            Nos services IA & Data
-          </h2>
-          <p className="text-center text-muted-foreground mb-12 max-w-3xl mx-auto">
-            Une équipe pluridisciplinaire combinant expertise entrepreneuriale, statistiques avancées et technologies d'intelligence artificielle
-          </p>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
-            {services.map((service, index) => (
-              <div key={index} className="mn-card p-8 hover-lift transition-shadow">
-                <div className="bg-accent w-14 h-14 rounded-sm flex items-center justify-center mb-6">
-                  <service.icon className="h-7 w-7 text-accent-foreground" />
-                </div>
-                <h3 className="text-xl mb-4 text-foreground">{service.title}</h3>
-                <p className="text-muted-foreground mb-6">{service.description}</p>
-                <ul className="space-y-2">
-                  {service.features.map((feature, idx) => (
-                    <li key={idx} className="flex items-start space-x-2">
-                      <CheckCircle2 className="h-5 w-5 text-accent flex-shrink-0 mt-0.5" />
-                      <span className="text-sm text-muted-foreground">{feature}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+          <div className="mn-grille-filets md:grid-cols-3" data-r>
+            {[
+              { Icon: Lightbulb, title: "Avantage compétitif", text: "Différenciez-vous en exploitant les technologies les plus avancées pour résoudre les problèmes de vos clients" },
+              { Icon: TrendingUp, title: "Scalabilité", text: "L'IA vous permet d'automatiser et de scaler vos opérations sans multiplier les ressources humaines" },
+              { Icon: BarChart3, title: "Décisions data-driven", text: "Prenez des décisions éclairées basées sur l'analyse de données et les prédictions de vos modèles" },
+            ].map(({ Icon, title, text }) => (
+              <article key={title} className="group p-6 md:p-10 transition-colors duration-300 hover:!bg-[hsl(var(--mn-ivory)/0.04)]">
+                <Icon className="mb-8 h-7 w-7 text-turquoise transition-transform duration-300 group-hover:-translate-y-1 motion-reduce:transition-none" aria-hidden="true" />
+                <h3 className="mn-titre-carte mb-3 text-foreground">{title}</h3>
+                <p className="text-muted-foreground">{text}</p>
+              </article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Approach Section */}
-      <section className="py-16 md:py-24 bg-background">
-        <div className="container mx-auto px-4">
-          <div className="max-w-6xl mx-auto">
-            <div className="grid lg:grid-cols-2 gap-12 items-center">
-              <div>
-                <h2 className="font-editorial italic text-foreground mb-6">
-                  Notre approche
-                </h2>
-                <p className="text-muted-foreground mb-8">
-                  Une méthodologie éprouvée qui combine expertise technique et vision entrepreneuriale pour maximiser l'impact de l'IA sur votre activité.
-                </p>
-                <div className="space-y-4">
-                  <div className="flex items-start gap-4">
-                    <div className="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
-                      <span className="text-primary font-bold text-sm">1</span>
-                    </div>
-                    <div>
-                      <h3 className="font-semibold text-foreground mb-1">Audit de vos besoins</h3>
-                      <p className="text-muted-foreground">Identification des cas d'usage IA les plus pertinents pour votre activité.</p>
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-4">
-                    <div className="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
-                      <span className="text-primary font-bold text-sm">2</span>
-                    </div>
-                    <div>
-                      <h3 className="font-semibold text-foreground mb-1">Formation personnalisée</h3>
-                      <p className="text-muted-foreground">Montée en compétences de vos équipes sur les outils et concepts clés.</p>
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-4">
-                    <div className="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
-                      <span className="text-primary font-bold text-sm">3</span>
-                    </div>
-                    <div>
-                      <h3 className="font-semibold text-foreground mb-1">Proof of Concept</h3>
-                      <p className="text-muted-foreground">Prototypage rapide pour valider la valeur avant investissement majeur.</p>
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-4">
-                    <div className="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
-                      <span className="text-primary font-bold text-sm">4</span>
-                    </div>
-                    <div>
-                      <h3 className="font-semibold text-foreground mb-1">Déploiement & suivi</h3>
-                      <p className="text-muted-foreground">Accompagnement continu pour garantir le succès de vos projets IA.</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div className="bg-gradient-to-br from-primary/10 to-accent/10 rounded-sm p-8 border border-border">
-                <div className="bg-accent w-16 h-16 rounded-sm flex items-center justify-center mb-6">
-                  <Brain className="h-8 w-8 text-accent-foreground" />
-                </div>
-                <h3 className="text-2xl text-foreground mb-4">Dimension entrepreneuriale intégrée</h3>
-                <p className="text-muted-foreground mb-6">
-                  Notre expertise unique combine la maîtrise des technologies IA avec une compréhension profonde des enjeux entrepreneuriaux. 
-                  Chaque solution est pensée pour générer de la valeur business.
-                </p>
-                <ul className="space-y-3">
-                  <li className="flex items-center gap-2 text-muted-foreground">
-                    <CheckCircle2 className="h-5 w-5 text-accent flex-shrink-0" />
-                    ROI mesurable sur chaque projet
-                  </li>
-                  <li className="flex items-center gap-2 text-muted-foreground">
-                    <CheckCircle2 className="h-5 w-5 text-accent flex-shrink-0" />
-                    Solutions adaptées à votre stade de développement
-                  </li>
-                  <li className="flex items-center gap-2 text-muted-foreground">
-                    <CheckCircle2 className="h-5 w-5 text-accent flex-shrink-0" />
-                    Accompagnement stratégique et opérationnel
-                  </li>
+      {/* Services : bento asymétrique, une grande carte à bordure vivante */}
+      <section className="mn-section">
+        <div className="mn-cadre">
+          <div className="mb-12 grid gap-4 md:mb-16 md:grid-cols-2 md:items-end">
+            <h2 className="mn-titre-section text-foreground" data-r>Nos services IA & Data</h2>
+            <p className="mn-chapo md:justify-self-end" data-r>
+              Une équipe pluridisciplinaire combinant expertise entrepreneuriale, statistiques avancées et technologies d'intelligence artificielle
+            </p>
+          </div>
+          <div className="grid gap-4 md:grid-cols-6">
+            {services.map((service, index) => (
+              <article key={index} className={`mn-spot group relative flex flex-col p-6 md:p-8 ${index === 0 ? "mn-panneau mn-bord-vivant md:col-span-4 md:row-span-2" : "mn-bento md:col-span-2"}`} data-r>
+                <span className="mb-8 flex h-12 w-12 items-center justify-center rounded-xl bg-turquoise/10 text-turquoise ring-1 ring-turquoise/25 transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none">
+                  <service.icon className="h-6 w-6" aria-hidden="true" />
+                </span>
+                <h3 className={`mb-3 text-foreground ${index === 0 ? "mn-titre-section" : "mn-titre-carte"}`}>{service.title}</h3>
+                <p className="mb-8 max-w-xl text-muted-foreground">{service.description}</p>
+                <ul className="mt-auto flex flex-wrap gap-2">
+                  {service.features.map((feature, idx) => (
+                    <li key={idx} className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-[hsl(var(--mn-ivory)/0.04)] px-3 py-1.5 text-sm text-foreground/85 transition-colors group-hover:border-turquoise/40">
+                      <Check className="h-3.5 w-3.5 text-turquoise" aria-hidden="true" />
+                      <span>{feature}</span>
+                    </li>
+                  ))}
                 </ul>
-              </div>
-            </div>
+              </article>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* FAQ Section */}
+      {/* Approche : titre collant à gauche, étapes à filets à droite, carte vivante */}
+      <section className="mn-section border-t border-border">
+        <div className="mn-cadre grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+          <div className="lg:sticky lg:top-32 lg:self-start">
+            <h2 className="mn-titre-section text-foreground mb-6" data-r>Notre approche</h2>
+            <p className="mn-chapo mb-10" data-r>
+              Une méthodologie éprouvée qui combine expertise technique et vision entrepreneuriale pour maximiser l'impact de l'IA sur votre activité.
+            </p>
+            <div className="mn-panneau mn-bord-vivant p-6 md:p-8" data-r>
+              <span className="mb-6 flex h-12 w-12 items-center justify-center rounded-xl bg-turquoise/10 text-turquoise ring-1 ring-turquoise/25"><Brain className="h-6 w-6" aria-hidden="true" /></span>
+              <h3 className="mn-titre-carte text-foreground mb-4">Dimension entrepreneuriale intégrée</h3>
+              <p className="text-muted-foreground mb-6">
+                Notre expertise unique combine la maîtrise des technologies IA avec une compréhension profonde des enjeux entrepreneuriaux. 
+                Chaque solution est pensée pour générer de la valeur business.
+              </p>
+              <ul className="space-y-3">
+                {["ROI mesurable sur chaque projet", "Solutions adaptées à votre stade de développement", "Accompagnement stratégique et opérationnel"].map((t) => (
+                  <li key={t} className="flex items-start gap-3 text-foreground/85">
+                    <span className="mt-1 flex h-5 w-5 flex-none items-center justify-center rounded-md bg-turquoise/15 text-turquoise"><Check className="h-3.5 w-3.5" aria-hidden="true" /></span>
+                    {t}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+          <ol className="border-t border-border">
+            {[
+              { n: "1", t: "Audit de vos besoins", d: "Identification des cas d'usage IA les plus pertinents pour votre activité." },
+              { n: "2", t: "Formation personnalisée", d: "Montée en compétences de vos équipes sur les outils et concepts clés." },
+              { n: "3", t: "Proof of Concept", d: "Prototypage rapide pour valider la valeur avant investissement majeur." },
+              { n: "4", t: "Déploiement & suivi", d: "Accompagnement continu pour garantir le succès de vos projets IA." },
+            ].map(({ n, t, d }) => (
+              <li key={n} className="group grid grid-cols-[auto_1fr] items-start gap-6 border-b border-border py-8 md:gap-10 md:py-10" data-r>
+                <span className="mn-chiffre !text-[clamp(44px,24px+3vw,64px)] transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none">{n}</span>
+                <div>
+                  <h3 className="mn-titre-carte text-foreground mb-2 transition-colors group-hover:text-turquoise">{t}</h3>
+                  <p className="text-muted-foreground">{d}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
       <FAQSection 
         faqs={iaFaqs}
         title="Questions fréquentes sur nos services IA"
       />
 
-      {/* CTA Section */}
-      <DarkSection>
-        <div className="container mx-auto px-4">
-          <div className="max-w-3xl mx-auto text-center">
-            <h2 className="font-editorial italic text-primary-foreground mb-4">
-              Prêt à intégrer l'IA dans votre projet ?
-            </h2>
-            <p className="text-lg text-primary-foreground/90 mb-8">
-              Discutons de vos besoins et définissons ensemble comment l'intelligence artificielle 
-              peut accélérer votre développement entrepreneurial.
-            </p>
-            <Button asChild size="lg" variant="secondary">
+      {/* Appel final : faisceaux, titre centré */}
+      <section className="relative overflow-hidden mn-section text-center">
+        <div className="mn-fond-heros" aria-hidden="true">
+          <span className="mn-faisceau" style={{ left: "20%" }} />
+          <span className="mn-faisceau" style={{ left: "60%" }} />
+        </div>
+        <div className="mn-cadre relative z-10">
+          <h2 className="mn-titre-heros text-foreground mx-auto max-w-4xl mb-6 break-words" data-r>
+            Prêt à intégrer l'IA dans votre projet ?
+          </h2>
+          <p className="mn-chapo mx-auto mb-10" data-r>
+            Discutons de vos besoins et définissons ensemble comment l'intelligence artificielle 
+            peut accélérer votre développement entrepreneurial.
+          </p>
+          <div data-r>
+            <Button asChild size="lg" variant="secondary" style={{ boxShadow: 'var(--shadow-cta)' }}>
               <a href="https://meet.marenostrum.tech/rdv-equipe" target="_blank" rel="noopener noreferrer">
                 Prendre rendez-vous
-                <ArrowRight className="ml-2 h-5 w-5" />
+                <ArrowRight aria-hidden="true" />
               </a>
             </Button>
           </div>
         </div>
-      </DarkSection>
+      </section>
 
       </main>
       <Footer />

@@ -55,13 +55,13 @@ const LiveHome = () => {
     <div className="min-h-dvh bg-background">
       <EnhancedSEOHead title="Live conférence - Mare Nostrum" description="Créer un événement interactif Mare Nostrum." noindex />
       <div className="mx-auto max-w-3xl px-4 py-6 md:py-10">
-        <img src={logo} alt="Mare Nostrum" className="mb-10 h-9 w-auto" />
+        <img src={logo} alt="Mare Nostrum" className="mb-10 h-9 w-auto brightness-0 invert opacity-90" />
 
         {!created ? (
           <>
             <div className="mb-8">
               <div className="mn-eyebrow-turquoise mb-2">Mare Nostrum Live</div>
-              <h1 className="font-editorial text-4xl font-semibold italic text-foreground md:text-5xl" style={{ letterSpacing: "-0.02em" }}>
+              <h1 className="mn-titre-heros text-foreground">
                 Faites participer la salle
               </h1>
               <p className="mt-4 max-w-xl text-lg text-muted-foreground">
@@ -97,7 +97,7 @@ const LiveHome = () => {
                 <Label htmlFor="existing-code">Retrouver la régie d'un événement</Label>
                 <Input id="existing-code" value={existingCode} onChange={(e) => setExistingCode(e.target.value.toUpperCase())} placeholder="MN-XXXX" className="font-mono" />
               </div>
-              <Button type="submit" variant="outline" disabled={!existingCode.trim()}>
+              <Button type="submit" variant="verre" disabled={!existingCode.trim()}>
                 <KeyRound className="mr-1.5 h-4 w-4" />Ouvrir la régie
               </Button>
             </form>

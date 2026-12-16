@@ -125,9 +125,9 @@ const clubReco = (score: number) => {
 // ─── progress bar ──────────────────────────────────────────────
 function ProgressBar({ current, total }: { current: number; total: number }) {
   return (
-    <div className="w-full h-1 bg-border rounded-full overflow-hidden">
+    <div className="w-full h-1.5 bg-foreground/10 rounded-full overflow-hidden">
       <div
-        className="h-full bg-accent rounded-full transition-all duration-500 ease-out"
+        className="h-full bg-turquoise rounded-full shadow-[0_0_12px_hsl(var(--mn-turquoise)/0.7)] transition-all duration-500 ease-out"
         style={{ width: `${(current / total) * 100}%` }}
       />
     </div>
@@ -198,42 +198,38 @@ const Diagnostic = () => {
 
         {/* ── cover ─────────────────────────────────────────── */}
         {step === -1 && (
-          <section className="relative flex-1 flex items-center py-16 md:py-24 overflow-hidden" style={{ background: "linear-gradient(135deg, hsl(var(--mn-nuit)) 0%, hsl(var(--mn-ink)) 100%)" }}>
-            <div className="absolute inset-0 pointer-events-none" style={{ backgroundImage: "repeating-linear-gradient(135deg, transparent 0 22px, hsl(181 67% 54% / 0.055) 22px 23px)" }} />
-            <div className="absolute inset-0 pointer-events-none" style={{ background: "radial-gradient(ellipse at 22% 18%, hsl(181 67% 54% / 0.20) 0%, transparent 52%), radial-gradient(ellipse at 80% 88%, hsl(228 56% 8% / 0.75) 0%, transparent 58%)" }} />
-            <div className="container mx-auto px-4 relative">
-              <div className="max-w-2xl mx-auto text-center">
-                <div className="mn-eyebrow-light mb-6">Diagnostic projet · Club Mare Nostrum</div>
-                <h1 className="font-editorial italic text-4xl md:text-5xl font-semibold text-primary-foreground mb-4 leading-tight">
+          <section className="relative flex-1 flex items-center py-16 md:py-24 overflow-hidden -mt-24 pt-32 md:-mt-28 md:pt-36">
+            <div className="mn-fond-heros" aria-hidden="true">
+              <span className="mn-faisceau" style={{ left: "15%" }} />
+              <span className="mn-faisceau" style={{ left: "55%" }} />
+            </div>
+            <div className="mn-cadre relative z-10">
+              <div className="max-w-3xl">
+                <div className="mn-annonce mn-entree mb-8" style={{ ["--i" as string]: 0 }}>
+                  <span aria-hidden="true" className="relative ml-2 flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-turquoise opacity-60 motion-reduce:animate-none" /><span className="relative inline-flex h-2 w-2 rounded-full bg-turquoise" /></span>
+                  Diagnostic projet · Club Mare Nostrum
+                </div>
+                <h1 className="mn-titre-heros text-foreground mb-6 md:mb-8 break-words mn-entree" style={{ ["--i" as string]: 1 }}>
                   Où en est vraiment votre projet ?
                 </h1>
-                <p className="text-primary-foreground/75 text-lg mb-8 leading-relaxed max-w-xl mx-auto">
+                <p className="mn-chapo mn-entree mb-10" style={{ ["--i" as string]: 2 }}>
                   8 étapes simples pour faire le point sur votre projet : votre équipe, vos clients, vos chiffres, vos priorités. À la fin, on vous envoie votre rapport personnalisé et on vous indique l'offre Club faite pour vous.
                 </p>
-                <Button
-                  onClick={() => setStep(0)}
-                  size="lg"
-                  variant="secondary"
-                  className="w-full sm:w-auto"
-                >
-                  Démarrer mon diagnostic <ArrowRight className="ml-2 h-5 w-5" />
-                </Button>
-                <p className="text-primary-foreground/55 text-xs mt-4">3 minutes · 100% gratuit · Diagnostic détaillé envoyé par email</p>
-
-                <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 mt-10 pt-8 border-t border-primary-foreground/10 max-w-md mx-auto">
-                  <div className="flex items-center gap-1.5 text-primary-foreground/60 text-xs">
-                    <span className="font-editorial italic font-bold text-accent text-base">135+</span>
-                    <span>experts</span>
-                  </div>
-                  <div className="flex items-center gap-1.5 text-primary-foreground/60 text-xs">
-                    <span className="font-editorial italic font-bold text-accent text-base">12</span>
-                    <span>pays</span>
-                  </div>
-                  <div className="flex items-center gap-1.5 text-primary-foreground/60 text-xs">
-                    <span className="font-editorial italic font-bold text-accent text-base">95%</span>
-                    <span>satisfaction</span>
-                  </div>
+                <div className="mn-cta-row mn-entree" style={{ ["--i" as string]: 3 }}>
+                  <Button onClick={() => setStep(0)} size="lg" variant="secondary" className="w-full sm:w-auto">
+                    Démarrer mon diagnostic <ArrowRight className="ml-2 h-5 w-5" />
+                  </Button>
                 </div>
+                <p className="text-muted-foreground text-sm mt-5 mn-entree" style={{ ["--i" as string]: 4 }}>3 minutes · 100% gratuit · Diagnostic détaillé envoyé par email</p>
+
+                <ul className="mn-grille-filets grid-cols-3 mt-14 max-w-xl mn-entree" style={{ ["--i" as string]: 5 }}>
+                  {[["135+", "experts"], ["12", "pays"], ["95%", "satisfaction"]].map(([n, l]) => (
+                    <li key={l} className="p-4 md:p-6">
+                      <div className="mn-chiffre !text-[clamp(28px,20px+2vw,44px)] mb-1">{n}</div>
+                      <div className="text-muted-foreground text-sm">{l}</div>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
           </section>
@@ -241,21 +237,22 @@ const Diagnostic = () => {
 
         {/* ── questions ─────────────────────────────────────── */}
         {q && (
-          <section className="flex-1 flex items-center py-16 md:py-24 bg-background">
-            <div className="container mx-auto px-4">
-              <div className="max-w-xl mx-auto">
+          <section className="relative flex-1 flex items-center overflow-hidden py-12 md:py-20 -mt-24 pt-32 md:-mt-28 md:pt-36">
+            <div className="mn-fond-heros" aria-hidden="true" />
+            <div className="mn-cadre relative z-10 w-full">
+              <div key={step} className="max-w-2xl mx-auto mn-panneau p-5 sm:p-8 md:p-10 mn-entree">
 
                 {/* header */}
                 <div className="flex items-center justify-between mb-3">
                   <span className="text-sm font-semibold text-muted-foreground">
                     Étape {step + 1} / {QUESTIONS.length}
                   </span>
-                  <span className="text-sm font-semibold text-accent">{q.eyebrow}</span>
+                  <span className="text-sm font-semibold text-turquoise">{q.eyebrow}</span>
                 </div>
                 <ProgressBar current={step + 1} total={QUESTIONS.length} />
 
                 {/* question */}
-                <h2 className="font-editorial italic text-foreground mt-8 mb-8">
+                <h2 className="mn-titre-section !text-[clamp(26px,20px+1.6vw,38px)] text-foreground mt-8 mb-8">
                   {q.question}
                 </h2>
 
@@ -267,21 +264,23 @@ const Diagnostic = () => {
                     return (
                       <button
                         key={i}
+                        type="button"
+                        aria-pressed={selected}
                         onClick={() => selectAnswer(q.key, c.score)}
-                        className={`w-full text-left flex items-center gap-3 mn-card px-4 sm:px-5 py-4 cursor-pointer group
+                        className={`w-full min-h-14 text-left flex items-center gap-4 rounded-xl border px-4 sm:px-5 py-4 cursor-pointer group transition-all duration-200 active:scale-[0.99] motion-reduce:active:scale-100
                           ${selected
-                            ? "border-primary bg-primary/5"
-                            : "hover:border-primary/40 hover:bg-secondary/30"
+                            ? "border-turquoise bg-turquoise/10 shadow-[0_0_0_1px_hsl(var(--mn-turquoise)),0_12px_40px_-16px_hsl(var(--mn-turquoise)/0.6)]"
+                            : "border-border bg-foreground/[0.03] hover:border-turquoise/50 hover:bg-foreground/[0.06] hover:-translate-y-0.5"
                           }`}
                       >
-                        <span className={`flex-shrink-0 w-7 h-7 rounded-sm flex items-center justify-center text-xs font-bold transition-colors
-                          ${selected ? "bg-primary text-primary-foreground" : "bg-secondary text-muted-foreground group-hover:bg-primary/10 group-hover:text-primary"}`}>
+                        <span className={`flex-shrink-0 w-8 h-8 rounded-lg flex items-center justify-center text-sm font-bold transition-colors
+                          ${selected ? "bg-turquoise text-nuit" : "bg-foreground/10 text-muted-foreground group-hover:bg-turquoise/15 group-hover:text-turquoise"}`}>
                           {letter}
                         </span>
-                        <span className={`text-sm leading-snug ${selected ? "text-foreground font-medium" : "text-foreground"}`}>
+                        <span className={`text-[15px] leading-snug ${selected ? "text-foreground font-semibold" : "text-foreground/90"}`}>
                           {c.label}
                         </span>
-                        {selected && <CheckCircle2 className="h-4 w-4 text-primary ml-auto flex-shrink-0" />}
+                        {selected && <CheckCircle2 className="h-5 w-5 text-turquoise ml-auto flex-shrink-0" aria-hidden="true" />}
                       </button>
                     );
                   })}
@@ -293,7 +292,7 @@ const Diagnostic = () => {
                     variant="ghost"
                     size="sm"
                     onClick={() => setStep(s => s - 1)}
-                    className="mt-6 text-muted-foreground hover:text-foreground"
+                    className="mt-6 min-h-11 text-muted-foreground hover:text-foreground"
                   >
                     <ArrowLeft className="h-3.5 w-3.5" /> Étape précédente
                   </Button>
@@ -305,16 +304,17 @@ const Diagnostic = () => {
 
         {/* ── email capture ──────────────────────────────────── */}
         {step === QUESTIONS.length && !done && (
-          <section className="flex-1 flex items-center py-16 md:py-24 bg-background">
-            <div className="container mx-auto px-4">
-              <div className="max-w-md mx-auto">
-                <div className="mn-card shadow-[var(--shadow-medium)] p-6 md:p-8">
+          <section className="relative flex-1 flex items-center overflow-hidden py-12 md:py-20 -mt-24 pt-32 md:-mt-28 md:pt-36">
+            <div className="mn-fond-heros" aria-hidden="true" />
+            <div className="mn-cadre relative z-10 w-full">
+              <div className="max-w-md mx-auto mn-entree">
+                <div className="mn-bord-vivant rounded-[20px] p-6 md:p-8">
 
                   {/* score teaser */}
-                  <div className="flex items-center justify-center w-16 h-16 rounded-full bg-accent/10 border border-accent/20 mx-auto mb-6">
-                    <span className="font-editorial italic text-2xl font-bold text-primary">{totalScore}</span>
+                  <div className="flex items-center justify-center w-16 h-16 rounded-full bg-turquoise/10 border border-turquoise/30 mx-auto mb-6">
+                    <span className="mn-chiffre !text-3xl">{totalScore}</span>
                   </div>
-                  <h2 className="font-editorial italic text-foreground text-center mb-2">
+                  <h2 className="mn-titre-section !text-[clamp(26px,22px+1vw,34px)] text-foreground text-center mb-2">
                     Bravo, c'est terminé !
                   </h2>
                   <p className="text-muted-foreground text-sm text-center mb-8 leading-relaxed">
@@ -337,7 +337,7 @@ const Diagnostic = () => {
                   </div>
 
                   {errMsg && (
-                    <div className="mt-4 px-4 py-3 bg-destructive/10 border border-destructive/20 text-destructive text-sm rounded-sm">
+                    <div className="mt-4 px-4 py-3 bg-destructive/10 border border-destructive/30 text-destructive-foreground text-sm rounded-lg">
                       {errMsg}
                     </div>
                   )}
@@ -363,21 +363,22 @@ const Diagnostic = () => {
 
         {/* ── résultats ──────────────────────────────────────── */}
         {done && (
-          <section className="flex-1 py-16 md:py-24 bg-background">
-            <div className="container mx-auto px-4">
-              <div className="max-w-lg mx-auto">
+          <section className="relative flex-1 overflow-hidden py-12 md:py-20 -mt-24 pt-32 md:-mt-28 md:pt-36">
+            <div className="mn-fond-heros" aria-hidden="true" />
+            <div className="mn-cadre relative z-10">
+              <div className="max-w-lg mx-auto mn-entree">
 
                 {/* score header */}
-                <div className={`bg-gradient-to-br ${reco.color} rounded-sm p-6 md:p-8 text-center text-primary-foreground mb-6`}>
-                  <div className="text-primary-foreground/70 text-sm font-semibold mb-3">Votre score</div>
-                  <div className="font-editorial italic text-6xl font-semibold mb-1">
-                    {totalScore}<span className="text-3xl font-normal text-primary-foreground/60">/{MAX_SCORE}</span>
+                <div className="mn-panneau p-6 md:p-8 text-center mb-6">
+                  <div className="text-muted-foreground text-sm font-semibold mb-3">Votre score</div>
+                  <div className="mn-chiffre mb-1">
+                    {totalScore}<span className="text-3xl font-normal text-muted-foreground">/{MAX_SCORE}</span>
                   </div>
-                  <div className="text-primary-foreground/85 text-sm mt-2">{reco.label}</div>
+                  <div className="text-foreground/85 text-sm mt-3">{reco.label}</div>
                 </div>
 
                 {/* récap par axe */}
-                <div className="mn-card overflow-hidden mb-6">
+                <div className="mn-panneau overflow-hidden mb-6">
                   {QUESTIONS.map((q, i) => {
                     const s = answers[q.key] ?? 0;
                     const choice = q.choices.find(c => c.score === s);
@@ -389,7 +390,7 @@ const Diagnostic = () => {
                         </div>
                         <div className="flex gap-1 flex-shrink-0">
                           {[1,2,3,4].map(v => (
-                            <div key={v} className={`w-2 h-2 rounded-full ${v <= s ? "bg-accent" : "bg-border"}`} />
+                            <div key={v} className={`w-2 h-2 rounded-full ${v <= s ? "bg-turquoise" : "bg-foreground/15"}`} />
                           ))}
                         </div>
                       </div>
@@ -398,12 +399,12 @@ const Diagnostic = () => {
                 </div>
 
                 {/* recommandation */}
-                <div className="bg-primary text-primary-foreground rounded-sm p-6 mb-4">
-                  <div className="mn-eyebrow-light mb-2">Recommandation</div>
-                  <div className="font-editorial italic text-xl font-semibold mb-2">
+                <div className="mn-bord-vivant mn-spot rounded-[18px] p-6 mb-4">
+                  <div className="mn-eyebrow-turquoise mb-2">Recommandation</div>
+                  <div className="text-xl font-bold tracking-tight text-foreground mb-2">
                     Club {reco.tier} · {reco.price}
                   </div>
-                  <p className="text-primary-foreground/80 text-sm leading-relaxed mb-5">{reco.desc}</p>
+                  <p className="text-muted-foreground text-sm leading-relaxed mb-5">{reco.desc}</p>
                   <Button asChild size="lg" variant="secondary" className="w-full">
                     <Link to={reco.href}>
                       Rejoindre le Club {reco.tier} <ArrowRight className="ml-2 h-5 w-5" />

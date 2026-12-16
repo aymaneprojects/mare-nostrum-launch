@@ -129,8 +129,8 @@ const TestMaturiteProjet = () => {
       return {
         level: "Tremplin",
         icon: Sparkles,
-        color: "text-primary",
-        bgColor: "bg-primary/10",
+        color: "text-turquoise",
+        bgColor: "bg-turquoise/10",
         description: "Vous êtes au début de votre aventure entrepreneuriale. Le programme Tremplin est idéal pour valider votre idée et poser les bases solides de votre projet.",
         recommendation: "Nous vous recommandons de rejoindre notre programme Tremplin pour structurer votre idée et la valider auprès de vos futurs clients."
       };
@@ -138,8 +138,8 @@ const TestMaturiteProjet = () => {
       return {
         level: "Ascension",
         icon: Rocket,
-        color: "text-accent",
-        bgColor: "bg-accent/10",
+        color: "text-turquoise",
+        bgColor: "bg-turquoise/10",
         description: "Votre projet a des fondations solides. Le programme Ascension vous aidera à structurer votre croissance et à passer au niveau supérieur.",
         recommendation: "Le programme Ascension est fait pour vous ! Avec un accompagnement régulier, vous pourrez accélérer votre développement."
       };
@@ -147,8 +147,8 @@ const TestMaturiteProjet = () => {
       return {
         level: "Élite",
         icon: Users,
-        color: "text-primary",
-        bgColor: "bg-gradient-to-br from-primary/10 to-accent/10",
+        color: "text-turquoise",
+        bgColor: "bg-turquoise/10",
         description: "Votre projet est mature et structuré. Le programme Élite vous offrira un accompagnement premium pour maximiser votre impact et votre croissance.",
         recommendation: "Félicitations ! Votre projet est prêt pour un accompagnement Élite avec un mentorat intensif et un accès privilégié à notre réseau."
       };
@@ -195,49 +195,56 @@ const TestMaturiteProjet = () => {
         subtitle="Évaluez votre projet en 5 minutes et découvrez le programme adapté"
       />
 
-      {/* Quiz Section */}
-      <section className="py-12 md:py-20 bg-background flex-1">
-        <div className="container mx-auto px-4">
+      {/* Quiz : panneau unique, choix en cartes, progression lumineuse */}
+      <section className="mn-section flex-1 pt-4 md:pt-4">
+        <div className="mn-cadre">
           <div className="max-w-2xl mx-auto">
             {!showResults ? (
-              <div className="bg-card border border-border rounded-sm p-8">
+              <div className="mn-panneau p-5 sm:p-8 md:p-10" data-r>
                 {/* Progress */}
                 <div className="mb-8">
-                  <div className="flex justify-between text-sm text-muted-foreground mb-2">
+                  <div className="flex justify-between text-sm text-muted-foreground mb-3">
                     <span>Question {currentQuestion + 1} / {questions.length}</span>
-                    <span>{Math.round(((currentQuestion + 1) / questions.length) * 100)}%</span>
+                    <span className="font-semibold text-turquoise">{Math.round(((currentQuestion + 1) / questions.length) * 100)}%</span>
                   </div>
-                  <div className="h-2 bg-secondary rounded-full overflow-hidden">
-                    <div 
-                      className="h-full bg-gradient-to-r from-primary to-accent transition-all duration-300"
+                  <div className="h-1.5 bg-foreground/10 rounded-full overflow-hidden">
+                    <div
+                      className="h-full bg-turquoise rounded-full shadow-[0_0_12px_hsl(var(--mn-turquoise)/0.7)] transition-all duration-500 ease-out"
                       style={{ width: `${((currentQuestion + 1) / questions.length) * 100}%` }}
                     />
                   </div>
                 </div>
 
-                {/* Question */}
-                <h2 className="text-xl md:text-2xl font-bold text-foreground mb-8">
-                  {questions[currentQuestion].question}
-                </h2>
+                <div key={currentQuestion} className="mn-entree">
+                  {/* Question */}
+                  <h2 className="mn-titre-section !text-[clamp(24px,20px+1.4vw,34px)] text-foreground mb-8">
+                    {questions[currentQuestion].question}
+                  </h2>
 
-                {/* Options */}
-                <div className="space-y-4">
-                  {questions[currentQuestion].options.map((option, index) => (
-                    <button
-                      key={index}
-                      onClick={() => handleAnswer(option.score)}
-                      className="w-full text-left p-4 rounded-sm border border-border hover:border-primary hover:bg-primary/5 transition-all"
-                    >
-                      <span className="text-foreground">{option.text}</span>
-                    </button>
-                  ))}
+                  {/* Options */}
+                  <div className="space-y-3">
+                    {questions[currentQuestion].options.map((option, index) => (
+                      <button
+                        key={index}
+                        type="button"
+                        onClick={() => handleAnswer(option.score)}
+                        className="group w-full min-h-14 flex items-center gap-4 text-left px-4 sm:px-5 py-4 rounded-xl border border-border bg-foreground/[0.03] transition-all duration-200 hover:-translate-y-0.5 hover:border-turquoise/50 hover:bg-foreground/[0.06] focus-visible:border-turquoise focus-visible:bg-turquoise/10 active:border-turquoise active:bg-turquoise/10 active:scale-[0.99] motion-reduce:active:scale-100"
+                      >
+                        <span aria-hidden="true" className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-foreground/10 text-sm font-bold text-muted-foreground transition-colors group-hover:bg-turquoise/15 group-hover:text-turquoise">
+                          {["A", "B", "C", "D"][index]}
+                        </span>
+                        <span className="text-[15px] leading-snug text-foreground/90 group-hover:text-foreground">{option.text}</span>
+                        <ArrowRight className="ml-auto h-4 w-4 flex-shrink-0 text-turquoise opacity-0 -translate-x-1 transition-all group-hover:opacity-100 group-hover:translate-x-0" aria-hidden="true" />
+                      </button>
+                    ))}
+                  </div>
                 </div>
 
                 {/* Navigation */}
                 {currentQuestion > 0 && (
                   <button
                     onClick={handleBack}
-                    className="mt-6 text-muted-foreground hover:text-foreground inline-flex items-center"
+                    className="mt-6 min-h-11 text-muted-foreground hover:text-foreground inline-flex items-center transition-colors"
                   >
                     <ArrowLeft className="h-4 w-4 mr-2" />
                     Question précédente
@@ -245,20 +252,20 @@ const TestMaturiteProjet = () => {
                 )}
               </div>
             ) : (
-              <div className="bg-card border border-border rounded-sm p-8 text-center">
+              <div className="mn-bord-vivant rounded-[24px] p-6 sm:p-8 md:p-10 text-center mn-entree">
                 {/* Result Icon */}
-                <div className={`${result.bgColor} w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6`}>
+                <div className={`${result.bgColor} w-20 h-20 rounded-full ring-1 ring-turquoise/30 flex items-center justify-center mx-auto mb-6`}>
                   <ResultIcon className={`h-10 w-10 ${result.color}`} />
                 </div>
 
                 {/* Score */}
                 <div className="mb-6">
                   <p className="text-muted-foreground mb-2">Votre score</p>
-                  <p className="text-4xl font-bold text-foreground">{percentage}%</p>
+                  <p className="mn-chiffre">{percentage}%</p>
                 </div>
 
                 {/* Result Level */}
-                <h2 className="font-editorial italic text-foreground mb-4">
+                <h2 className="mn-titre-section !text-[clamp(26px,20px+1.6vw,38px)] text-foreground mb-4">
                   Programme recommandé : {result.level}
                 </h2>
 
@@ -266,7 +273,7 @@ const TestMaturiteProjet = () => {
                   {result.description}
                 </p>
 
-                <div className="bg-secondary/50 rounded-sm p-6 mb-8 text-left">
+                <div className="mn-panneau p-6 mb-8 text-left">
                   <h3 className="font-semibold text-foreground mb-2">Notre recommandation</h3>
                   <p className="text-muted-foreground">{result.recommendation}</p>
                 </div>
@@ -279,7 +286,7 @@ const TestMaturiteProjet = () => {
                       <ArrowRight className="ml-2 h-5 w-5" />
                     </Link>
                   </Button>
-                  <Button variant="outline" size="lg" onClick={handleRestart}>
+                  <Button variant="verre" size="lg" onClick={handleRestart}>
                     Refaire le test
                   </Button>
                 </div>
@@ -288,12 +295,12 @@ const TestMaturiteProjet = () => {
                   <p className="text-sm text-muted-foreground mb-4">
                     Vous souhaitez un accompagnement personnalisé ?
                   </p>
-                  <Link 
+                  <Link
                     to="/entrepreneurs/mentorat-individuel"
-                    className="text-primary hover:text-primary/80 font-medium inline-flex items-center"
+                    className="group inline-flex min-h-11 items-center font-medium text-turquoise"
                   >
                     Découvrir notre mentorat individuel
-                    <ArrowRight className="ml-2 h-4 w-4" />
+                    <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
                   </Link>
                 </div>
               </div>

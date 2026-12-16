@@ -7,7 +7,6 @@ import { useToast } from "@/hooks/use-toast";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import PageHero from "@/components/PageHero";
-import DarkSection from "@/components/DarkSection";
 import PainPoints from "@/components/PainPoints";
 import ImpactStats from "@/components/ImpactStats";
 import TestimonialCard from "@/components/TestimonialCard";
@@ -26,51 +25,34 @@ interface OfferFeature {
   tooltip: string;
 }
 
+const InfoBulle = ({ feature }: { feature: OfferFeature }) => (
+  <Popover>
+    <PopoverTrigger asChild>
+      <button
+        type="button"
+        className="relative inline-flex items-center justify-center w-4 h-4 rounded-full text-foreground/60 hover:text-turquoise active:scale-90 transition-all flex-shrink-0 after:absolute after:-inset-3.5 after:content-['']"
+        aria-label={`En savoir plus : ${feature.label}`}
+      >
+        <Info className="h-3.5 w-3.5" />
+      </button>
+    </PopoverTrigger>
+    <PopoverContent side="top" className="max-w-xs text-sm z-[100]">
+      {feature.tooltip}
+    </PopoverContent>
+  </Popover>
+);
+
 const FeatureWithTooltip = ({ feature }: { feature: OfferFeature }) => (
-  <li className="flex items-start space-x-3">
-    <CheckCircle2 className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
-    <span className="text-sm text-foreground flex items-center gap-1.5 flex-wrap">
+  <li className="flex items-start gap-3">
+    <CheckCircle2 aria-hidden="true" className="h-5 w-5 text-turquoise flex-shrink-0 mt-0.5" />
+    <span className="text-sm text-foreground/90 flex items-center gap-1.5 flex-wrap">
       {feature.label}
-      <Popover>
-        <PopoverTrigger asChild>
-          <button
-            type="button"
-            className="relative inline-flex items-center justify-center w-4 h-4 rounded-[10px] text-foreground hover:text-primary active:scale-90 transition-all flex-shrink-0 after:absolute after:-inset-3.5 after:content-['']"
-            aria-label={`En savoir plus : ${feature.label}`}
-          >
-            <Info className="h-3.5 w-3.5" />
-          </button>
-        </PopoverTrigger>
-        <PopoverContent side="top" className="max-w-xs text-sm z-[100]">
-          {feature.tooltip}
-        </PopoverContent>
-      </Popover>
+      <InfoBulle feature={feature} />
     </span>
   </li>
 );
 
-const FeatureWithTooltipLight = ({ feature }: { feature: OfferFeature }) => (
-  <li className="flex items-start space-x-3">
-    <CheckCircle2 className="h-5 w-5 text-primary-foreground flex-shrink-0 mt-0.5" />
-    <span className="text-sm opacity-95 flex items-center gap-1.5 flex-wrap">
-      {feature.label}
-      <Popover>
-        <PopoverTrigger asChild>
-          <button
-            type="button"
-            className="relative inline-flex items-center justify-center w-4 h-4 rounded-[10px] opacity-80 hover:opacity-100 active:scale-90 transition-all flex-shrink-0 after:absolute after:-inset-3.5 after:content-['']"
-            aria-label={`En savoir plus : ${feature.label}`}
-          >
-            <Info className="h-3.5 w-3.5 text-primary-foreground" />
-          </button>
-        </PopoverTrigger>
-        <PopoverContent side="top" className="max-w-xs text-sm z-[100]">
-          {feature.tooltip}
-        </PopoverContent>
-      </Popover>
-    </span>
-  </li>
-);
+const FeatureWithTooltipLight = FeatureWithTooltip;
 
 export const MONTHLY = {
   france:            { communaute: 30,    groupe: 90    },
@@ -401,6 +383,7 @@ const Croissance = () => {
             document.getElementById('offres')?.scrollIntoView({ behavior: 'smooth' });
           }}>
             Rejoindre l'équipage
+            <ArrowRight aria-hidden="true" />
           </Button>
         }
       />
@@ -408,61 +391,65 @@ const Croissance = () => {
       <PainPoints />
       {/* Section 3 : Résultats Concrets */}
       <ImpactStats />
-      {/* Section 2 : Offres */}
-      <section id="offres" className="py-16 md:py-24 bg-secondary/30" aria-label="Tarifs et offres du Club Entrepreneur">
-        <div className="container mx-auto px-4">
-          <div className="mn-eyebrow-turquoise text-center mb-3">Choisissez votre niveau</div>
-          <h2 className="font-editorial italic font-semibold text-center mb-4 text-foreground">
-            Nos offres d'accompagnement entrepreneur, Toulouse et Afrique
-          </h2>
-          <p className="text-center text-foreground mb-4 max-w-3xl mx-auto">
-            Choisis le niveau d'accompagnement qui te correspond
-          </p>
-          <p className="text-center text-sm text-foreground mb-8">
-            Survole chaque avantage pour en savoir plus
-          </p>
 
-          {/* Selector: billing only - location auto-detected */}
-          <div className="flex flex-col items-center gap-5 mb-12">
-            <div className="flex items-center gap-1 bg-background border border-border rounded-xl p-1 shadow-sm">
+      {/* Section 2 : Offres (tarifs façon Vercel / Linear) */}
+      <section id="offres" className="mn-section relative overflow-hidden" aria-label="Tarifs et offres du Club Entrepreneur">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[520px]" style={{ background: "radial-gradient(ellipse at 50% 0%, hsl(var(--mn-turquoise) / 0.14) 0%, transparent 62%)" }} />
+        <div className="mn-cadre relative">
+          <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end mb-12 md:mb-16">
+            <div>
+              <div className="mn-eyebrow-turquoise mb-4" data-r>Choisissez votre niveau</div>
+              <h2 className="mn-titre-section text-foreground max-w-3xl mb-5" data-r>
+                Nos offres d'accompagnement entrepreneur, Toulouse et Afrique
+              </h2>
+              <p className="mn-chapo mb-2" data-r>
+                Choisis le niveau d'accompagnement qui te correspond
+              </p>
+              <p className="text-sm text-foreground/60" data-r>
+                Survole chaque avantage pour en savoir plus
+              </p>
+            </div>
+
+            {/* Sélecteur de facturation : segmenté (Vercel). La zone est détectée seule. */}
+            <div className="flex items-center gap-1 rounded-xl border border-border bg-[hsl(var(--mn-ivory)/0.04)] p-1 self-start lg:self-end" role="group" aria-label="Facturation" data-r>
               <button
+                type="button"
                 onClick={() => setSelectedBilling("monthly")}
                 aria-pressed={selectedBilling === "monthly"}
-                className={`min-h-11 px-5 py-2 rounded-lg text-sm font-semibold transition-all ${selectedBilling === "monthly" ? "bg-primary text-primary-foreground shadow-sm" : "text-foreground hover:text-foreground"}`}
+                className={`min-h-11 px-5 py-2 rounded-lg text-sm font-semibold transition-all duration-200 ${selectedBilling === "monthly" ? "bg-foreground text-background shadow-sm" : "text-foreground/70 hover:text-foreground"}`}
               >
                 Mensuel
               </button>
               <button
+                type="button"
                 onClick={() => setSelectedBilling("annual")}
                 aria-pressed={selectedBilling === "annual"}
-                className={`min-h-11 px-5 py-2 rounded-lg text-sm font-semibold transition-all flex items-center gap-2 ${selectedBilling === "annual" ? "bg-primary text-primary-foreground shadow-sm" : "text-foreground hover:text-foreground"}`}
+                className={`min-h-11 px-5 py-2 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center gap-2 ${selectedBilling === "annual" ? "bg-foreground text-background shadow-sm" : "text-foreground/70 hover:text-foreground"}`}
               >
                 Annuel
-                <span className={`text-sm font-bold px-1.5 py-0.5 rounded-lg bg-accent/20 ${selectedBilling === "annual" ? "text-accent" : "text-primary"}`}>
+                <span className={`text-xs font-bold px-1.5 py-0.5 rounded-md ${selectedBilling === "annual" ? "bg-turquoise text-nuit" : "bg-turquoise/15 text-turquoise"}`}>
                   {selectedLocation === "france" ? "-20%" : "2 mois offerts"}
                 </span>
               </button>
             </div>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto items-start">
+          <div className="grid gap-5 lg:grid-cols-3 lg:items-stretch">
             {/* Freemium : inscription gratuite, sans paiement */}
-            <div className="bg-card border-2 border-border rounded-sm p-6 md:p-8 shadow-[var(--shadow-medium)] hover-lift transition-all hover:-translate-y-1 flex flex-col h-full">
-              <div className="text-center mb-6">
-                <h3 className="text-2xl mb-2 text-foreground">Freemium</h3>
-                <div className="text-4xl font-bold text-primary mb-1">
-                  Gratuit
-                </div>
-                <p className="text-sm text-foreground mt-1">Sans paiement · Sans engagement</p>
+            <div className="mn-panneau mn-spot flex flex-col p-6 md:p-8 transition-transform duration-300 hover:-translate-y-1" data-r>
+              <h3 className="text-xl font-bold text-foreground mb-4">Freemium</h3>
+              <div className="text-5xl font-bold tracking-tight text-foreground mb-2">
+                Gratuit
               </div>
+              <p className="text-sm text-foreground/60">Sans paiement · Sans engagement</p>
 
-              <div className="bg-muted/50 rounded-sm p-3 mb-6">
-                <p className="text-sm text-foreground text-center">
+              <div className="my-6 rounded-lg border border-border bg-[hsl(var(--mn-ivory)/0.04)] p-3">
+                <p className="text-sm text-foreground/85">
                   Tu découvres le Club et son réseau
                 </p>
               </div>
 
-              <p className="text-sm font-medium text-foreground mb-4">Pour rejoindre le Club sans payer</p>
+              <p className="text-sm font-semibold text-foreground mb-4">Pour rejoindre le Club sans payer</p>
 
               <ul className="space-y-4 mb-6">
                 {freemiumFeatures.map((feature, idx) => (
@@ -471,11 +458,11 @@ const Croissance = () => {
               </ul>
 
               {/* Ce que Premium ajoute : lignes grisées, pour voir la différence d'un coup d'œil. */}
-              <div className="mb-8 flex-grow">
-                <p className="text-sm font-medium text-foreground mb-3">Avec Premium</p>
+              <div className="mb-8 flex-grow border-t border-border pt-5">
+                <p className="text-sm font-semibold text-foreground/70 mb-3">Avec Premium</p>
                 <ul className="space-y-3">
                   {premiumFeatures.slice(1).map((feature) => (
-                    <li key={feature.label} className="flex items-start space-x-3 text-sm text-foreground">
+                    <li key={feature.label} className="flex items-start gap-3 text-sm text-foreground/50">
                       <Lock aria-hidden="true" className="h-4 w-4 flex-shrink-0 mt-0.5" />
                       <span>{feature.label}</span>
                     </li>
@@ -483,37 +470,35 @@ const Croissance = () => {
                 </ul>
               </div>
 
-              <Button variant="outline" className="w-full mt-auto" onClick={() => openOnboarding("freemium")}>
+              <Button variant="verre" size="lg" className="w-full mt-auto" onClick={() => openOnboarding("freemium")}>
                 Rejoindre gratuitement
               </Button>
             </div>
 
             {/* Premium */}
-            <div className="bg-card border-2 border-border rounded-sm p-6 md:p-8 shadow-[var(--shadow-medium)] hover-lift transition-all hover:-translate-y-1 flex flex-col h-full">
-              <div className="text-center mb-6">
-                <h3 className="text-2xl mb-2 text-foreground">Premium</h3>
-                <div className="text-4xl font-bold text-primary mb-1">
-                  {getPrice("communaute")}
-                  <span className="text-lg font-normal text-foreground"> {getPricePeriod()}</span>
-                </div>
-                {getPriceDetail("communaute") && (
-                  <div className="mb-2">
-                    <span className="inline-block bg-accent/15 text-primary text-sm font-bold px-2 py-0.5 rounded-lg mr-2">{getPriceDetail("communaute")!.badge}</span>
-                    <span className="text-sm text-foreground">{getPriceDetail("communaute")!.equiv}</span>
-                    {getPriceDetail("communaute")!.saving && <p className="text-sm text-primary font-medium mt-0.5">{getPriceDetail("communaute")!.saving}</p>}
-                  </div>
-                )}
-                <p className="text-sm text-primary font-semibold">1 micro-mentorat offert dès votre arrivée</p>
-                <p className="text-sm text-foreground mt-1">Pas de frais d'entrée · Sans engagement</p>
+            <div className="mn-panneau mn-spot flex flex-col p-6 md:p-8 transition-transform duration-300 hover:-translate-y-1" data-r>
+              <h3 className="text-xl font-bold text-foreground mb-4">Premium</h3>
+              <div className="text-5xl font-bold tracking-tight text-foreground mb-2">
+                {getPrice("communaute")}
+                <span className="text-lg font-normal text-foreground/60"> {getPricePeriod()}</span>
               </div>
+              {getPriceDetail("communaute") && (
+                <div className="mb-2">
+                  <span className="inline-block bg-turquoise/15 text-turquoise text-sm font-bold px-2 py-0.5 rounded-md mr-2">{getPriceDetail("communaute")!.badge}</span>
+                  <span className="text-sm text-foreground/70">{getPriceDetail("communaute")!.equiv}</span>
+                  {getPriceDetail("communaute")!.saving && <p className="text-sm text-turquoise font-medium mt-0.5">{getPriceDetail("communaute")!.saving}</p>}
+                </div>
+              )}
+              <p className="text-sm text-turquoise font-semibold">1 micro-mentorat offert dès votre arrivée</p>
+              <p className="text-sm text-foreground/60 mt-1">Pas de frais d'entrée · Sans engagement</p>
 
-              <div className="bg-muted/50 rounded-sm p-3 mb-6">
-                <p className="text-sm text-foreground text-center">
+              <div className="my-6 rounded-lg border border-border bg-[hsl(var(--mn-ivory)/0.04)] p-3">
+                <p className="text-sm text-foreground/85">
                   Tu lances ton activité et sors de l'isolement (0-12 mois, pré-revenu)
                 </p>
               </div>
 
-              <p className="text-sm font-medium text-foreground mb-4">L'essentiel pour ne plus entreprendre seul</p>
+              <p className="text-sm font-semibold text-foreground mb-4">L'essentiel pour ne plus entreprendre seul</p>
 
               <ul className="space-y-4 mb-8 flex-grow">
                 {premiumFeatures.map((feature, idx) => (
@@ -521,126 +506,123 @@ const Croissance = () => {
                 ))}
               </ul>
 
-              {/* Contour : une seule offre porte le bouton plein (voir carte Individualisé). */}
-              <Button variant="outline" className="w-full mt-auto" onClick={() => openOnboarding("communaute")}>
+              <Button variant="verre" size="lg" className="w-full mt-auto" onClick={() => openOnboarding("communaute")}>
                 Rejoindre l'équipage
               </Button>
             </div>
 
-            {/* Individualisé - Highlighted */}
-            <div className="text-primary-foreground border-2 border-accent rounded-sm p-6 md:p-8 shadow-[var(--shadow-elegant)] hover:shadow-2xl transition-all hover:-translate-y-2 relative flex flex-col h-full" style={{ background: "linear-gradient(135deg, hsl(var(--mn-nuit)) 0%, hsl(var(--mn-ink)) 100%)" }}>
-              <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
-                <span className="bg-accent text-accent-foreground px-4 py-1 rounded-lg text-sm font-semibold">
-                  Recommandé
-                </span>
-              </div>
-
-              <div className="text-center mb-6">
-                <h3 className="text-2xl mb-2 text-primary-foreground">Individualisé</h3>
-                <div className="text-4xl font-bold mb-1">
+            {/* Individualisé : LA carte recommandée, bordure vivante, texte ivoire sur fond carte */}
+            <div className="relative lg:-my-4" data-r="echelle">
+              <div className="mn-bord-vivant mn-spot relative flex h-full flex-col overflow-hidden rounded-[20px] p-6 md:p-8 text-foreground shadow-[0_30px_80px_-30px_hsl(var(--mn-turquoise)/0.45)]">
+                <div aria-hidden="true" className="pointer-events-none absolute -top-24 left-1/2 h-48 w-[120%] -translate-x-1/2" style={{ background: "radial-gradient(ellipse at 50% 0%, hsl(var(--mn-turquoise) / 0.22) 0%, transparent 70%)" }} />
+                <div className="relative mb-4 flex items-center justify-between gap-3">
+                  <h3 className="text-xl font-bold text-foreground">Individualisé</h3>
+                  <span className="bg-turquoise text-nuit px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide">
+                    Recommandé
+                  </span>
+                </div>
+                <div className="relative text-5xl font-bold tracking-tight text-foreground mb-2">
                   {getPrice("groupe")}
-                  <span className="text-lg font-normal opacity-80"> {getPricePeriod()}</span>
+                  <span className="text-lg font-normal text-foreground/60"> {getPricePeriod()}</span>
                 </div>
                 {getPriceDetail("groupe") && (
-                  <div className="mb-2">
-                    <span className="inline-block bg-primary-foreground/20 text-primary-foreground text-sm font-bold px-2 py-0.5 rounded-lg mr-2">{getPriceDetail("groupe")!.badge}</span>
-                    <span className="text-sm opacity-90">{getPriceDetail("groupe")!.equiv}</span>
-                    {getPriceDetail("groupe")!.saving && <p className="text-sm font-semibold opacity-90 mt-0.5">{getPriceDetail("groupe")!.saving}</p>}
+                  <div className="relative mb-2">
+                    <span className="inline-block bg-turquoise/15 text-turquoise text-sm font-bold px-2 py-0.5 rounded-md mr-2">{getPriceDetail("groupe")!.badge}</span>
+                    <span className="text-sm text-foreground/75">{getPriceDetail("groupe")!.equiv}</span>
+                    {getPriceDetail("groupe")!.saving && <p className="text-sm font-semibold text-turquoise mt-0.5">{getPriceDetail("groupe")!.saving}</p>}
                   </div>
                 )}
-                <p className="text-sm font-semibold opacity-95">Pré-diagnostic offert - valeur 300€</p>
-                <p className="text-sm opacity-90 mt-1">Pas de frais d'entrée · Sans engagement</p>
+                <p className="relative text-sm font-semibold text-turquoise">Pré-diagnostic offert - valeur 300€</p>
+                <p className="relative text-sm text-foreground/60 mt-1">Pas de frais d'entrée · Sans engagement</p>
+
+                <div className="relative my-6 rounded-lg border border-turquoise/25 bg-turquoise/10 p-3">
+                  <p className="text-sm text-foreground/90">
+                    Tu as tes premiers clients et veux accélérer (1K-10K€ MRR)
+                  </p>
+                </div>
+
+                <p className="relative text-sm font-semibold text-foreground mb-4">L'indispensable pour accélérer votre traction</p>
+
+                <ul className="relative space-y-4 mb-8 flex-grow">
+                  {groupeFeatures.map((feature, idx) => (
+                    <FeatureWithTooltipLight key={idx} feature={feature} />
+                  ))}
+                </ul>
+
+                {/* Offre recommandée : SEUL bouton plein turquoise de la page. */}
+                <Button variant="secondary" size="lg" className="relative w-full mt-auto" style={{ boxShadow: "var(--shadow-cta)" }} onClick={() => openOnboarding("groupe")}>
+                  Rejoindre l'équipage
+                  <ArrowRight aria-hidden="true" />
+                </Button>
               </div>
-
-              <div className="bg-primary-foreground/10 backdrop-blur-sm rounded-sm p-3 mb-6">
-                <p className="text-sm text-center opacity-90">
-                  Tu as tes premiers clients et veux accélérer (1K-10K€ MRR)
-                </p>
-              </div>
-
-              <p className="text-sm font-medium mb-4 opacity-95">L'indispensable pour accélérer votre traction</p>
-
-              <ul className="space-y-4 mb-8 flex-grow">
-                {groupeFeatures.map((feature, idx) => (
-                  <FeatureWithTooltipLight key={idx} feature={feature} />
-                ))}
-              </ul>
-
-              {/* Offre recommandée : SEUL bouton plein turquoise de la page. */}
-              <Button variant="secondary" className="w-full mt-auto" onClick={() => openOnboarding("groupe")}>
-                Rejoindre l'équipage
-              </Button>
             </div>
           </div>
 
-          {/* Feature Comparison Table */}
-          <div className="max-w-5xl mx-auto mt-16 overflow-x-auto">
-            <p className="text-center text-sm font-semibold text-foreground mb-6">Comparaison détaillée</p>
-            <table className="w-full text-sm md:text-sm border-collapse">
-              <thead>
-                <tr>
-                  <th className="text-left py-2 px-2 md:py-3 md:px-4 text-foreground font-medium" style={{ width: '40%' }}></th>
-                  <th className="py-2 px-2 md:py-3 md:px-4 text-center font-bold text-foreground">Freemium</th>
-                  <th className="py-2 px-2 md:py-3 md:px-4 text-center font-bold text-foreground">Premium</th>
-                  <th className="py-2 px-2 md:py-3 md:px-4 text-center font-bold text-primary-foreground rounded-t-sm" style={{ background: 'hsl(var(--mn-nuit))' }}>Individualisé</th>
-                </tr>
-              </thead>
-              <tbody>
-                {[
-                  { feature: "Accès Club International", f: true, c: true, g: true },
-                  { feature: "Veille mutualisée mensuelle", f: true, c: true, g: true },
-                  { feature: "Rencontre en ligne", f: true, c: true, g: true },
-                  { feature: "Académie en ligne de l'incubateur +30h", f: false, c: true, g: true },
-                  { feature: "Avantages négociés auprès de nos partenaires", f: false, c: true, g: true },
-                  { feature: "Intégration dans un Cercle", f: false, c: false, g: true },
-                  { feature: "Mises en relation partenaires", f: false, c: false, g: true },
-                  { feature: "Micro-mentorat mensuel", f: false, c: "1×", g: "1×" },
-                ].map(({ feature, f, c, g }, idx) => {
-                  const bg = idx % 2 === 0 ? 'hsl(40 38% 94% / 0.5)' : '#fff';
-                  const Cell = ({ val }: { val: boolean | string }) => (
-                    <td className="py-2 px-2 md:py-3 md:px-4 text-center" style={{ background: val !== false && val !== true ? 'hsl(222 44% 25% / 0.04)' : undefined }}>
-                      {val === true ? <><CheckCircle2 aria-hidden="true" className="h-4 w-4 mx-auto" style={{ color: 'hsl(181 67% 40%)' }} /><span className="sr-only">Inclus</span></> :
-                       val === false ? <><span aria-hidden="true" className="text-muted-foreground/30 font-bold text-lg leading-none">-</span><span className="sr-only">Non inclus</span></> :
-                       <span className="font-semibold text-primary">{val}</span>}
-                    </td>
-                  );
-                  return (
-                    <tr key={feature} style={{ background: bg, borderTop: '1px solid hsl(222 44% 25% / 0.07)' }}>
-                      <td className="py-2 px-2 md:py-3 md:px-4 text-foreground/80 font-medium">{feature}</td>
-                      <Cell val={f} />
-                      <Cell val={c} />
-                      <td className="py-2 px-2 md:py-3 md:px-4 text-center" style={{ background: 'hsl(222 44% 25% / 0.04)' }}>
-                        {g === true ? <><CheckCircle2 aria-hidden="true" className="h-4 w-4 mx-auto" style={{ color: 'hsl(181 67% 40%)' }} /><span className="sr-only">Inclus</span></> :
-                         g === false ? <><span aria-hidden="true" className="text-muted-foreground/30 font-bold text-lg leading-none">-</span><span className="sr-only">Non inclus</span></> :
-                         <span className="font-semibold text-primary">{g}</span>}
+          {/* Tableau comparatif : panneau à filets, colonne recommandée teintée */}
+          <div className="mt-20 md:mt-28" data-r>
+            <p className="text-sm font-semibold text-foreground mb-5">Comparaison détaillée</p>
+            <div className="mn-panneau overflow-x-auto">
+              <table className="w-full text-xs md:text-sm border-collapse">
+                <thead>
+                  <tr className="border-b border-border">
+                    <th scope="col" className="text-left py-4 px-4 md:px-6 text-foreground font-medium w-[34%] md:w-[40%]"><span className="sr-only">Avantage</span></th>
+                    <th scope="col" className="py-4 px-1 md:px-4 text-center font-bold text-foreground">Freemium</th>
+                    <th scope="col" className="py-4 px-1 md:px-4 text-center font-bold text-foreground">Premium</th>
+                    <th scope="col" className="py-4 px-1 md:px-4 text-center font-bold text-turquoise bg-turquoise/10">Individualisé</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {[
+                    { feature: "Accès Club International", f: true, c: true, g: true },
+                    { feature: "Veille mutualisée mensuelle", f: true, c: true, g: true },
+                    { feature: "Rencontre en ligne", f: true, c: true, g: true },
+                    { feature: "Académie en ligne de l'incubateur +30h", f: false, c: true, g: true },
+                    { feature: "Avantages négociés auprès de nos partenaires", f: false, c: true, g: true },
+                    { feature: "Intégration dans un Cercle", f: false, c: false, g: true },
+                    { feature: "Mises en relation partenaires", f: false, c: false, g: true },
+                    { feature: "Micro-mentorat mensuel", f: false, c: "1×", g: "1×" },
+                  ].map(({ feature, f, c, g }) => {
+                    const cellule = (val: boolean | string, accent = false) => (
+                      <td className={`py-3.5 px-1 md:px-4 text-center ${accent ? "bg-turquoise/[0.06]" : ""}`}>
+                        {val === true ? <><CheckCircle2 aria-hidden="true" className="h-4 w-4 mx-auto text-turquoise" /><span className="sr-only">Inclus</span></> :
+                         val === false ? <><span aria-hidden="true" className="text-foreground/25 font-bold text-lg leading-none">-</span><span className="sr-only">Non inclus</span></> :
+                         <span className="font-semibold text-turquoise">{val}</span>}
                       </td>
-                    </tr>
-                  );
-                })}
-                <tr style={{ borderTop: '2px solid hsl(222 44% 25% / 0.12)' }}>
-                  <td className="py-3 px-2 md:py-4 md:px-4 font-bold text-foreground">
-                    Prix mensuel · {selectedLocation === "france" ? "France" : "Rép. du Congo"}
-                  </td>
-                  <td className="py-3 px-2 md:py-4 md:px-4 text-center font-bold text-primary">
-                    Gratuit
-                  </td>
-                  <td className="py-3 px-2 md:py-4 md:px-4 text-center font-bold text-primary">
-                    {selectedLocation === "france" ? "30€" : "10 000 XOF"}
-                  </td>
-                  <td className="py-3 px-2 md:py-4 md:px-4 text-center font-bold text-primary-foreground rounded-b-sm" style={{ background: 'hsl(var(--mn-nuit))' }}>
-                    {selectedLocation === "france" ? "90€" : "30 000 XOF"}
-                  </td>
-                </tr>
-              </tbody>
-            </table>
+                    );
+                    return (
+                      <tr key={feature} className="border-b border-border transition-colors hover:bg-[hsl(var(--mn-ivory)/0.03)]">
+                        <th scope="row" className="py-3.5 pl-3 pr-1 md:px-6 text-left text-foreground/85 font-medium">{feature}</th>
+                        {cellule(f)}
+                        {cellule(c)}
+                        {cellule(g, true)}
+                      </tr>
+                    );
+                  })}
+                  <tr>
+                    <th scope="row" className="py-5 pl-3 pr-1 md:px-6 text-left font-bold text-foreground">
+                      Prix mensuel · {selectedLocation === "france" ? "France" : "Rép. du Congo"}
+                    </th>
+                    <td className="py-5 px-1 md:px-4 text-center font-bold text-foreground">
+                      Gratuit
+                    </td>
+                    <td className="py-5 px-1 md:px-4 text-center font-bold text-foreground">
+                      {selectedLocation === "france" ? "30€" : "10 000 XOF"}
+                    </td>
+                    <td className="py-5 px-1 md:px-4 text-center font-bold text-turquoise bg-turquoise/10">
+                      {selectedLocation === "france" ? "90€" : "30 000 XOF"}
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
 
-          <div className="text-center mt-12">
-            <p className="text-muted-foreground mb-4">Pas sûr de quelle offre choisir ?</p>
-            <Button asChild variant="outline" size="lg">
+          <div className="mt-12 flex flex-col items-start gap-4 rounded-[20px] border border-border bg-[hsl(var(--mn-ivory)/0.03)] p-6 md:flex-row md:items-center md:justify-between md:p-8" data-r>
+            <p className="text-lg font-semibold text-foreground">Pas sûr de quelle offre choisir ?</p>
+            <Button asChild variant="verre" size="lg" className="w-full md:w-auto">
               <Link to="/contact">
                 Parler à Mare Nostrum
-                <ArrowRight className="ml-2 h-4 w-4" />
+                <ArrowRight aria-hidden="true" />
               </Link>
             </Button>
           </div>
@@ -660,49 +642,55 @@ const Croissance = () => {
           initialEmail={restoredCheckout?.email}
         />
       )}
-      {/* Section 4 : Témoignages */}
-      <section className="py-16 md:py-24 bg-secondary/30" aria-label="Témoignages de membres du Club Entrepreneur">
-        <div className="container mx-auto px-4">
-          <h2 className="text-center mb-12 text-foreground">
+      {/* Section 4 : Témoignages, mur décalé */}
+      <section className="mn-section !pt-0" aria-label="Témoignages de membres du Club Entrepreneur">
+        <div className="mn-cadre">
+          <h2 className="mn-titre-section text-foreground max-w-3xl mb-12 md:mb-16" data-r>
             Ce que disent nos membres entrepreneurs
           </h2>
-          <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-            <TestimonialCard
-              text="J'ai trouvé mon premier client grâce à une mise en relation au Club. 30€ pour un contrat à 2000€, le calcul est vite fait."
-              author="Adam"
-              role="Membre du Club Mare Nostrum"
-            />
-            <TestimonialCard
-              text="Je ne perds plus 3 heures sur LinkedIn pour faire ma veille. Tout arrive trié dans ma messagerie du Club."
-              author="Aristide"
-              role="Membre du Club Mare Nostrum"
-            />
-            <TestimonialCard
-              text="La session d'accompagnement m'a obligé à poser un plan d'action clair. En 2 mois, j'ai réussi à lancer ma campagne de tests et à trouver mes premiers beta-testeurs."
-              author="Annabel"
-              role="Membre du Club Mare Nostrum"
-            />
+          <div className="grid gap-4 lg:grid-cols-3 lg:items-start">
+            <div data-r>
+              <TestimonialCard
+                text="J'ai trouvé mon premier client grâce à une mise en relation au Club. 30€ pour un contrat à 2000€, le calcul est vite fait."
+                author="Adam"
+                role="Membre du Club Mare Nostrum"
+              />
+            </div>
+            <div className="lg:mt-16" data-r>
+              <TestimonialCard
+                text="Je ne perds plus 3 heures sur LinkedIn pour faire ma veille. Tout arrive trié dans ma messagerie du Club."
+                author="Aristide"
+                role="Membre du Club Mare Nostrum"
+              />
+            </div>
+            <div className="lg:mt-32" data-r>
+              <TestimonialCard
+                text="La session d'accompagnement m'a obligé à poser un plan d'action clair. En 2 mois, j'ai réussi à lancer ma campagne de tests et à trouver mes premiers beta-testeurs."
+                author="Annabel"
+                role="Membre du Club Mare Nostrum"
+              />
+            </div>
           </div>
         </div>
       </section>
-      {/* Photos Ateliers Section */}
-      <section className="py-16 md:py-24 bg-background" aria-label="Photos des ateliers et sessions d'accompagnement">
-        <div className="container mx-auto px-4">
-          <h2 className="text-center mb-4 text-foreground">
-            Nos ateliers d'accompagnement entrepreneur en action
-          </h2>
-          <p className="text-center text-muted-foreground mb-12 max-w-3xl mx-auto">
-            Sessions de travail collaboratives avec les entrepreneurs à Toulouse et en Afrique francophone
-          </p>
 
-          <div className="grid gap-8 max-w-3xl mx-auto">
-            <div className="group relative overflow-hidden rounded-sm shadow-[var(--shadow-medium)] hover:shadow-2xl transition-all">
-              <img src={atelierRose} alt="Atelier d'accompagnement entrepreneur Mare Nostrum à Toulouse avec experts et participants" loading="lazy" width="600" height="400" className="w-full h-[220px] md:h-[400px] object-cover group-hover:scale-105 transition-transform duration-300" />
-              <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/60 to-transparent flex items-end">
-                <div className="p-6 text-primary-foreground">
-                  <h3 className="text-xl mb-2">Ateliers thématiques</h3>
-                  <p className="text-sm">Workshops et masterclasses avec nos experts</p>
-                </div>
+      {/* Photos Ateliers : texte collant à gauche, photo qui s'ouvre à droite */}
+      <section className="mn-section border-t border-border" aria-label="Photos des ateliers et sessions d'accompagnement">
+        <div className="mn-cadre grid items-center gap-10 lg:grid-cols-[5fr_7fr] lg:gap-20">
+          <div>
+            <h2 className="mn-titre-section text-foreground mb-6" data-r>
+              Nos ateliers d'accompagnement entrepreneur en action
+            </h2>
+            <p className="mn-chapo" data-r>
+              Sessions de travail collaboratives avec les entrepreneurs à Toulouse et en Afrique francophone
+            </p>
+          </div>
+          <div className="group relative overflow-hidden rounded-[18px] border border-border" data-r="masque">
+            <img src={atelierRose} alt="Atelier d'accompagnement entrepreneur Mare Nostrum à Toulouse avec experts et participants" loading="lazy" width="600" height="400" className="w-full h-[280px] md:h-[460px] object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105 motion-reduce:transition-none" />
+            <div className="absolute inset-0 flex items-end" style={{ background: "linear-gradient(180deg, transparent 40%, hsl(var(--mn-ink) / 0.92) 100%)" }}>
+              <div className="p-6 md:p-8 text-foreground">
+                <h3 className="text-xl md:text-2xl font-bold mb-1">Ateliers thématiques</h3>
+                <p className="text-sm text-foreground/80">Workshops et masterclasses avec nos experts</p>
               </div>
             </div>
           </div>
@@ -711,37 +699,42 @@ const Croissance = () => {
 
       <FAQSection title="FAQ : Réponses à vos objections les plus courantes" faqs={croissanceFaqs} />
 
-      {/* CTA Section */}
-      <DarkSection halo="right">
-        <div className="container mx-auto px-4 text-center">
-          <h2 className="font-editorial italic mb-6 text-primary-foreground">
+      {/* Appel final : faisceaux et halo */}
+      <section className="relative overflow-hidden mn-section text-center">
+        <div className="mn-fond-heros" aria-hidden="true">
+          <span className="mn-faisceau" style={{ left: "20%" }} />
+          <span className="mn-faisceau" style={{ left: "60%" }} />
+        </div>
+        <div className="mn-cadre relative z-10">
+          <h2 className="mn-titre-heros text-foreground mx-auto max-w-4xl mb-6 md:mb-8 break-words" data-r>
             Prêt à accélérer votre entreprise avec un accompagnement sur mesure ?
           </h2>
-          <p className="text-xl text-primary-foreground/90 mb-8 max-w-2xl mx-auto">
+          <p className="mn-chapo mx-auto mb-10" data-r>
             Clarifie ta vision, structure ta stratégie et accélère ta croissance avec le Club Entrepreneur Mare Nostrum à Toulouse
           </p>
           {/* Le bouton d'adhésion ramène aux offres : c'est ici que l'objection vient
               de tomber (FAQ juste au-dessus), et c'était jusqu'ici une impasse -
               les deux boutons menaient au formulaire de contact. */}
-          <div className="mn-cta-row mn-cta-row--center">
+          <div className="mn-cta-row mn-cta-row--center" data-r>
             <Button
               size="lg"
               variant="secondary"
               className="w-full sm:w-auto"
+              style={{ boxShadow: "var(--shadow-cta)" }}
               onClick={() => document.getElementById("offres")?.scrollIntoView({ behavior: "smooth", block: "start" })}
             >
-              <MessageSquare className="mr-2 h-5 w-5" />
+              <MessageSquare aria-hidden="true" />
               Essayer 30 jours gratuits
             </Button>
-            <Button asChild size="lg" variant="outline" className="w-full sm:w-auto bg-primary-foreground/10 border-primary-foreground text-primary-foreground hover:bg-primary-foreground hover:text-primary">
+            <Button asChild size="lg" variant="verre" className="w-full sm:w-auto">
               <Link to="/contact">
-                <Calendar className="mr-2 h-5 w-5" />
+                <Calendar aria-hidden="true" />
                 Réserver une session découverte
               </Link>
             </Button>
           </div>
         </div>
-      </DarkSection>
+      </section>
 
       </main>
       <Footer />

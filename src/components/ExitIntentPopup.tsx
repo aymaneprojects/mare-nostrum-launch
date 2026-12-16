@@ -106,11 +106,11 @@ export default function ExitIntentPopup() {
       role="dialog"
       aria-modal="true"
       aria-labelledby="ep-title"
-      className="fixed inset-0 z-50 flex overflow-y-auto p-4 bg-ink/60 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex overflow-y-auto p-4 bg-ink/70 backdrop-blur-md"
       onClick={handleClose}
     >
       <div
-        className="w-full max-w-md m-auto bg-background rounded-2xl shadow-[var(--shadow-lift)] overflow-hidden animate-in zoom-in-95 fade-in duration-300"
+        className="w-full max-w-md m-auto bg-background/90 backdrop-blur-2xl border border-foreground/15 rounded-2xl shadow-[0_32px_100px_-20px_hsl(var(--mn-ink))] overflow-hidden animate-in zoom-in-95 fade-in duration-300"
         onClick={e => e.stopPropagation()}
       >
         {/* ── Header ── */}
@@ -133,7 +133,7 @@ export default function ExitIntentPopup() {
             </span>
           </div>
 
-          <h2 id="ep-title" className="font-editorial italic text-3xl text-primary-foreground leading-tight mb-2">
+          <h2 id="ep-title" className="font-semibold tracking-tight text-3xl text-primary-foreground leading-tight mb-2">
             Attendez !<br />
             <span className="text-turquoise">–50%</span> le premier mois
           </h2>
@@ -161,7 +161,7 @@ export default function ExitIntentPopup() {
                 <div className="space-y-1">
                   <Label htmlFor="ep-prenom" className="text-sm text-muted-foreground">Prénom *</Label>
                   <div className="relative">
-                    <User className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground/40 pointer-events-none" />
+                    <User className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground pointer-events-none" />
                     <Input
                       id="ep-prenom"
                       placeholder="Prénom"
@@ -177,7 +177,7 @@ export default function ExitIntentPopup() {
                 <div className="space-y-1">
                   <Label htmlFor="ep-phone" className="text-sm text-muted-foreground">Téléphone</Label>
                   <div className="relative">
-                    <Phone className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground/40 pointer-events-none" />
+                    <Phone className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground pointer-events-none" />
                     <Input
                       id="ep-phone"
                       type="tel"
@@ -194,7 +194,7 @@ export default function ExitIntentPopup() {
               <div className="space-y-1">
                 <Label htmlFor="ep-email" className="text-sm text-muted-foreground">Email *</Label>
                 <div className="relative">
-                  <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground/40 pointer-events-none" />
+                  <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground pointer-events-none" />
                   <Input
                     id="ep-email"
                     type="email"
@@ -210,7 +210,7 @@ export default function ExitIntentPopup() {
               <div className="space-y-1">
                 <Label htmlFor="ep-zone" className="text-sm text-muted-foreground">Zone *</Label>
                 <div className="relative">
-                  <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground/40 z-10 pointer-events-none" />
+                  <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground z-10 pointer-events-none" />
                   <Select onValueChange={setZone} value={zone}>
                     <SelectTrigger id="ep-zone" className="pl-8 h-11 text-sm">
                       <SelectValue placeholder="Où es-tu basé ?" />
@@ -226,12 +226,12 @@ export default function ExitIntentPopup() {
 
               {error && <p className="text-sm text-destructive">{error}</p>}
 
-              <label className="flex items-start gap-2.5 cursor-pointer group">
+              <label className="flex min-h-11 items-start gap-3 cursor-pointer group">
                 <input
                   type="checkbox"
                   checked={rgpd}
                   onChange={e => setRgpd(e.target.checked)}
-                  className="mt-0.5 h-4 w-4 shrink-0 rounded border border-border accent-[hsl(var(--mn-turquoise))] cursor-pointer"
+                  className="mt-0.5 h-5 w-5 shrink-0 rounded border border-border accent-[hsl(var(--mn-turquoise))] cursor-pointer"
                   required
                 />
                 <span className="text-sm text-muted-foreground leading-relaxed group-hover:text-foreground transition-colors">

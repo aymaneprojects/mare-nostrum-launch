@@ -128,75 +128,57 @@ const DiagnosticGratuit = () => {
         subtitle="30 minutes pour identifier les meilleures opportunités pour votre établissement"
       />
 
-      {/* Benefits + Form Section */}
-      <section className="py-16 md:py-24 bg-background">
-        <div className="container mx-auto px-4">
-          <div className="grid lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
+      {/* Avantages à gauche (collant), formulaire dans un panneau à bordure vivante à droite */}
+      <section className="mn-section pt-6 md:pt-6">
+        <div className="mn-cadre">
+          <div className="grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16">
             {/* Benefits */}
-            <div>
-              <h2 className="font-editorial italic text-foreground mb-8">
+            <div className="lg:sticky lg:top-32 lg:self-start">
+              <h2 className="mn-titre-section text-foreground mb-10" data-r>
                 Ce que vous obtiendrez
               </h2>
-              
-              <div className="space-y-6">
-                <div className="flex items-start gap-4">
-                  <div className="bg-accent/10 w-12 h-12 rounded-sm flex items-center justify-center flex-shrink-0">
-                    <Target className="h-6 w-6 text-accent" />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-foreground mb-2">Analyse de votre situation</h3>
-                    <p className="text-muted-foreground">
-                      Nous évaluons vos dispositifs actuels, vos objectifs et vos contraintes pour comprendre votre contexte.
-                    </p>
-                  </div>
-                </div>
 
-                <div className="flex items-start gap-4">
-                  <div className="bg-primary/10 w-12 h-12 rounded-sm flex items-center justify-center flex-shrink-0">
-                    <Users className="h-6 w-6 text-primary" />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-foreground mb-2">Recommandations personnalisées</h3>
-                    <p className="text-muted-foreground">
-                      Des propositions concrètes adaptées à votre établissement, votre budget et votre calendrier.
-                    </p>
-                  </div>
-                </div>
+              <ol className="relative space-y-8 border-l border-border pl-8">
+                {[
+                  { Icon: Target, titre: "Analyse de votre situation", texte: "Nous évaluons vos dispositifs actuels, vos objectifs et vos contraintes pour comprendre votre contexte." },
+                  { Icon: Users, titre: "Recommandations personnalisées", texte: "Des propositions concrètes adaptées à votre établissement, votre budget et votre calendrier." },
+                  { Icon: Clock, titre: "Plan d'action clair", texte: "Un compte-rendu avec les prochaines étapes pour lancer ou renforcer votre programme entrepreneurial." },
+                ].map(({ Icon, titre, texte }) => (
+                  <li key={titre} className="group relative" data-r>
+                    <span className="absolute -left-[3.25rem] top-0 flex h-10 w-10 items-center justify-center rounded-xl bg-background text-turquoise ring-1 ring-turquoise/30 transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none">
+                      <Icon className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                    <h3 className="font-bold text-lg tracking-tight text-foreground mb-2">{titre}</h3>
+                    <p className="text-muted-foreground">{texte}</p>
+                  </li>
+                ))}
+              </ol>
 
-                <div className="flex items-start gap-4">
-                  <div className="bg-accent/10 w-12 h-12 rounded-sm flex items-center justify-center flex-shrink-0">
-                    <Clock className="h-6 w-6 text-accent" />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-foreground mb-2">Plan d'action clair</h3>
-                    <p className="text-muted-foreground">
-                      Un compte-rendu avec les prochaines étapes pour lancer ou renforcer votre programme entrepreneurial.
-                    </p>
-                  </div>
+              <div className="mn-grille-filets mt-10 grid-cols-2" data-r>
+                <div className="p-5">
+                  <p className="text-sm text-muted-foreground mb-2">Durée</p>
+                  <p className="text-xl font-bold text-foreground">30 minutes</p>
                 </div>
-              </div>
-
-              <div className="mt-8 p-6 bg-secondary/50 rounded-sm">
-                <p className="text-sm text-muted-foreground mb-2">Durée</p>
-                <p className="text-xl font-bold text-foreground mb-4">30 minutes</p>
-                <p className="text-sm text-muted-foreground mb-2">Format</p>
-                <p className="text-foreground">Visioconférence ou téléphone</p>
+                <div className="p-5">
+                  <p className="text-sm text-muted-foreground mb-2">Format</p>
+                  <p className="text-foreground">Visioconférence ou téléphone</p>
+                </div>
               </div>
 
               <div className="mt-6">
-                <Link 
-                  to="/ecoles/transformation-entrepreneuriale" 
-                  className="text-primary hover:text-primary/80 font-medium inline-flex items-center"
+                <Link
+                  to="/ecoles/transformation-entrepreneuriale"
+                  className="group inline-flex min-h-11 items-center font-medium text-foreground transition-colors hover:text-turquoise"
                 >
-                  <ArrowRight className="h-4 w-4 mr-2 rotate-180" />
+                  <ArrowRight className="h-4 w-4 mr-2 rotate-180 transition-transform group-hover:-translate-x-1" />
                   Retour aux programmes écoles
                 </Link>
               </div>
             </div>
 
             {/* Form */}
-            <div className="bg-card border border-border rounded-sm p-8">
-              <h2 className="text-xl font-bold text-foreground mb-6">
+            <div className="mn-bord-vivant rounded-[20px] p-6 md:p-10" data-r>
+              <h2 className="text-2xl font-bold tracking-tight text-foreground mb-8">
                 Demander mon diagnostic gratuit
               </h2>
               

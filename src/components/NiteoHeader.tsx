@@ -7,22 +7,22 @@ const CTA_URL = "https://airtable.com/appZ8ykNuUOv89ou0/shrxZTmKppjTEHTjE";
 
 export default function NiteoHeader() {
   return (
-    <div className="fixed top-0 left-0 right-0 z-50 bg-primary/90 backdrop-blur-xl border-b border-primary-foreground/5 shadow-[var(--shadow-medium)]">
+    <div className="fixed top-0 left-0 right-0 z-50 bg-[hsl(var(--mn-ink)/0.72)] backdrop-blur-xl border-b border-border">
       <div className="container mx-auto px-4 h-16 flex items-center justify-between">
         <Link to="/">
-          <img src={logoNiteo} alt="Niteo" className="h-14" />
+          <img src={logoNiteo} alt="Niteo" className="h-10 sm:h-14" />
         </Link>
-        <div className="absolute left-1/2 -translate-x-1/2 flex items-center gap-3">
-          <span className="text-primary-foreground/90 text-sm font-semibold tracking-[0.3em]">Toulouse</span>
-          <span className="text-primary-foreground/40">|</span>
-          <span className="text-accent text-sm font-semibold hidden sm:inline">4ème édition · Coming Soon</span>
+        <div className="flex items-center gap-3 sm:absolute sm:left-1/2 sm:-translate-x-1/2">
+          <span className="text-foreground/90 text-xs sm:text-sm font-semibold tracking-[0.18em] sm:tracking-[0.3em]">Toulouse</span>
+          <span className="hidden sm:inline text-foreground/40">|</span>
+          <span className="text-turquoise text-sm font-semibold hidden sm:inline">4ème édition · Coming Soon</span>
         </div>
-        <Link to="/reservation">
-          <Button size="sm" variant="secondary" className="shadow-[var(--shadow-medium)] hover:shadow-[var(--shadow-medium)] transition-shadow">
+        <Button asChild size="sm" variant="secondary">
+          <Link to="/reservation">
             Réserver ma place
-            <ArrowRight className="ml-1 h-4 w-4" />
-          </Button>
-        </Link>
+            <ArrowRight aria-hidden="true" />
+          </Link>
+        </Button>
       </div>
     </div>
   );

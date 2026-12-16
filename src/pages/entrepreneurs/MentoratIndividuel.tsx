@@ -12,7 +12,6 @@ import FAQSection from "@/components/FAQSection";
 import alexisJanicot from "@/assets/team/alexis-janicot.png";
 import alainJanicot from "@/assets/team/alain-janicot.png";
 import khalidEzzemani from "@/assets/team/khalid-ezzemani.png";
-import DarkSection from "@/components/DarkSection";
 
 const mentors = [
   {
@@ -102,140 +101,78 @@ const MentoratIndividuel = () => {
         }
       />
 
-      {/* Comment ça fonctionne */}
-      <section className="py-16 md:py-24 bg-background">
-        <div className="container mx-auto px-4">
-          <h2 className="font-editorial italic text-center mb-12 text-foreground">
+      {/* Comment ça fonctionne : quatre étapes reliées par un filet */}
+      <section className="mn-section pt-8 md:pt-12">
+        <div className="mn-cadre">
+          <h2 className="mn-titre-section text-foreground max-w-3xl mb-12 md:mb-16" data-r>
             Comment ça fonctionne
           </h2>
-          
-          <div className="grid md:grid-cols-4 gap-8 max-w-5xl mx-auto">
-            <div className="text-center">
-              <div className="bg-primary/10 w-14 h-14 shape-hex flex items-center justify-center mx-auto mb-4">
-                <span className="text-2xl font-bold text-primary">1</span>
-              </div>
-              <h3 className="font-semibold text-foreground mb-2">Premier contact</h3>
-              <p className="text-sm text-muted-foreground">
-                Échangez avec notre équipe pour définir vos besoins et objectifs
-              </p>
-            </div>
-            <div className="text-center">
-              <div className="bg-primary/10 w-14 h-14 shape-hex flex items-center justify-center mx-auto mb-4">
-                <span className="text-2xl font-bold text-primary">2</span>
-              </div>
-              <h3 className="font-semibold text-foreground mb-2">Matching mentor</h3>
-              <p className="text-sm text-muted-foreground">
-                Nous vous proposons le mentor le plus adapté à votre projet
-              </p>
-            </div>
-            <div className="text-center">
-              <div className="bg-primary/10 w-14 h-14 shape-hex flex items-center justify-center mx-auto mb-4">
-                <span className="text-2xl font-bold text-primary">3</span>
-              </div>
-              <h3 className="font-semibold text-foreground mb-2">Séances régulières</h3>
-              <p className="text-sm text-muted-foreground">
-                Des rendez-vous de 1h en visio selon votre rythme
-              </p>
-            </div>
-            <div className="text-center">
-              <div className="bg-primary/10 w-14 h-14 shape-hex flex items-center justify-center mx-auto mb-4">
-                <span className="text-2xl font-bold text-primary">4</span>
-              </div>
-              <h3 className="font-semibold text-foreground mb-2">Suivi continu</h3>
-              <p className="text-sm text-muted-foreground">
-                Accompagnement entre les séances et accès à nos ressources
-              </p>
-            </div>
-          </div>
+
+          <ol className="mn-grille-filets md:grid-cols-4">
+            {[
+              { titre: "Premier contact", texte: "Échangez avec notre équipe pour définir vos besoins et objectifs" },
+              { titre: "Matching mentor", texte: "Nous vous proposons le mentor le plus adapté à votre projet" },
+              { titre: "Séances régulières", texte: "Des rendez-vous de 1h en visio selon votre rythme" },
+              { titre: "Suivi continu", texte: "Accompagnement entre les séances et accès à nos ressources" },
+            ].map(({ titre, texte }, i) => (
+              <li key={titre} className="group p-6 md:p-8 transition-colors hover:bg-foreground/[0.03]" data-r>
+                <span className="mn-chiffre mb-6 block !text-[clamp(44px,30px+2vw,64px)] transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none">{i + 1}</span>
+                <h3 className="font-bold text-lg tracking-tight text-foreground mb-2">{titre}</h3>
+                <p className="text-sm text-muted-foreground">{texte}</p>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
-      {/* Bénéfices */}
-      <section className="py-16 md:py-24 bg-secondary/30">
-        <div className="container mx-auto px-4">
-          <h2 className="font-editorial italic text-center mb-12 text-foreground">
+      {/* Bénéfices : titre collant à gauche, liste en deux colonnes à droite */}
+      <section className="mn-section border-y border-border bg-foreground/[0.02]">
+        <div className="mn-cadre grid gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-16">
+          <h2 className="mn-titre-section text-foreground lg:sticky lg:top-32 lg:self-start" data-r>
             Ce que vous apporte le mentorat
           </h2>
-          
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-5xl mx-auto">
-            <div className="mn-card p-6">
-              <div className="bg-accent/10 w-12 h-12 rounded-sm flex items-center justify-center mb-4">
-                <Target className="h-6 w-6 text-accent" />
+
+          <div className="grid gap-4 sm:grid-cols-2">
+            {[
+              { Icon: Target, titre: "Clarté stratégique", texte: "Prenez du recul sur votre projet et clarifiez votre vision et vos priorités" },
+              { Icon: MessageSquare, titre: "Retour d'expérience", texte: "Bénéficiez de l'expérience d'entrepreneurs qui sont passés par les mêmes étapes" },
+              { Icon: Users, titre: "Réseau qualifié", texte: "Accédez à notre réseau de partenaires, investisseurs et experts" },
+              { Icon: Calendar, titre: "Flexibilité totale", texte: "Des séances adaptées à votre emploi du temps, en présentiel ou à distance" },
+              { Icon: Clock, titre: "Gain de temps", texte: "Évitez les erreurs classiques et accélérez votre progression" },
+              { Icon: CheckCircle2, titre: "Responsabilisation", texte: "Un cadre régulier qui vous pousse à avancer et à tenir vos engagements" },
+            ].map(({ Icon, titre, texte }) => (
+              <div key={titre} className="mn-bento mn-spot group p-6" data-r>
+                <span className="mb-5 flex h-11 w-11 items-center justify-center rounded-xl bg-turquoise/10 text-turquoise ring-1 ring-turquoise/25 transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none">
+                  <Icon className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <h3 className="font-bold text-lg tracking-tight text-foreground mb-2">{titre}</h3>
+                <p className="text-muted-foreground text-sm">{texte}</p>
               </div>
-              <h3 className="font-semibold text-foreground mb-2">Clarté stratégique</h3>
-              <p className="text-muted-foreground text-sm">
-                Prenez du recul sur votre projet et clarifiez votre vision et vos priorités
-              </p>
-            </div>
-            <div className="mn-card p-6">
-              <div className="bg-primary/10 w-12 h-12 rounded-sm flex items-center justify-center mb-4">
-                <MessageSquare className="h-6 w-6 text-primary" />
-              </div>
-              <h3 className="font-semibold text-foreground mb-2">Retour d'expérience</h3>
-              <p className="text-muted-foreground text-sm">
-                Bénéficiez de l'expérience d'entrepreneurs qui sont passés par les mêmes étapes
-              </p>
-            </div>
-            <div className="mn-card p-6">
-              <div className="bg-accent/10 w-12 h-12 rounded-sm flex items-center justify-center mb-4">
-                <Users className="h-6 w-6 text-accent" />
-              </div>
-              <h3 className="font-semibold text-foreground mb-2">Réseau qualifié</h3>
-              <p className="text-muted-foreground text-sm">
-                Accédez à notre réseau de partenaires, investisseurs et experts
-              </p>
-            </div>
-            <div className="mn-card p-6">
-              <div className="bg-primary/10 w-12 h-12 rounded-sm flex items-center justify-center mb-4">
-                <Calendar className="h-6 w-6 text-primary" />
-              </div>
-              <h3 className="font-semibold text-foreground mb-2">Flexibilité totale</h3>
-              <p className="text-muted-foreground text-sm">
-                Des séances adaptées à votre emploi du temps, en présentiel ou à distance
-              </p>
-            </div>
-            <div className="mn-card p-6">
-              <div className="bg-accent/10 w-12 h-12 rounded-sm flex items-center justify-center mb-4">
-                <Clock className="h-6 w-6 text-accent" />
-              </div>
-              <h3 className="font-semibold text-foreground mb-2">Gain de temps</h3>
-              <p className="text-muted-foreground text-sm">
-                Évitez les erreurs classiques et accélérez votre progression
-              </p>
-            </div>
-            <div className="mn-card p-6">
-              <div className="bg-primary/10 w-12 h-12 rounded-sm flex items-center justify-center mb-4">
-                <CheckCircle2 className="h-6 w-6 text-primary" />
-              </div>
-              <h3 className="font-semibold text-foreground mb-2">Responsabilisation</h3>
-              <p className="text-muted-foreground text-sm">
-                Un cadre régulier qui vous pousse à avancer et à tenir vos engagements
-              </p>
-            </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Nos Mentors */}
-      <section className="py-16 md:py-24 bg-background">
-        <div className="container mx-auto px-4">
-          <h2 className="font-editorial italic text-center mb-4 text-foreground">
+      {/* Nos mentors : portraits en grille bento */}
+      <section className="mn-section">
+        <div className="mn-cadre">
+          <h2 className="mn-titre-section text-foreground max-w-3xl mb-5" data-r>
             Nos mentors
           </h2>
-          <p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto">
+          <p className="mn-chapo mb-12 md:mb-16" data-r>
             Des entrepreneurs expérimentés qui partagent leur expertise et leur réseau
           </p>
-          
-          <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+
+          <div className="grid gap-4 md:grid-cols-3 md:gap-6">
             {mentors.map((mentor, index) => (
-              <div key={index} className="mn-card p-6 text-center">
+              <div key={index} className="mn-bento mn-spot group p-6" data-r>
                 <img loading="lazy" decoding="async" width={96} height={96}
                   src={mentor.image}
                   alt={mentor.name}
-                  className="w-24 h-24 rounded-full mx-auto mb-4 object-cover"
+                  className="w-24 h-24 rounded-full mb-5 object-cover ring-1 ring-turquoise/30 transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none"
                 />
-                <h3 className="font-semibold text-foreground text-lg">{mentor.name}</h3>
-                <p className="text-accent font-medium text-sm mb-3">{mentor.role}</p>
+                <h3 className="font-bold text-foreground text-xl tracking-tight">{mentor.name}</h3>
+                <p className="text-turquoise font-medium text-sm mb-3">{mentor.role}</p>
                 <p className="text-muted-foreground text-sm">{mentor.expertise}</p>
               </div>
             ))}
@@ -243,39 +180,42 @@ const MentoratIndividuel = () => {
         </div>
       </section>
 
-      {/* CTA */}
-      <DarkSection>
-        <div className="container mx-auto px-4 text-center">
-          <h2 className="font-editorial italic text-primary-foreground mb-6">
-            Prêt à être accompagné ?
-          </h2>
-          <p className="text-lg text-primary-foreground/90 mb-8 max-w-2xl mx-auto">
-            Réservez un premier échange gratuit pour discuter de vos besoins et découvrir comment le mentorat peut vous aider.
-          </p>
-          <div className="mn-cta-row mn-cta-row--center">
-            <Button asChild size="lg" variant="secondary">
-              <Link to="/contact">
-                Réserver un échange gratuit
-                <ArrowRight className="ml-2 h-5 w-5" />
-              </Link>
-            </Button>
-            <Button asChild size="lg" variant="outline" className="border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10">
-              <Link to="/entrepreneurs/test-maturite-projet">
-                Faire le test de maturité
-              </Link>
-            </Button>
+      {/* Appel */}
+      <section className="mn-section relative overflow-hidden pt-0">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(ellipse at 50% 100%, hsl(var(--mn-turquoise) / 0.16), transparent 60%)" }} />
+        <div className="mn-cadre relative">
+          <div className="mn-bord-vivant mn-spot rounded-[24px] px-6 py-14 md:px-16 md:py-20" data-r>
+            <h2 className="mn-titre-section text-foreground max-w-3xl mb-6">
+              Prêt à être accompagné ?
+            </h2>
+            <p className="mn-chapo mb-10">
+              Réservez un premier échange gratuit pour discuter de vos besoins et découvrir comment le mentorat peut vous aider.
+            </p>
+            <div className="mn-cta-row">
+              <Button asChild size="lg" variant="secondary">
+                <Link to="/contact">
+                  Réserver un échange gratuit
+                  <ArrowRight className="ml-2 h-5 w-5" />
+                </Link>
+              </Button>
+              <Button asChild size="lg" variant="verre">
+                <Link to="/entrepreneurs/test-maturite-projet">
+                  Faire le test de maturité
+                </Link>
+              </Button>
+            </div>
           </div>
         </div>
-      </DarkSection>
+      </section>
 
       {/* Lien retour silo */}
-      <section className="py-8 bg-background">
-        <div className="container mx-auto px-4 text-center">
-          <Link 
+      <section className="pb-4">
+        <div className="mn-cadre">
+          <Link
             to="/entrepreneurs/accompagnement-francophonie-afrique"
-            className="text-primary hover:text-primary/80 font-medium inline-flex items-center"
+            className="group inline-flex min-h-11 items-center font-medium text-foreground transition-colors hover:text-turquoise"
           >
-            <ArrowRight className="h-4 w-4 mr-2 rotate-180" />
+            <ArrowRight className="h-4 w-4 mr-2 rotate-180 transition-transform group-hover:-translate-x-1" />
             Découvrir tous nos programmes d'accompagnement
           </Link>
         </div>

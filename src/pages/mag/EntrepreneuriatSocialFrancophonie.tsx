@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, Calendar, User, Clock, Globe, TrendingUp, Users, Lightbulb, Target } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import PageHero from "@/components/PageHero";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -54,7 +55,7 @@ const EntrepreneuriatSocialFrancophonie = () => {
         eyebrow="Thought Leadership"
         title="L'Entrepreneuriat Social en Francophonie : Vision, Tendances et Perspectives 2025"
         meta={
-          <div className="flex flex-wrap items-center gap-6 text-primary-foreground/80">
+          <div className="flex flex-wrap items-center gap-6 text-foreground/75">
                         <div className="flex items-center gap-2">
                           <User className="h-4 w-4" />
                           <span>Mare Nostrum</span>
@@ -73,10 +74,10 @@ const EntrepreneuriatSocialFrancophonie = () => {
       />
 
       {/* Article Content */}
-      <article className="py-12 md:py-20 bg-background">
-        <div className="container mx-auto px-4">
-          <div className="max-w-3xl mx-auto">
-            <div className="blog-article-content">
+      <article className="mn-section-serree">
+        <div className="mn-cadre">
+          <div className="mx-auto max-w-[68ch]">
+            <div className="blog-article-content [&_p]:!text-foreground/85 [&_p]:!leading-[1.8] [&_li]:text-foreground/85 [&_h2]:!border-border [&_h2::before]:!bg-turquoise [&_h3]:!text-foreground [&_em]:!text-turquoise [&_a]:!text-turquoise [&_a]:!underline [&_a]:decoration-turquoise/50 [&_a]:underline-offset-4">
               
               <p>
                 L'espace francophone représente aujourd'hui l'un des territoires les plus dynamiques pour l'entrepreneuriat social. Avec plus de 300 millions de locuteurs répartis sur cinq continents, la francophonie constitue un écosystème unique où innovation sociale et développement économique convergent pour répondre aux défis contemporains.
@@ -86,7 +87,7 @@ const EntrepreneuriatSocialFrancophonie = () => {
                 Dans cet article, nous explorons les fondements, les tendances actuelles et les perspectives d'avenir de l'entrepreneuriat social francophone, en mettant en lumière les opportunités qui s'offrent aux entrepreneurs engagés.
               </p>
 
-              <h2 className="font-editorial italic">Qu'est-ce que l'entrepreneuriat social ?</h2>
+              <h2>Qu'est-ce que l'entrepreneuriat social ?</h2>
 
               <p>
                 L'entrepreneuriat social se distingue de l'entrepreneuriat classique par sa finalité première : créer de la valeur sociale ou environnementale. Là où l'entreprise traditionnelle cherche à maximiser le profit pour ses actionnaires, l'entreprise sociale place l'impact positif au cœur de son modèle économique.
@@ -110,7 +111,7 @@ const EntrepreneuriatSocialFrancophonie = () => {
                 <li><strong>La collaboration</strong> : capacité à fédérer des parties prenantes diverses autour d'objectifs communs</li>
               </ul>
 
-              <h2 className="font-editorial italic">La francophonie : un terreau fertile pour l'entrepreneuriat social</h2>
+              <h2>La francophonie : un terreau fertile pour l'entrepreneuriat social</h2>
 
               <p>
                 L'espace francophone présente des caractéristiques uniques qui en font un territoire particulièrement propice au développement de l'entrepreneuriat social. La diversité des contextes économiques, sociaux et culturels crée à la fois des défis et des opportunités sans équivalent.
@@ -138,7 +139,7 @@ const EntrepreneuriatSocialFrancophonie = () => {
                 </p>
               </blockquote>
 
-              <h2 className="font-editorial italic">Les grandes tendances de l'entrepreneuriat social francophone</h2>
+              <h2>Les grandes tendances de l'entrepreneuriat social francophone</h2>
 
               <p>
                 L'observation attentive de l'écosystème francophone permet d'identifier plusieurs tendances structurantes qui façonnent l'avenir de l'entrepreneuriat social dans notre espace linguistique.
@@ -174,7 +175,7 @@ const EntrepreneuriatSocialFrancophonie = () => {
                 Ces innovations contribuent à réduire les fractures territoriales et sociales en rendant accessibles des services autrefois réservés aux populations urbaines ou les plus aisées. Elles participent ainsi à la construction d'une société plus équitable.
               </p>
 
-              <h2 className="font-editorial italic">Les acteurs clés de l'écosystème francophone</h2>
+              <h2>Les acteurs clés de l'écosystème francophone</h2>
 
               <p>
                 L'entrepreneuriat social ne se développe pas en vase clos. Il s'inscrit dans un écosystème complexe où interagissent de multiples acteurs : incubateurs, investisseurs à impact, fondations, pouvoirs publics, grandes entreprises engagées. La vitalité de cet écosystème conditionne largement la capacité des entrepreneurs sociaux à passer de l'idée à l'impact.
@@ -200,7 +201,7 @@ const EntrepreneuriatSocialFrancophonie = () => {
                 Heureusement, un écosystème de financement à impact se structure progressivement dans l'espace francophone. Fonds d'investissement solidaire, fondations, plateformes de financement participatif : les sources de financement se diversifient et s'adaptent aux spécificités des entreprises sociales.
               </p>
 
-              <h2 className="font-editorial italic">Perspectives et opportunités pour les entrepreneurs</h2>
+              <h2>Perspectives et opportunités pour les entrepreneurs</h2>
 
               <p>
                 L'avenir de l'entrepreneuriat social francophone s'annonce prometteur. Plusieurs facteurs convergent pour créer des conditions favorables au développement de ce secteur et offrir des opportunités inédites aux entrepreneurs engagés.
@@ -236,7 +237,7 @@ const EntrepreneuriatSocialFrancophonie = () => {
                 Les entrepreneurs qui sauront maîtriser ces technologies tout en restant fidèles à leur mission sociale disposeront d'un avantage compétitif décisif. L'enjeu est de s'approprier ces outils sans perdre de vue la finalité humaine de l'entrepreneuriat social.
               </p>
 
-              <h2 className="font-editorial italic">Conclusion : vers un entrepreneuriat social francophone d'excellence</h2>
+              <h2>Conclusion : vers un entrepreneuriat social francophone d'excellence</h2>
 
               <p>
                 L'entrepreneuriat social francophone se trouve à un moment charnière de son développement. Les fondations sont posées, les acteurs se structurent, les réussites se multiplient. Il reste maintenant à passer à l'échelle pour démontrer que ce modèle peut contribuer significativement à la résolution des grands défis de notre temps.
@@ -254,18 +255,15 @@ const EntrepreneuriatSocialFrancophonie = () => {
 
             {/* Author / CTA */}
             <div className="mt-12 pt-8 border-t border-border">
-              <div className="bg-secondary/50 rounded-sm p-8">
+              <div className="mn-panneau mn-spot p-8" data-r>
                 <h3 className="font-bold text-foreground mb-4">À propos de Mare Nostrum</h3>
-                <p className="text-muted-foreground mb-6">
+                <p className="text-foreground/70 mb-6">
                   Mare Nostrum accompagne les entrepreneurs à impact dans l'espace francophone, de Toulouse à Casablanca. Notre mission : transformer les porteurs de projets en entrepreneurs accomplis.
                 </p>
-                <Link 
-                  to="/contact"
-                  className="text-primary font-medium inline-flex items-center hover:text-primary/80"
-                >
-                  Découvrir notre accompagnement
-                  <ArrowRight className="ml-2 h-4 w-4" />
-                </Link>
+                <Button asChild variant="secondary" size="lg" className="w-full sm:w-auto">
+                  <Link to="/contact">Découvrir notre accompagnement
+                  <ArrowRight aria-hidden="true" /></Link>
+                </Button>
               </div>
             </div>
           </div>

@@ -7,7 +7,7 @@ import Footer from "@/components/Footer";
 import EnhancedSEOHead from "@/components/EnhancedSEOHead";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import FAQSection from "@/components/FAQSection";
-import DarkSection from "@/components/DarkSection";
+import photoFrancophonie from "@/assets/francophonie-scientifique.jpg";
 
 const AccompagnementFrancophonie = () => {
   const pageSchema = [
@@ -76,7 +76,7 @@ const AccompagnementFrancophonie = () => {
                 <ArrowRight className="ml-2 h-5 w-5" />
               </Link>
             </Button>
-            <Button asChild size="lg" variant="outline" className="border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10">
+            <Button asChild size="lg" variant="verre">
               <Link to="/contact">
                 Nous contacter
               </Link>
@@ -85,214 +85,131 @@ const AccompagnementFrancophonie = () => {
         }
       />
 
-      {/* Notre Vision */}
-      <section className="py-16 md:py-24 bg-background">
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto text-center mb-12">
-            <h2 className="font-editorial italic text-foreground mb-6">
-              Notre vision de l'accompagnement
-            </h2>
-            <p className="text-lg text-muted-foreground">
-              Nous croyons que l'entrepreneuriat à impact est un levier de transformation pour l'espace francophone. 
-              Notre approche combine expertise locale et vision internationale pour vous accompagner dans votre aventure entrepreneuriale.
-            </p>
+      {/* Vision : photo qui s'ouvre, texte, puis trois valeurs à filets */}
+      <section className="mn-section pt-8 md:pt-12">
+        <div className="mn-cadre">
+          <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20 mb-16 md:mb-24">
+            <figure className="relative aspect-[4/3] overflow-hidden rounded-[18px]" data-r="masque">
+              <img src={photoFrancophonie} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" />
+            </figure>
+            <div>
+              <h2 className="mn-titre-section text-foreground mb-6" data-r>
+                Notre vision de l'accompagnement
+              </h2>
+              <p className="mn-chapo" data-r>
+                Nous croyons que l'entrepreneuriat à impact est un levier de transformation pour l'espace francophone. 
+                Notre approche combine expertise locale et vision internationale pour vous accompagner dans votre aventure entrepreneuriale.
+              </p>
+            </div>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
-            <div className="text-center p-6">
-              <div className="bg-primary/10 w-16 h-16 shape-hex flex items-center justify-center mx-auto mb-6">
-                <Globe className="h-8 w-8 text-primary" />
+          <div className="mn-grille-filets md:grid-cols-3">
+            {[
+              { Icon: Globe, titre: "Réseau francophone", texte: "Accédez à un écosystème d'entrepreneurs, mentors et partenaires à travers la francophonie" },
+              { Icon: Users, titre: "Accompagnement humain", texte: "Des mentors expérimentés qui comprennent vos défis et vous guident à chaque étape" },
+              { Icon: Target, titre: "Impact mesurable", texte: "Des méthodologies éprouvées pour mesurer et maximiser l'impact de votre projet" },
+            ].map(({ Icon, titre, texte }) => (
+              <div key={titre} className="group p-6 md:p-8 transition-colors hover:bg-foreground/[0.03]" data-r>
+                <span className="mb-6 flex h-12 w-12 items-center justify-center rounded-xl bg-turquoise/10 text-turquoise ring-1 ring-turquoise/25 transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none">
+                  <Icon className="h-6 w-6" aria-hidden="true" />
+                </span>
+                <h3 className="text-xl font-bold tracking-tight text-foreground mb-3">{titre}</h3>
+                <p className="text-muted-foreground">{texte}</p>
               </div>
-              <h3 className="text-xl font-bold mb-4 text-foreground">Réseau francophone</h3>
-              <p className="text-muted-foreground">
-                Accédez à un écosystème d'entrepreneurs, mentors et partenaires à travers la francophonie
-              </p>
-            </div>
-            <div className="text-center p-6">
-              <div className="bg-accent/10 w-16 h-16 shape-hex flex items-center justify-center mx-auto mb-6">
-                <Users className="h-8 w-8 text-accent" />
-              </div>
-              <h3 className="text-xl font-bold mb-4 text-foreground">Accompagnement humain</h3>
-              <p className="text-muted-foreground">
-                Des mentors expérimentés qui comprennent vos défis et vous guident à chaque étape
-              </p>
-            </div>
-            <div className="text-center p-6">
-              <div className="bg-primary/10 w-16 h-16 shape-hex flex items-center justify-center mx-auto mb-6">
-                <Target className="h-8 w-8 text-primary" />
-              </div>
-              <h3 className="text-xl font-bold mb-4 text-foreground">Impact mesurable</h3>
-              <p className="text-muted-foreground">
-                Des méthodologies éprouvées pour mesurer et maximiser l'impact de votre projet
-              </p>
-            </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Les 3 Offres */}
-      <section className="py-16 md:py-24 bg-secondary/30">
-        <div className="container mx-auto px-4">
-          <h2 className="font-editorial italic text-center mb-4 text-foreground">
+      {/* Les 3 offres */}
+      <section className="mn-section border-y border-border bg-foreground/[0.02]">
+        <div className="mn-cadre">
+          <h2 className="mn-titre-section text-foreground max-w-3xl mb-5" data-r>
             Nos programmes d'accompagnement
           </h2>
-          <p className="text-center text-muted-foreground mb-12 max-w-3xl mx-auto">
+          <p className="mn-chapo mb-12 md:mb-16" data-r>
             Trois niveaux d'accompagnement adaptés à votre stade de développement
           </p>
 
-          <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-            {/* Tremplin */}
-            <div className="mn-card p-8 hover-lift transition-shadow">
-              <div className="bg-gradient-to-br from-primary/80 to-primary w-14 h-14 rounded-sm flex items-center justify-center mb-6">
-                <Sparkles className="h-7 w-7 text-accent-foreground" />
-              </div>
-              <h3 className="text-2xl font-bold mb-2 text-foreground">Tremplin</h3>
-              <p className="text-accent font-medium mb-4">Pour les porteurs d'idées</p>
-              <p className="text-muted-foreground mb-6">
-                Validez votre idée et structurez les bases de votre projet entrepreneurial.
-              </p>
-              <ul className="space-y-3 mb-8">
-                <li className="flex items-start">
-                  <CheckCircle2 className="h-5 w-5 text-accent mr-3 flex-shrink-0 mt-0.5" />
-                  <span className="text-muted-foreground">Ateliers de validation d'idée</span>
-                </li>
-                <li className="flex items-start">
-                  <CheckCircle2 className="h-5 w-5 text-accent mr-3 flex-shrink-0 mt-0.5" />
-                  <span className="text-muted-foreground">Sessions de groupe</span>
-                </li>
-                <li className="flex items-start">
-                  <CheckCircle2 className="h-5 w-5 text-accent mr-3 flex-shrink-0 mt-0.5" />
-                  <span className="text-muted-foreground">Accès à la communauté</span>
-                </li>
-              </ul>
-            </div>
-
-            {/* Ascension */}
-            <div className="mn-card p-8 hover-lift transition-shadow relative">
-              <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-primary text-primary-foreground text-sm font-medium px-4 py-1 rounded-lg">
-                Populaire
-              </div>
-              <div className="bg-accent w-14 h-14 rounded-sm flex items-center justify-center mb-6">
-                <Rocket className="h-7 w-7 text-accent-foreground" />
-              </div>
-              <h3 className="text-2xl font-bold mb-2 text-foreground">Ascension</h3>
-              <p className="text-accent font-medium mb-4">Pour les projets validés</p>
-              <p className="text-muted-foreground mb-6">
-                Structurez votre croissance avec un accompagnement régulier et des outils professionnels.
-              </p>
-              <ul className="space-y-3 mb-8">
-                <li className="flex items-start">
-                  <CheckCircle2 className="h-5 w-5 text-accent mr-3 flex-shrink-0 mt-0.5" />
-                  <span className="text-muted-foreground">Mentorat mensuel</span>
-                </li>
-                <li className="flex items-start">
-                  <CheckCircle2 className="h-5 w-5 text-accent mr-3 flex-shrink-0 mt-0.5" />
-                  <span className="text-muted-foreground">Ateliers thématiques</span>
-                </li>
-                <li className="flex items-start">
-                  <CheckCircle2 className="h-5 w-5 text-accent mr-3 flex-shrink-0 mt-0.5" />
-                  <span className="text-muted-foreground">Accès au réseau partenaires</span>
-                </li>
-                <li className="flex items-start">
-                  <CheckCircle2 className="h-5 w-5 text-accent mr-3 flex-shrink-0 mt-0.5" />
-                  <span className="text-muted-foreground">Outils de pilotage</span>
-                </li>
-              </ul>
-            </div>
-
-            {/* Élite */}
-            <div className="mn-card p-8 hover-lift transition-shadow">
-              <div className="bg-gradient-to-br from-accent to-accent/80 w-14 h-14 rounded-sm flex items-center justify-center mb-6">
-                <Users className="h-7 w-7 text-accent-foreground" />
-              </div>
-              <h3 className="text-2xl font-bold mb-2 text-foreground">Élite</h3>
-              <p className="text-accent font-medium mb-4">Accompagnement premium</p>
-              <p className="text-muted-foreground mb-6">
-                Un accompagnement intensif et personnalisé pour accélérer votre développement.
-              </p>
-              <ul className="space-y-3 mb-8">
-                <li className="flex items-start">
-                  <CheckCircle2 className="h-5 w-5 text-accent mr-3 flex-shrink-0 mt-0.5" />
-                  <span className="text-muted-foreground">Mentorat hebdomadaire</span>
-                </li>
-                <li className="flex items-start">
-                  <CheckCircle2 className="h-5 w-5 text-accent mr-3 flex-shrink-0 mt-0.5" />
-                  <span className="text-muted-foreground">Accès VIP aux événements</span>
-                </li>
-                <li className="flex items-start">
-                  <CheckCircle2 className="h-5 w-5 text-accent mr-3 flex-shrink-0 mt-0.5" />
-                  <span className="text-muted-foreground">Mise en relation investisseurs</span>
-                </li>
-                <li className="flex items-start">
-                  <CheckCircle2 className="h-5 w-5 text-accent mr-3 flex-shrink-0 mt-0.5" />
-                  <span className="text-muted-foreground">Support prioritaire</span>
-                </li>
-              </ul>
-            </div>
+          <div className="grid items-stretch gap-4 md:grid-cols-3 md:gap-6">
+            {[
+              { Icon: Sparkles, nom: "Tremplin", pour: "Pour les porteurs d'idées", texte: "Validez votre idée et structurez les bases de votre projet entrepreneurial.", points: ["Ateliers de validation d'idée", "Sessions de groupe", "Accès à la communauté"], vedette: false },
+              { Icon: Rocket, nom: "Ascension", pour: "Pour les projets validés", texte: "Structurez votre croissance avec un accompagnement régulier et des outils professionnels.", points: ["Mentorat mensuel", "Ateliers thématiques", "Accès au réseau partenaires", "Outils de pilotage"], vedette: true },
+              { Icon: Users, nom: "Élite", pour: "Accompagnement premium", texte: "Un accompagnement intensif et personnalisé pour accélérer votre développement.", points: ["Mentorat hebdomadaire", "Accès VIP aux événements", "Mise en relation investisseurs", "Support prioritaire"], vedette: false },
+            ].map(({ Icon, nom, pour, texte, points, vedette }) => (
+              <article key={nom} className={`mn-spot group relative flex flex-col p-6 md:p-8 ${vedette ? "mn-bord-vivant rounded-[18px] md:-my-4 md:py-12" : "mn-bento"}`} data-r>
+                {vedette && (
+                  <div className="absolute right-6 top-6 rounded-md bg-turquoise px-3 py-1 text-sm font-bold text-nuit md:right-8 md:top-8">
+                    Populaire
+                  </div>
+                )}
+                <span className="mb-6 flex h-12 w-12 items-center justify-center rounded-xl bg-turquoise/10 text-turquoise ring-1 ring-turquoise/25 transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none">
+                  <Icon className="h-6 w-6" aria-hidden="true" />
+                </span>
+                <h3 className="mn-titre-section !text-[clamp(28px,22px+1.2vw,38px)] text-foreground mb-2">{nom}</h3>
+                <p className="text-turquoise font-medium mb-4">{pour}</p>
+                <p className="text-muted-foreground mb-6">{texte}</p>
+                <ul className="mt-auto space-y-3 border-t border-border pt-6">
+                  {points.map((p) => (
+                    <li key={p} className="flex items-start">
+                      <CheckCircle2 className="h-5 w-5 text-turquoise mr-3 flex-shrink-0 mt-0.5" aria-hidden="true" />
+                      <span className="text-foreground/85">{p}</span>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Outils du Silo */}
-      <section className="py-16 md:py-24 bg-background">
-        <div className="container mx-auto px-4">
-          <h2 className="font-editorial italic text-center mb-12 text-foreground">
+      {/* Outils : deux cartes bento cliquables, flèche ronde */}
+      <section className="mn-section">
+        <div className="mn-cadre">
+          <h2 className="mn-titre-section text-foreground max-w-3xl mb-12 md:mb-16" data-r>
             Outils et ressources
           </h2>
-          
-          <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-            <Link 
-              to="/entrepreneurs/test-maturite-projet"
-              className="mn-card p-8 hover-lift transition-all hover:border-primary group"
-            >
-              <h3 className="text-xl font-bold text-foreground mb-4 group-hover:text-primary transition-colors">
-                Test de maturité projet
-              </h3>
-              <p className="text-muted-foreground mb-4">
-                Évaluez où vous en êtes en 5 minutes et découvrez le programme adapté à votre situation.
-              </p>
-              <span className="text-primary font-medium inline-flex items-center">
-                Faire le test
-                <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
-              </span>
-            </Link>
 
-            <Link 
-              to="/entrepreneurs/mentorat-individuel"
-              className="mn-card p-8 hover-lift transition-all hover:border-primary group"
-            >
-              <h3 className="text-xl font-bold text-foreground mb-4 group-hover:text-primary transition-colors">
-                Mentorat individuel
-              </h3>
-              <p className="text-muted-foreground mb-4">
-                Des séances personnalisées avec nos mentors experts pour débloquer vos challenges.
-              </p>
-              <span className="text-primary font-medium inline-flex items-center">
-                En savoir plus
-                <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
-              </span>
-            </Link>
+          <div className="grid gap-4 md:grid-cols-2 md:gap-6">
+            {[
+              { to: "/entrepreneurs/test-maturite-projet", titre: "Test de maturité projet", texte: "Évaluez où vous en êtes en 5 minutes et découvrez le programme adapté à votre situation.", lien: "Faire le test" },
+              { to: "/entrepreneurs/mentorat-individuel", titre: "Mentorat individuel", texte: "Des séances personnalisées avec nos mentors experts pour débloquer vos challenges.", lien: "En savoir plus" },
+            ].map(({ to, titre, texte, lien }) => (
+              <Link key={to} to={to} className="mn-bento mn-spot group flex min-h-[260px] flex-col p-6 md:p-8" data-r>
+                <h3 className="text-2xl font-bold tracking-tight text-foreground mb-4 transition-colors group-hover:text-turquoise">
+                  {titre}
+                </h3>
+                <p className="text-muted-foreground max-w-md">{texte}</p>
+                <span className="mt-auto flex items-center justify-between pt-10 font-medium text-turquoise">
+                  {lien}
+                  <span className="mn-fleche-ronde" aria-hidden="true"><ArrowRight className="h-4 w-4" /></span>
+                </span>
+              </Link>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* CTA */}
-      <DarkSection>
-        <div className="container mx-auto px-4 text-center">
-          <h2 className="font-editorial italic text-primary-foreground mb-6">
-            Prêt à rejoindre la communauté ?
-          </h2>
-          <p className="text-lg text-primary-foreground/90 mb-8 max-w-2xl mx-auto">
-            Commencez par évaluer la maturité de votre projet. En 5 minutes, découvrez le programme le plus adapté à votre situation.
-          </p>
-          <Button asChild size="lg" variant="secondary">
-            <Link to="/entrepreneurs/test-maturite-projet">
-              Évaluer mon projet
-              <ArrowRight className="ml-2 h-5 w-5" />
-            </Link>
-          </Button>
+      {/* Appel final */}
+      <section className="mn-section relative overflow-hidden pt-0">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(ellipse at 50% 100%, hsl(var(--mn-turquoise) / 0.16), transparent 60%)" }} />
+        <div className="mn-cadre relative">
+          <div className="mn-bord-vivant mn-spot rounded-[24px] px-6 py-14 md:px-16 md:py-20" data-r>
+            <h2 className="mn-titre-section text-foreground max-w-3xl mb-6">
+              Prêt à rejoindre la communauté ?
+            </h2>
+            <p className="mn-chapo mb-10">
+              Commencez par évaluer la maturité de votre projet. En 5 minutes, découvrez le programme le plus adapté à votre situation.
+            </p>
+            <Button asChild size="lg" variant="secondary" className="w-full sm:w-auto">
+              <Link to="/entrepreneurs/test-maturite-projet">
+                Évaluer mon projet
+                <ArrowRight className="ml-2 h-5 w-5" />
+              </Link>
+            </Button>
+          </div>
         </div>
-      </DarkSection>
+      </section>
 
       {/* FAQ */}
       <FAQSection

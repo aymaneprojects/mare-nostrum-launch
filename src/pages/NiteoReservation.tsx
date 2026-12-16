@@ -86,14 +86,18 @@ export default function NiteoReservation() {
           background: "linear-gradient(135deg, hsl(var(--mn-nuit)) 0%, hsl(var(--mn-ink)) 100%)",
           backgroundImage: [
             "linear-gradient(135deg, hsl(var(--mn-nuit)) 0%, hsl(var(--mn-ink)) 100%)",
-            "repeating-linear-gradient(135deg, transparent 0 22px, hsl(181 67% 54% / 0.055) 22px 23px)",
+            "repeating-linear-gradient(135deg, transparent 0 22px, hsl(var(--mn-turquoise) / 0.055) 22px 23px)",
           ].join(", "),
         }}
       >
+        <div className="mn-fond-heros" aria-hidden="true">
+          <span className="mn-faisceau" style={{ left: "30%" }} />
+          <span className="mn-faisceau" style={{ left: "70%" }} />
+        </div>
         {/* Glow gauche */}
         <div
           className="absolute inset-0 pointer-events-none"
-          style={{ background: "radial-gradient(ellipse at 15% 60%, hsl(181 67% 54% / 0.16) 0%, transparent 52%)" }}
+          style={{ background: "radial-gradient(ellipse at 15% 60%, hsl(var(--mn-turquoise) / 0.16) 0%, transparent 52%)" }}
         />
 
         <div className="container mx-auto px-4 relative z-10">
@@ -118,7 +122,7 @@ export default function NiteoReservation() {
                 ].map((item, i) => (
                   <div
                     key={i}
-                    className="flex items-center gap-2 px-4 py-2 rounded-sm text-sm font-medium text-primary-foreground/90"
+                    className="flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium text-primary-foreground/90"
                     style={{ background: "hsl(var(--primary-foreground) / 0.08)", border: "1px solid hsl(var(--primary-foreground) / 0.12)" }}
                   >
                     <span style={{ color: "hsl(var(--mn-turquoise))" }}>{item.icon}</span>
@@ -149,7 +153,7 @@ export default function NiteoReservation() {
                 {/* Ligne verticale */}
                 <div
                   className="absolute left-[19px] top-2 bottom-2 w-px"
-                  style={{ background: "linear-gradient(to bottom, hsl(181 67% 54% / 0.6), hsl(181 67% 54% / 0.1))" }}
+                  style={{ background: "linear-gradient(to bottom, hsl(var(--mn-turquoise) / 0.6), hsl(var(--mn-turquoise) / 0.1))" }}
                 />
 
                 <div className="space-y-0">
@@ -168,7 +172,7 @@ export default function NiteoReservation() {
                           className="w-[10px] h-[10px] rounded-full mt-[5px] transition-transform duration-200 group-hover:scale-125"
                           style={{
                             background: step.highlight ? "hsl(var(--mn-turquoise))" : "hsl(var(--primary-foreground) / 0.25)",
-                            boxShadow: step.highlight ? "0 0 8px hsl(181 67% 54% / 0.6)" : "none",
+                            boxShadow: step.highlight ? "0 0 8px hsl(var(--mn-turquoise) / 0.6)" : "none",
                             marginLeft: "15px",
                           }}
                         />
@@ -216,7 +220,7 @@ export default function NiteoReservation() {
                 <div className="w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6" style={{ background: "hsl(var(--mn-turquoise) / 0.12)" }}>
                   <CheckCircle2 className="h-10 w-10" aria-hidden="true" style={{ color: "hsl(var(--mn-turquoise))" }} />
                 </div>
-                <h2 className="font-editorial italic mb-3" style={{ color: "hsl(var(--mn-ink))" }}>
+                <h2 className="mn-titre-section !text-[clamp(28px,14px+2vw,40px)] mb-3 text-foreground">
                   Votre présence est confirmée !
                 </h2>
                 {successName && (
@@ -253,13 +257,13 @@ export default function NiteoReservation() {
             {/* PHASE: FORM */}
             {phase === "form" && (
               <>
-                <h2 className="font-editorial italic text-center mb-2" style={{ color: "hsl(var(--mn-ink))" }}>
+                <h2 className="mn-titre-section !text-[clamp(28px,14px+2vw,40px)] text-center mb-3 text-foreground">
                   Réservez votre place
                 </h2>
                 <p className="text-center text-muted-foreground mb-8">
                   25 € TTC <span className="text-xs">(20,83 € HT + TVA 20 %)</span> · Paiement sécurisé · Invitation nominative
                 </p>
-                <form onSubmit={handleSubmit} className="space-y-5 bg-card border border-border rounded-sm p-8 shadow-sm">
+                <form onSubmit={handleSubmit} className="mn-bord-vivant space-y-5 rounded-[20px] p-6 md:p-8">
                   <div className="grid grid-cols-2 gap-4">
                     <div className="space-y-1.5">
                       <Label htmlFor="prenom">Prénom *</Label>
@@ -295,11 +299,12 @@ export default function NiteoReservation() {
 
                   <Button
                     type="submit"
+                    size="lg"
+                    variant="secondary"
                     className="w-full"
-                    style={{ background: "hsl(var(--mn-turquoise))", color: "hsl(var(--mn-ink))" }}
                   >
                     Réserver ma place - 25 € TTC
-                    <ArrowRight className="ml-2 h-4 w-4" />
+                    <ArrowRight aria-hidden="true" />
                   </Button>
                   <p className="text-xs text-center text-muted-foreground">
                     Paiement sécurisé par Stripe · 20,83 € HT + TVA 20 % · Invitation personnelle et nominative
@@ -319,7 +324,7 @@ export default function NiteoReservation() {
             {/* PHASE: PAYMENT */}
             {phase === "payment" && stripePromise && (
               <div>
-                <h2 className="font-editorial italic text-center mb-6" style={{ color: "hsl(var(--mn-ink))" }}>
+                <h2 className="mn-titre-section !text-[clamp(28px,14px+2vw,40px)] text-center mb-6 text-foreground">
                   Paiement sécurisé
                 </h2>
                 <EmbeddedCheckoutProvider stripe={stripePromise} options={checkoutOptions}>
@@ -346,7 +351,7 @@ export default function NiteoReservation() {
                   {s.icon}
                 </div>
                 <div>
-                  <div className="font-bold text-lg" style={{ color: "hsl(var(--mn-nuit))" }}>{s.value}</div>
+                  <div className="font-bold text-lg" style={{ color: "hsl(var(--foreground))" }}>{s.value}</div>
                   <div className="text-xs text-muted-foreground">{s.label}</div>
                 </div>
               </div>

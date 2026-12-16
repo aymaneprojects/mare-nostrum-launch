@@ -20,7 +20,8 @@ function compter(el: HTMLElement) {
   const m = texte.match(/^(\D*)(\d[\d\s.,]*)(.*)$/s);
   if (!m) return;
   const cible = Number(m[2].replace(/[\s.,]/g, ""));
-  if (!Number.isFinite(cible) || cible === 0) return;
+  // Une année (« Depuis 2023 ») ne défile pas : seuls les volumes comptent.
+  if (!Number.isFinite(cible) || cible === 0 || (cible >= 1900 && cible <= 2100)) return;
   const debut = performance.now();
   const duree = 1400;
   const pas = (t: number) => {

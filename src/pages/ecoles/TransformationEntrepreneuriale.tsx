@@ -7,7 +7,8 @@ import Footer from "@/components/Footer";
 import EnhancedSEOHead from "@/components/EnhancedSEOHead";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import FAQSection from "@/components/FAQSection";
-import DarkSection from "@/components/DarkSection";
+import photoFresque from "@/assets/fresque-1.jpg";
+import photoAtelier from "@/assets/formation-workshop.jpg";
 
 const TransformationEntrepreneuriale = () => {
   const pageSchema = [
@@ -75,7 +76,7 @@ const TransformationEntrepreneuriale = () => {
                 <ArrowRight className="ml-2 h-5 w-5" />
               </Link>
             </Button>
-            <Button asChild size="lg" variant="outline" className="border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10">
+            <Button asChild size="lg" variant="verre">
               <Link to="/contact">
                 Nous contacter
               </Link>
@@ -84,173 +85,132 @@ const TransformationEntrepreneuriale = () => {
         }
       />
 
-      {/* Problématiques Section */}
-      <section className="py-16 md:py-24 bg-background">
-        <div className="container mx-auto px-4">
-          <h2 className="font-editorial italic text-center mb-4 text-foreground">
-            Les défis des établissements aujourd'hui
-          </h2>
-          <p className="text-center text-muted-foreground mb-12 max-w-3xl mx-auto">
-            Vous souhaitez développer la culture entrepreneuriale mais faites face à des contraintes réelles
-          </p>
-          <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
-            <div className="mn-card p-8 text-center">
-              <div className="bg-primary/10 w-16 h-16 shape-hex flex items-center justify-center mx-auto mb-6">
-                <Clock className="h-8 w-8 text-primary" />
+      {/* Problématiques : titre collant à gauche, trois lignes à filets à droite */}
+      <section className="mn-section pt-8 md:pt-12">
+        <div className="mn-cadre grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+          <div className="lg:sticky lg:top-32 lg:self-start">
+            <h2 className="mn-titre-section text-foreground mb-5" data-r>
+              Les défis des établissements aujourd'hui
+            </h2>
+            <p className="mn-chapo" data-r>
+              Vous souhaitez développer la culture entrepreneuriale mais faites face à des contraintes réelles
+            </p>
+          </div>
+          <div className="mn-grille-filets">
+            {[
+              { Icon: Clock, titre: "Manque de temps", texte: "Les programmes existants sont souvent lourds à mettre en place et difficiles à intégrer dans le calendrier académique" },
+              { Icon: Target, titre: "Ressources limitées", texte: "Les contraintes budgétaires et le manque d'expertise interne freinent le développement de programmes ambitieux" },
+              { Icon: Zap, titre: "Besoin de flexibilité", texte: "Les dispositifs institutionnels ne s'adaptent pas toujours aux spécificités de votre établissement" },
+            ].map(({ Icon, titre, texte }) => (
+              <div key={titre} className="group flex gap-5 p-6 md:p-8 transition-colors hover:bg-foreground/[0.03]" data-r>
+                <span className="flex h-12 w-12 flex-none items-center justify-center rounded-xl bg-turquoise/10 text-turquoise ring-1 ring-turquoise/25 transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none">
+                  <Icon className="h-6 w-6" aria-hidden="true" />
+                </span>
+                <div>
+                  <h3 className="text-xl font-bold tracking-tight text-foreground mb-2">{titre}</h3>
+                  <p className="text-muted-foreground">{texte}</p>
+                </div>
               </div>
-              <h3 className="text-xl font-bold mb-4 text-foreground">Manque de temps</h3>
-              <p className="text-muted-foreground">
-                Les programmes existants sont souvent lourds à mettre en place et difficiles à intégrer dans le calendrier académique
-              </p>
-            </div>
-            <div className="mn-card p-8 text-center">
-              <div className="bg-accent/10 w-16 h-16 shape-hex flex items-center justify-center mx-auto mb-6">
-                <Target className="h-8 w-8 text-accent" />
-              </div>
-              <h3 className="text-xl font-bold mb-4 text-foreground">Ressources limitées</h3>
-              <p className="text-muted-foreground">
-                Les contraintes budgétaires et le manque d'expertise interne freinent le développement de programmes ambitieux
-              </p>
-            </div>
-            <div className="mn-card p-8 text-center">
-              <div className="bg-primary/10 w-16 h-16 shape-hex flex items-center justify-center mx-auto mb-6">
-                <Zap className="h-8 w-8 text-primary" />
-              </div>
-              <h3 className="text-xl font-bold mb-4 text-foreground">Besoin de flexibilité</h3>
-              <p className="text-muted-foreground">
-                Les dispositifs institutionnels ne s'adaptent pas toujours aux spécificités de votre établissement
-              </p>
-            </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Notre Approche vs Traditionnelle */}
-      <section className="py-16 md:py-24 bg-secondary/30">
-        <div className="container mx-auto px-4">
-          <h2 className="font-editorial italic text-center mb-4 text-foreground">
+      {/* Comparatif : tableau de tarification façon Stripe, colonne Mare Nostrum mise en avant */}
+      <section className="mn-section border-y border-border bg-foreground/[0.02]">
+        <div className="mn-cadre">
+          <h2 className="mn-titre-section text-foreground max-w-3xl mb-5" data-r>
             Notre approche vs. les dispositifs traditionnels
           </h2>
-          <p className="text-center text-muted-foreground mb-12 max-w-3xl mx-auto">
+          <p className="mn-chapo mb-12 md:mb-16" data-r>
             Une alternative agile qui s'adapte à vos besoins réels
           </p>
-          
-          <div className="max-w-4xl mx-auto">
-            <div className="mn-card overflow-hidden">
-              <div className="grid md:grid-cols-3 bg-primary text-primary-foreground">
-                <div className="p-4 font-semibold">Critère</div>
-                <div className="p-4 font-semibold text-center">Dispositifs traditionnels</div>
-                <div className="p-4 font-semibold text-center bg-accent text-accent-foreground">Mare Nostrum</div>
+
+          <div className="grid grid-cols-[minmax(0,4fr)_minmax(0,3fr)_minmax(0,4fr)] text-sm md:grid-cols-[minmax(0,5fr)_minmax(0,3fr)_minmax(0,4fr)] md:text-base" data-r>
+            <div className="p-3 pb-4 font-semibold text-muted-foreground md:p-5">Critère</div>
+            <div className="p-3 pb-4 text-center font-semibold text-muted-foreground md:p-5">Dispositifs traditionnels</div>
+            <div className="mn-bord-vivant rounded-t-[18px] border-b-0 p-3 pb-4 text-center font-bold text-turquoise md:p-5">Mare Nostrum</div>
+            {[
+              { critere: "Délai de mise en place", trad: "3-6 mois", mn: "2-4 semaines" },
+              { critere: "Personnalisation", trad: "Cadre fixe", mn: "Sur-mesure" },
+              { critere: "Formats proposés", trad: "Standardisés", mn: "Modulables" },
+              { critere: "Suivi", trad: "Limité", mn: "Continu" },
+              { critere: "Interlocuteur", trad: "Multiple", mn: "Unique et dédié" },
+            ].map((row, index, tout) => (
+              <div key={index} className="contents">
+                <div className="border-t border-border p-3 font-medium text-foreground md:p-5">{row.critere}</div>
+                <div className="border-t border-border p-3 text-center text-muted-foreground md:p-5">{row.trad}</div>
+                <div className={`border-x border-t border-turquoise/30 bg-turquoise/[0.06] p-3 text-center font-semibold text-turquoise md:p-5 ${index === tout.length - 1 ? "rounded-b-[18px] border-b" : ""}`}>{row.mn}</div>
               </div>
-              {[
-                { critere: "Délai de mise en place", trad: "3-6 mois", mn: "2-4 semaines" },
-                { critere: "Personnalisation", trad: "Cadre fixe", mn: "Sur-mesure" },
-                { critere: "Formats proposés", trad: "Standardisés", mn: "Modulables" },
-                { critere: "Suivi", trad: "Limité", mn: "Continu" },
-                { critere: "Interlocuteur", trad: "Multiple", mn: "Unique et dédié" },
-              ].map((row, index) => (
-                <div key={index} className={`grid md:grid-cols-3 ${index % 2 === 0 ? 'bg-background' : 'bg-secondary/20'}`}>
-                  <div className="p-4 font-medium text-foreground">{row.critere}</div>
-                  <div className="p-4 text-center text-muted-foreground">{row.trad}</div>
-                  <div className="p-4 text-center text-primary font-medium">{row.mn}</div>
-                </div>
-              ))}
-            </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Nos Formats */}
-      <section className="py-16 md:py-24 bg-background">
-        <div className="container mx-auto px-4">
-          <h2 className="font-editorial italic text-center mb-4 text-foreground">
+      {/* Formats : bento asymétrique, photos sur les deux grandes cartes */}
+      <section className="mn-section">
+        <div className="mn-cadre">
+          <h2 className="mn-titre-section text-foreground max-w-3xl mb-5" data-r>
             Des formats adaptés à vos besoins
           </h2>
-          <p className="text-center text-muted-foreground mb-12 max-w-3xl mx-auto">
+          <p className="mn-chapo mb-12 md:mb-16" data-r>
             De la sensibilisation à l'accompagnement complet, choisissez le format qui vous convient
           </p>
-          
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
-            <div className="mn-card p-8 hover-lift transition-shadow">
-              <div className="bg-accent w-14 h-14 rounded-sm flex items-center justify-center mb-6">
-                <Lightbulb className="h-7 w-7 text-accent-foreground" />
-              </div>
-              <h3 className="text-xl font-bold mb-4 text-foreground">La Fresque de l'esprit d'entreprendre</h3>
-              <p className="text-muted-foreground mb-4">
-                Atelier collaboratif de 3h pour sensibiliser un grand nombre d'étudiants de manière ludique.
-              </p>
-              <ul className="space-y-2">
-                <li className="flex items-center text-sm text-muted-foreground">
-                  <CheckCircle2 className="h-4 w-4 text-accent mr-2 flex-shrink-0" />
-                  30-50 participants
-                </li>
-                <li className="flex items-center text-sm text-muted-foreground">
-                  <CheckCircle2 className="h-4 w-4 text-accent mr-2 flex-shrink-0" />
-                  Format participatif
-                </li>
-              </ul>
-            </div>
 
-            <div className="mn-card p-8 hover-lift transition-shadow">
-              <div className="bg-accent w-14 h-14 rounded-sm flex items-center justify-center mb-6">
-                <Users className="h-7 w-7 text-accent-foreground" />
-              </div>
-              <h3 className="text-xl font-bold mb-4 text-foreground">Ateliers & Hackathons</h3>
-              <p className="text-muted-foreground mb-4">
-                Sessions intensives sur 1 à 3 jours pour développer des projets concrets en équipe.
-              </p>
-              <ul className="space-y-2">
-                <li className="flex items-center text-sm text-muted-foreground">
-                  <CheckCircle2 className="h-4 w-4 text-accent mr-2 flex-shrink-0" />
-                  Projets concrets
-                </li>
-                <li className="flex items-center text-sm text-muted-foreground">
-                  <CheckCircle2 className="h-4 w-4 text-accent mr-2 flex-shrink-0" />
-                  Jury d'experts
-                </li>
-              </ul>
-            </div>
-
-            <div className="mn-card p-8 hover-lift transition-shadow">
-              <div className="bg-accent w-14 h-14 rounded-sm flex items-center justify-center mb-6">
-                <GraduationCap className="h-7 w-7 text-accent-foreground" />
-              </div>
-              <h3 className="text-xl font-bold mb-4 text-foreground">Programme Premium</h3>
-              <p className="text-muted-foreground mb-4">
-                Accompagnement complet sur plusieurs mois pour structurer les projets entrepreneuriaux.
-              </p>
-              <ul className="space-y-2">
-                <li className="flex items-center text-sm text-muted-foreground">
-                  <CheckCircle2 className="h-4 w-4 text-accent mr-2 flex-shrink-0" />
-                  Suivi personnalisé
-                </li>
-                <li className="flex items-center text-sm text-muted-foreground">
-                  <CheckCircle2 className="h-4 w-4 text-accent mr-2 flex-shrink-0" />
-                  Réseau d'experts
-                </li>
-              </ul>
-            </div>
+          <div className="grid gap-4 md:grid-cols-6">
+            {[
+              { Icon: Lightbulb, titre: "La Fresque de l'esprit d'entreprendre", texte: "Atelier collaboratif de 3h pour sensibiliser un grand nombre d'étudiants de manière ludique.", points: ["30-50 participants", "Format participatif"], place: "md:col-span-4 md:min-h-[420px]", photo: photoFresque },
+              { Icon: Users, titre: "Ateliers & Hackathons", texte: "Sessions intensives sur 1 à 3 jours pour développer des projets concrets en équipe.", points: ["Projets concrets", "Jury d'experts"], place: "md:col-span-2" },
+              { Icon: GraduationCap, titre: "Programme Premium", texte: "Accompagnement complet sur plusieurs mois pour structurer les projets entrepreneuriaux.", points: ["Suivi personnalisé", "Réseau d'experts"], place: "md:col-span-6 md:min-h-[320px]", photo: photoAtelier },
+            ].map(({ Icon, titre, texte, points, place, photo }) => (
+              <article key={titre} className={`mn-bento mn-spot group relative flex flex-col overflow-hidden p-6 md:p-8 ${place}`} data-r>
+                {photo && (
+                  <>
+                    <img src={photo} alt="" aria-hidden="true" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover opacity-40 transition-transform duration-[1.2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105 motion-reduce:transition-none" />
+                    <div aria-hidden="true" className="absolute inset-0" style={{ background: "linear-gradient(180deg, hsl(var(--mn-ink) / 0.1) 0%, hsl(var(--mn-ink) / 0.95) 100%)" }} />
+                  </>
+                )}
+                <span className="relative flex h-12 w-12 items-center justify-center rounded-xl bg-turquoise/10 text-turquoise ring-1 ring-turquoise/25 transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none">
+                  <Icon className="h-6 w-6" aria-hidden="true" />
+                </span>
+                <div className="relative mt-auto pt-12">
+                  <h3 className={`font-bold tracking-tight text-foreground mb-3 ${photo ? "text-2xl md:text-3xl" : "text-xl"}`}>{titre}</h3>
+                  <p className="text-muted-foreground mb-5 max-w-xl">{texte}</p>
+                  <ul className="flex flex-wrap gap-2">
+                    {points.map((p) => (
+                      <li key={p} className="inline-flex items-center gap-2 rounded-full border border-border bg-foreground/[0.05] px-3 py-1.5 text-sm text-foreground/85">
+                        <CheckCircle2 className="h-4 w-4 flex-shrink-0 text-turquoise" aria-hidden="true" />
+                        {p}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </article>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* CTA Diagnostic */}
-      <DarkSection>
-        <div className="container mx-auto px-4 text-center">
-          <h2 className="font-editorial italic text-primary-foreground mb-6">
-            Prêt à transformer votre établissement ?
-          </h2>
-          <p className="text-lg text-primary-foreground/90 mb-8 max-w-2xl mx-auto">
-            Demandez un diagnostic gratuit de 30 minutes pour identifier les meilleures opportunités pour votre établissement.
-          </p>
-          <Button asChild size="lg" variant="secondary">
-            <Link to="/ecoles/diagnostic-gratuit">
-              Demander mon diagnostic gratuit
-              <ArrowRight className="ml-2 h-5 w-5" />
-            </Link>
-          </Button>
+      {/* Appel : panneau à bordure vivante */}
+      <section className="mn-section relative overflow-hidden pt-0">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(ellipse at 50% 100%, hsl(var(--mn-turquoise) / 0.16), transparent 60%)" }} />
+        <div className="mn-cadre relative">
+          <div className="mn-bord-vivant mn-spot rounded-[24px] px-6 py-14 md:px-16 md:py-20" data-r>
+            <h2 className="mn-titre-section text-foreground max-w-3xl mb-6">
+              Prêt à transformer votre établissement ?
+            </h2>
+            <p className="mn-chapo mb-10">
+              Demandez un diagnostic gratuit de 30 minutes pour identifier les meilleures opportunités pour votre établissement.
+            </p>
+            <Button asChild size="lg" variant="secondary" className="w-full sm:w-auto">
+              <Link to="/ecoles/diagnostic-gratuit">
+                Demander mon diagnostic gratuit
+                <ArrowRight className="ml-2 h-5 w-5" />
+              </Link>
+            </Button>
+          </div>
         </div>
-      </DarkSection>
+      </section>
 
       {/* FAQ */}
       <FAQSection

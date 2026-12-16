@@ -95,11 +95,11 @@ const CookieBanner = () => {
     <>
       {/* Bannière principale */}
       <div role="region" aria-label="Gestion des cookies" className="fixed bottom-[calc(56px+env(safe-area-inset-bottom))] md:bottom-0 left-0 right-0 z-50 p-2 sm:p-4 md:p-6 animate-in slide-in-from-bottom duration-300 motion-reduce:animate-none">
-        <div className="max-w-4xl mx-auto mn-card shadow-[var(--shadow-lift)]">
+        <div className="max-w-4xl mx-auto overflow-hidden rounded-2xl border border-foreground/15 bg-background/80 backdrop-blur-2xl backdrop-saturate-150 shadow-[0_24px_80px_-20px_hsl(var(--mn-ink)/0.95)]">
           <div className="p-3 sm:p-4 md:p-6">
             <div className="flex items-start gap-4">
-              <div className="hidden sm:flex w-12 h-12 bg-primary/10 rounded-full items-center justify-center flex-shrink-0">
-                <Cookie className="h-6 w-6 text-primary" />
+              <div className="hidden sm:flex w-12 h-12 bg-turquoise/15 rounded-xl items-center justify-center flex-shrink-0">
+                <Cookie className="h-6 w-6 text-turquoise" />
               </div>
               <div className="flex-1">
                 <h3 className="font-semibold text-foreground text-base sm:text-lg mb-2">
@@ -113,25 +113,25 @@ const CookieBanner = () => {
                   Vous pouvez personnaliser vos préférences ou accepter tous les cookies.
                 </p>
                 
-                <div className="grid grid-cols-3 gap-2 sm:flex sm:flex-row sm:gap-3">
+                <div className="grid grid-cols-[1.25fr_1fr_1.1fr] gap-2 sm:flex sm:flex-row sm:gap-3">
                   <Button 
                     onClick={acceptAll}
-                    className="w-full sm:w-auto px-2 sm:px-6"
+                    className="w-full sm:w-auto px-1 sm:px-6 whitespace-nowrap text-[14px] sm:text-[15px]"
                   >
                     <Check className="hidden sm:inline mr-2 h-4 w-4" />
                     Tout accepter
                   </Button>
                   <Button 
-                    variant="outline" 
+                    variant="verre" 
                     onClick={rejectAll}
-                    className="w-full sm:w-auto px-2 sm:px-6"
+                    className="w-full sm:w-auto px-1 sm:px-6 whitespace-nowrap text-[14px] sm:text-[15px]"
                   >
                     Refuser
                   </Button>
                   <Button 
                     variant="ghost" 
                     onClick={() => setShowSettings(true)}
-                    className="w-full sm:w-auto px-2 sm:px-6"
+                    className="w-full sm:w-auto px-1 sm:px-6 whitespace-nowrap text-[14px] sm:text-[15px]"
                   >
                     <Settings className="hidden sm:inline mr-2 h-4 w-4" />
                     Personnaliser
@@ -149,14 +149,14 @@ const CookieBanner = () => {
           </div>
           
           {/* Lien vers politique de confidentialité */}
-          <div className="border-t border-border px-3 sm:px-4 md:px-6 py-2 sm:py-3 bg-secondary/30 rounded-b-sm">
+          <div className="border-t border-foreground/10 px-3 sm:px-4 md:px-6 py-2 sm:py-3 bg-foreground/[0.04]">
             <p className="text-sm text-muted-foreground">
               En savoir plus sur notre{" "}
-              <Link to="/confidentialite" className="text-primary underline hover:text-primary/80">
+              <Link to="/confidentialite" className="text-turquoise underline underline-offset-4 hover:text-foreground">
                 politique de confidentialité
               </Link>{" "}
               et notre{" "}
-              <Link to="/cgu" className="text-primary underline hover:text-primary/80">
+              <Link to="/cgu" className="text-turquoise underline underline-offset-4 hover:text-foreground">
                 politique d'utilisation des cookies
               </Link>.
             </p>
@@ -169,7 +169,7 @@ const CookieBanner = () => {
         <DialogContent className="sm:max-w-[500px]">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
-              <Settings className="h-5 w-5 text-primary" />
+              <Settings className="h-5 w-5 text-turquoise" />
               Préférences des cookies
             </DialogTitle>
             <DialogDescription>
@@ -226,7 +226,7 @@ const CookieBanner = () => {
           </div>
           
           <div className="flex flex-col-reverse sm:flex-row gap-3 pt-4 border-t">
-            <Button variant="outline" onClick={rejectAll} className="flex-1">
+            <Button variant="verre" onClick={rejectAll} className="flex-1">
               Tout refuser
             </Button>
             <Button onClick={savePreferences} className="flex-1">

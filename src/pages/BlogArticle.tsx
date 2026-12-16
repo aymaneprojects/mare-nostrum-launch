@@ -5,6 +5,7 @@ import { ArrowLeft, Calendar, Clock, Share2, RefreshCw, Linkedin, Facebook, Twit
 import Breadcrumbs from "@/components/Breadcrumbs";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import PageHero from "@/components/PageHero";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import EnhancedSEOHead from "@/components/EnhancedSEOHead";
@@ -112,14 +113,14 @@ const BlogArticle = () => {
         />
         <Header />
         <main id="contenu" className="flex-1" aria-busy="true">
-          <div className="h-[40vh] md:h-[50vh] bg-muted animate-pulse motion-reduce:animate-none" aria-hidden="true" />
+          <div className="h-[40vh] md:h-[50vh] bg-[hsl(var(--mn-ivory)/0.06)] animate-pulse motion-reduce:animate-none" aria-hidden="true" />
           <div className="container mx-auto px-4 max-w-4xl py-10 space-y-4" aria-hidden="true">
-            <div className="h-10 w-3/4 rounded bg-muted animate-pulse motion-reduce:animate-none" />
+            <div className="h-10 w-3/4 rounded bg-[hsl(var(--mn-ivory)/0.06)] animate-pulse motion-reduce:animate-none" />
             {[0, 1, 2, 3, 4, 5].map((i) => (
-              <div key={i} className={`h-4 rounded bg-muted animate-pulse motion-reduce:animate-none ${i === 5 ? "w-2/3" : "w-full"}`} />
+              <div key={i} className={`h-4 rounded bg-[hsl(var(--mn-ivory)/0.06)] animate-pulse motion-reduce:animate-none ${i === 5 ? "w-2/3" : "w-full"}`} />
             ))}
           </div>
-          <p className="container mx-auto px-4 max-w-4xl pb-16 text-muted-foreground" role="status">Chargement de l'article...</p>
+          <p className="container mx-auto px-4 max-w-4xl pb-16 text-foreground/70" role="status">Chargement de l'article...</p>
         </main>
         <Footer />
       </div>
@@ -137,10 +138,10 @@ const BlogArticle = () => {
         />
         <Header />
         <main id="contenu" className="flex-1 flex flex-col">
-        <section className="flex-1 flex items-center justify-center py-16 md:py-24 bg-gradient-to-br from-secondary/30 via-background to-secondary/20">
+        <section className="flex-1 flex items-center justify-center py-16 md:py-24 ">
           <div className="container mx-auto px-4 text-center">
             <h1 className="text-4xl font-bold text-foreground mb-4">Article non trouvé</h1>
-            <p className="text-muted-foreground mb-8">L'article que vous recherchez n'existe pas.</p>
+            <p className="text-foreground/70 mb-8">L'article que vous recherchez n'existe pas.</p>
             <Button asChild>
               <Link to="/blog">
                 <ArrowLeft className="mr-2 h-5 w-5" />
@@ -179,7 +180,7 @@ const BlogArticle = () => {
   const partA = assainirHtml(contentHtml.slice(0, enBrefEnd));
   const partB = assainirHtml(contentHtml.slice(enBrefEnd, Math.max(ctaAt, enBrefEnd)));
   const partC = assainirHtml(contentHtml.slice(Math.max(ctaAt, enBrefEnd)));
-  const articleClass = "blog-article-content [&_.en-bref]:mb-8 [&_.en-bref]:rounded-sm [&_.en-bref]:border [&_.en-bref]:border-border [&_.en-bref]:bg-secondary/30 [&_.en-bref]:p-4 [&_h2]:scroll-mt-24 [&_h3]:scroll-mt-24 [&_table]:block [&_table]:overflow-x-auto";
+  const articleClass = "blog-article-content [&_p]:!text-foreground/85 [&_p]:!leading-[1.8] [&_li]:text-foreground/85 [&_h2]:!border-border [&_h2::before]:!bg-turquoise [&_h3]:!text-foreground [&_em]:!text-turquoise [&_a]:!text-turquoise [&_a]:!underline [&_a]:decoration-turquoise/50 [&_a]:underline-offset-4 [&_a:hover]:decoration-turquoise [&_td]:!text-foreground/80 [&_th]:!bg-[hsl(var(--mn-ivory)/0.06)] [&_code]:!bg-[hsl(var(--mn-ivory)/0.08)] [&_code]:!text-turquoise [&_.en-bref]:mb-8 [&_.en-bref]:rounded-xl [&_.en-bref]:border [&_.en-bref]:border-turquoise/30 [&_.en-bref]:bg-turquoise/5 [&_.en-bref]:p-5 [&_h2]:scroll-mt-24 [&_h3]:scroll-mt-24 [&_table]:block [&_table]:overflow-x-auto";
 
   const showUpdated = article.updated_at && article.updated_at.slice(0, 10) !== article.published_at.slice(0, 10);
   const fmtDate = (d: string) => new Date(d).toLocaleDateString("fr-FR", { year: "numeric", month: "long", day: "numeric" });
@@ -201,9 +202,9 @@ const BlogArticle = () => {
   };
   const aiRow = (
     <div className="my-8 flex flex-wrap items-center gap-2">
-      <span className="text-sm text-muted-foreground">Résumer cet article avec</span>
+      <span className="text-sm text-foreground/70">Résumer cet article avec</span>
       {AI_TARGETS.map((a) => (
-        <Button key={a.name} variant="outline" size="sm" asChild>
+        <Button key={a.name} variant="verre" size="sm" asChild>
           <a href={a.url + aiPrompt} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2">
             <a.Logo className="h-4 w-4 shrink-0" />
             {a.name}
@@ -283,59 +284,57 @@ const BlogArticle = () => {
       />
       <Header />
       <main id="contenu" className="flex-1">
-      <Breadcrumbs items={[{ label: "Blog", href: "/blog" }, { label: article.title, href: `/blog/${article.slug}` }]} />
+      <PageHero
+        size="sm"
+        breadcrumbs={<Breadcrumbs items={[{ label: "Blog", href: "/blog" }, { label: article.title, href: `/blog/${article.slug}` }]} />}
+        title={noEmDash(article.title)}
+        meta={<Badge>{article.category}</Badge>}
+      />
 
-      {/* Hero avec image */}
-      <section className="relative h-[40vh] md:h-[50vh] overflow-hidden">
-        <img
-          src={optimizeImageUrl(article.image, 1200)}
-          alt={article.title}
-          width={1200}
-          height={630}
-          loading="eager"
-          decoding="async"
-          fetchPriority="high"
-          sizes="100vw"
-          className="w-full h-full object-cover"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-transparent"></div>
-        <div className="absolute bottom-0 left-0 right-0 p-6 md:p-12">
-          <div className="container mx-auto max-w-4xl">
-            <Badge className="mb-4">{article.category}</Badge>
-            <h1 className="text-3xl md:text-5xl font-bold text-foreground mb-4">
-              {noEmDash(article.title)}
-            </h1>
-          </div>
+      {/* Image de couverture : s'ouvre au défilement */}
+      <div className="mn-cadre -mt-4 md:-mt-8">
+        <div className="mx-auto max-w-5xl overflow-hidden rounded-[18px] border border-border" data-r="masque">
+          <img
+            src={optimizeImageUrl(article.image, 1200)}
+            alt={article.title}
+            width={1200}
+            height={630}
+            loading="eager"
+            decoding="async"
+            fetchPriority="high"
+            sizes="100vw"
+            className="w-full aspect-[16/8] object-cover"
+          />
         </div>
-      </section>
+      </div>
 
       {/* Contenu de l'article */}
-      <section className="py-16 md:py-24 bg-background">
-        <div className="container mx-auto px-4">
-          <div className="lg:grid lg:grid-cols-[13rem_minmax(0,48rem)_16rem] lg:gap-10 lg:justify-center">
+      <section className="mn-section-serree">
+        <div className="mn-cadre">
+          <div className="lg:grid lg:grid-cols-[13rem_minmax(0,68ch)_16rem] lg:gap-10 lg:justify-center">
             {/* Sommaire desktop */}
             {toc.length > 0 && (
               <nav aria-label="Sommaire" className="hidden lg:block sticky top-24 self-start max-h-[calc(100dvh-8rem)] overflow-y-auto text-sm">
-                <p className="font-semibold text-foreground mb-3">Sommaire</p>
-                <ol className="space-y-2">
+                <p className="mn-eyebrow-turquoise mb-4">Sommaire</p>
+                <ol className="space-y-2 border-l border-border">
                   {toc.map((t) => (
-                    <li key={t.id} className={t.level === 3 ? "pl-3" : ""}>
-                      <a href={`#${t.id}`} className="text-muted-foreground hover:text-primary transition-colors">{t.text}</a>
+                    <li key={t.id} className={t.level === 3 ? "pl-7" : "pl-4"}>
+                      <a href={`#${t.id}`} className="text-foreground/65 hover:text-turquoise transition-colors">{t.text}</a>
                     </li>
                   ))}
                 </ol>
               </nav>
             )}
-          <div className="max-w-3xl mx-auto w-full lg:col-start-2 lg:row-start-1">
+          <div className="mx-auto w-full max-w-[68ch] lg:col-start-2 lg:row-start-1">
             {/* Navigation */}
             <div className="flex items-center justify-between mb-8">
-              <Button variant="ghost" asChild>
+              <Button variant="verre" size="sm" asChild>
                 <Link to="/blog">
                   <ArrowLeft className="mr-2 h-4 w-4" />
                   Retour au blog
                 </Link>
               </Button>
-              <Button variant="outline" size="sm" onClick={async () => {
+              <Button variant="verre" size="sm" onClick={async () => {
                 const shareUrl = window.location.href;
                 const shareTitle = article.title;
                 
@@ -373,10 +372,10 @@ const BlogArticle = () => {
 
             {/* Auteur, relecture, date */}
             <div className="flex items-center gap-4 mb-4">
-              <div aria-hidden="true" className="h-12 w-12 shrink-0 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-semibold">
+              <div aria-hidden="true" className="h-12 w-12 shrink-0 rounded-full bg-turquoise/15 text-turquoise ring-1 ring-turquoise/30 flex items-center justify-center font-semibold">
                 {article.author.trim().charAt(0).toUpperCase()}
               </div>
-              <div className="text-sm text-muted-foreground">
+              <div className="text-sm text-foreground/70">
                 <p className="text-foreground font-semibold">Écrit par {article.author}</p>
                 {reviewedBy && (
                   <p>Relu par {reviewedBy}{reviewedByTitle ? `, ${reviewedByTitle}` : ""}</p>
@@ -403,25 +402,25 @@ const BlogArticle = () => {
             {/* Partage par réseau */}
             <div className="mb-8 flex flex-wrap items-center gap-2">
               {shareLinks.map(({ name, Icon, href }) => (
-                <Button key={name} variant="outline" size="icon" asChild>
+                <Button key={name} variant="verre" size="icon" asChild>
                   <a href={href} target="_blank" rel="noopener noreferrer" aria-label={`Partager sur ${name}`}>
                     <Icon className="h-4 w-4" aria-hidden="true" />
                   </a>
                 </Button>
               ))}
-              <Button variant="outline" size="icon" onClick={copyLink} aria-label="Copier le lien">
+              <Button variant="verre" size="icon" onClick={copyLink} aria-label="Copier le lien">
                 <Link2 className="h-4 w-4" aria-hidden="true" />
               </Button>
             </div>
 
             {/* Sommaire mobile */}
             {toc.length > 0 && (
-              <details className="lg:hidden mb-6 rounded-sm border border-border p-4">
+              <details className="lg:hidden mb-6 rounded-xl border border-border bg-[hsl(var(--mn-ivory)/0.03)] p-4">
                 <summary className="cursor-pointer font-semibold text-foreground">Sommaire</summary>
                 <ol className="mt-3 space-y-2 text-sm">
                   {toc.map((t) => (
                     <li key={t.id} className={t.level === 3 ? "pl-3" : ""}>
-                      <a href={`#${t.id}`} className="text-muted-foreground hover:text-primary transition-colors">{t.text}</a>
+                      <a href={`#${t.id}`} className="text-foreground/70 hover:text-turquoise transition-colors">{t.text}</a>
                     </li>
                   ))}
                 </ol>
@@ -430,7 +429,7 @@ const BlogArticle = () => {
 
             {/* Extrait (seulement s'il n'est pas répété dans le contenu) */}
             {showExcerpt && (
-              <p className="text-xl text-muted-foreground mb-8 leading-relaxed border-l-4 border-primary pl-4">
+              <p className="text-xl text-foreground/80 mb-8 leading-relaxed border-l-2 border-turquoise pl-5">
                 {noEmDash(cleanMarkdown(article.excerpt))}
               </p>
             )}
@@ -440,9 +439,9 @@ const BlogArticle = () => {
             {aiRow}
             <article className={articleClass} dangerouslySetInnerHTML={{ __html: partB }} />
             {hasCta && (
-              <div className="my-10 p-6 bg-secondary/40 rounded-sm border border-border">
+              <div className="my-10 p-6 rounded-[18px] border border-turquoise/30 bg-turquoise/5">
                 <p className="text-lg font-semibold text-foreground mb-4">Où en est vraiment votre projet ?</p>
-                <Button asChild>
+                <Button asChild variant="secondary">
                   <Link to="/diagnostic">Démarrer mon diagnostic</Link>
                 </Button>
               </div>
@@ -450,22 +449,22 @@ const BlogArticle = () => {
             {partC && <article className={articleClass} dangerouslySetInnerHTML={{ __html: partC }} />}
 
             {/* CTA */}
-            <div className="mt-12 p-8 bg-gradient-to-br from-primary/10 to-accent/10 rounded-sm border border-border">
+            <div className="mn-panneau mt-12 p-8">
               <h3 className="text-xl font-bold text-foreground mb-3">
                 Besoin d'accompagnement pour votre projet ?
               </h3>
-              <p className="text-muted-foreground mb-4">
+              <p className="text-foreground/70 mb-4">
                 Mare Nostrum accompagne les entrepreneurs et les écoles dans le développement de projets à impact.
               </p>
-              <Button asChild>
+              <Button asChild variant="secondary">
                 <Link to="/contact">Nous contacter</Link>
               </Button>
             </div>
           </div>
             {/* CTA collant desktop */}
-            <aside className="hidden lg:block sticky top-24 self-start lg:col-start-3 lg:row-start-1 rounded-sm border border-border p-4">
+            <aside className="hidden lg:block sticky top-24 self-start lg:col-start-3 lg:row-start-1 mn-panneau p-5">
               <p className="font-semibold text-foreground mb-3">Besoin d'accompagnement pour votre projet ?</p>
-              <Button asChild className="w-full px-4"><Link to="/diagnostic">Démarrer mon diagnostic</Link></Button>
+              <Button asChild variant="secondary" className="w-full px-4"><Link to="/diagnostic">Démarrer mon diagnostic</Link></Button>
             </aside>
           </div>
         </div>
@@ -473,21 +472,21 @@ const BlogArticle = () => {
 
       {/* Articles similaires */}
       {relatedArticles.length > 0 && (
-        <section className="py-16 md:py-24 bg-secondary/30">
-          <div className="container mx-auto px-4">
-            <h2 className="text-2xl font-bold text-foreground mb-8 text-center">
+        <section className="mn-section border-t border-border">
+          <div className="mn-cadre">
+            <h2 className="mn-titre-section text-foreground mb-10 md:mb-14" data-r>
               Continuer à lire
             </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
               {relatedArticles.map((related) => {
                 const cleanRelatedExcerpt = related.excerpt?.replace(/<[^>]*>/g, "").substring(0, 90);
                 return (
                   <Link
                     key={related.id}
                     to={`/blog/${related.slug}`}
-                    className="group mn-card card-interactive hover-lift overflow-hidden flex flex-col"
+                    className="mn-bento mn-spot group overflow-hidden flex flex-col" data-r
                   >
-                    <div className="h-44 overflow-hidden bg-secondary/50 shrink-0">
+                    <div className="h-44 overflow-hidden bg-[hsl(var(--mn-ivory)/0.04)] shrink-0">
                       {related.image && (
                         <img
                           src={optimizeImageUrl(related.image, 400)}
@@ -496,17 +495,17 @@ const BlogArticle = () => {
                           decoding="async"
                           width={400}
                           height={176}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 motion-reduce:transition-none"
                         />
                       )}
                     </div>
                     <div className="p-4 flex flex-col flex-1">
                       <Badge variant="outline" className="mb-2 w-fit text-xs">{related.category}</Badge>
-                      <h3 className="font-semibold text-sm text-foreground line-clamp-2 group-hover:text-primary transition-colors mb-2">
+                      <h3 className="font-semibold text-base text-foreground line-clamp-2 mb-2">
                         {related.title}
                       </h3>
                       {cleanRelatedExcerpt && (
-                        <p className="text-xs text-muted-foreground line-clamp-2 mt-auto">{cleanRelatedExcerpt}</p>
+                        <p className="text-sm text-foreground/65 line-clamp-2 mt-auto">{cleanRelatedExcerpt}</p>
                       )}
                     </div>
                   </Link>
