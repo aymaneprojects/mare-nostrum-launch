@@ -533,7 +533,13 @@ All colors MUST be HSL.
       radial-gradient(ellipse 40% 40% at 85% 10%, hsl(var(--mn-nuit) / 0.9), transparent 70%);
     animation: mn-respire 12s var(--ease-mn) infinite alternate;
   }
-  .mn-fond-heros::after {
+  /* 16 déc. : plus de grille ni de faisceaux dans les héros (Notion, Framer, Apple : fond net). */
+  .mn-fond-heros::after { display: none; }
+  .mn-faisceau { display: none !important; }
+  .mn-seulement-clair { display: none; }
+  html[data-theme="clair"] .mn-seulement-clair { display: revert; }
+  html[data-theme="clair"] .mn-seulement-sombre { display: none; }
+  .mn-fond-heros-ancien::after {
     content: ""; position: absolute; inset: 0;
     background-image:
       linear-gradient(hsl(var(--mn-voile) / 0.045) 1px, transparent 1px),

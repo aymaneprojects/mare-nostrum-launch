@@ -12,7 +12,9 @@ import fondWorkshop from "@/assets/formation-workshop.jpg";
 import Footer from "@/components/Footer";
 import EnhancedSEOHead from "@/components/EnhancedSEOHead";
 
-import logoNiteo from "@/assets/niteo/logo-niteo-2026.png";
+import logoNiteo from "@/assets/niteo/logo-niteo-2026-sur-sombre.png";
+import { MosaiqueHeros } from "@/components/PageHero";
+import logoNiteoClair from "@/assets/niteo/logo-niteo-2026-sur-clair.png";
 import bertrandSerp from "@/assets/niteo/bertrand-serp.png";
 import alexisJanicot from "@/assets/team/alexis-janicot.png";
 import aymaneAbdennour from "@/assets/niteo/aymane-abdennour.jpeg";
@@ -326,17 +328,17 @@ const NiteoCandidature = () => {
       <main id="contenu" className="flex-1">
 
       {/* ===== HERO ===== */}
-      <section className="relative overflow-hidden -mt-24 pt-36 pb-16 md:-mt-28 md:pt-52 md:pb-28">
-        <div className="absolute inset-y-0 right-0 hidden w-1/2 md:block"><FondPhoto src={fondFresque} cote="plein" /></div>
+      <section className="relative overflow-hidden -mt-24 pt-36 pb-16 md:-mt-28 md:pt-40 md:pb-20">
         <div className="mn-fond-heros" aria-hidden="true">
           <span className="mn-faisceau" style={{ left: "10%" }} />
           <span className="mn-faisceau" style={{ left: "50%" }} />
           <span className="mn-faisceau" style={{ left: "80%" }} />
         </div>
         <div className="mn-cadre relative z-10">
-          <div className="max-w-4xl">
-            <div className="mn-zone-sombre mn-entree mb-8 inline-flex rounded-2xl bg-[hsl(var(--mn-ink))] px-6 py-3 ring-1 ring-border" style={{ ["--i" as string]: 0 }}>
-              <img src={logoNiteo} alt="Logo Niteo Toulouse 2026" className="h-16 md:h-24 w-auto" />
+          <div className="max-w-5xl">
+            <div className="mn-entree mb-6" style={{ ["--i" as string]: 0 }}>
+              <img src={logoNiteo} alt="Logo Niteo Toulouse 2026" width={911} height={475} className="mn-seulement-sombre h-12 md:h-14 w-auto" />
+              <img src={logoNiteoClair} alt="Logo Niteo Toulouse 2026" width={911} height={475} className="mn-seulement-clair h-12 md:h-14 w-auto" />
             </div>
             <h1 className="mn-titre-heros mn-entree text-foreground mb-6 break-words" style={{ ["--i" as string]: 2 }}>
               Apprends à transformer ton idée en projet qui génère des revenus
@@ -357,6 +359,7 @@ const NiteoCandidature = () => {
             </div>
             <p className="mn-entree text-muted-foreground text-sm mt-4" style={{ ["--i" as string]: 4 }}>4ème édition - coming soon</p>
           </div>
+          <div className="mt-12 md:mt-16"><MosaiqueHeros premiere={fondFresque} /></div>
         </div>
       </section>
 
