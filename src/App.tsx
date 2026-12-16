@@ -78,6 +78,8 @@ const Roue = lazy(() => import("./pages/Roue"));
 const LiveHome = lazy(() => import("./pages/live/LiveHome"));
 const LivePublic = lazy(() => import("./pages/live/LivePublic"));
 import ErrorBoundary from "@/components/ErrorBoundary";
+import logoClair from "@/assets/logo.png";
+import logoSombre from "@/assets/logo-sur-sombre.png";
 const LiveScreen = lazy(() => import("./pages/live/LiveScreen"));
 const LiveRegie = lazy(() => import("./pages/live/LiveRegie"));
 const LiveConducteur = lazy(() => import("./pages/live/LiveConducteur"));
@@ -119,18 +121,19 @@ const allerAuContenu = (e: React.MouseEvent<HTMLAnchorElement>) => {
   main.scrollIntoView();
 };
 
-// Squelette sans texte affiché pendant le chargement d'une page : barre de menu + bloc de contenu.
-const SqueletteChargement = () => (
-  <div className="min-h-dvh bg-background" aria-hidden="true">
-    <div className="px-4 pt-4"><div className="mx-auto h-14 max-w-7xl rounded-2xl bg-muted/70 md:h-16" /></div>
-    <div className="mx-auto mt-10 max-w-4xl space-y-4 px-4">
-      <div className="h-10 w-2/3 animate-pulse rounded bg-muted motion-reduce:animate-none" />
-      <div className="h-4 w-full animate-pulse rounded bg-muted motion-reduce:animate-none" />
-      <div className="h-4 w-5/6 animate-pulse rounded bg-muted motion-reduce:animate-none" />
-      <div className="h-48 w-full animate-pulse rounded-2xl bg-muted/70 motion-reduce:animate-none" />
+// Écran de chargement (Vercel, Linear, GitHub) : rien pendant 200 ms (pas de clignotement
+// si la page arrive vite), puis une fine barre turquoise en haut et le logo qui respire au centre.
+const EcranChargement = () => {
+  const clair = document.documentElement.dataset.theme === "clair";
+  return (
+    <div className="mn-chargement min-h-dvh bg-background" role="status" aria-label="Chargement">
+      <div className="mn-chargement-barre" />
+      <div className="flex min-h-dvh items-center justify-center">
+        <img src={clair ? logoClair : logoSombre} alt="" width={168} height={48} className="mn-chargement-logo h-12 w-auto" />
+      </div>
     </div>
-  </div>
-);
+  );
+};
 
 // Composant racine : mesure d'audience et effets globaux
 const AppContent = () => {
@@ -194,7 +197,7 @@ const AppContent = () => {
         className={cn("mn-page", bare ? undefined : "pb-[calc(4rem+env(safe-area-inset-bottom))] md:pb-0")}
       >
       <ErrorBoundary key={location.pathname}>
-      <Suspense fallback={<SqueletteChargement />}>
+      <Suspense fallback={<EcranChargement />}>
       <Routes>
         <Route path="/" element={<Index />} />
         <Route path="/education" element={<Education />} />
