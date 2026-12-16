@@ -3,7 +3,6 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, GraduationCap, TrendingUp, Users, Target, Lightbulb, Globe, ShieldCheck, Star, Award, MapPin, Rocket, Compass, Bot } from "lucide-react";
 import photoFresque from "@/assets/fresque-1.jpg";
-import photoAtelier from "@/assets/formation-workshop.jpg";
 import FondPhoto from "@/components/FondPhoto";
 import photoFondChiffres from "@/assets/atelier-rose.jpg";
 import photoFondAppel from "@/assets/fresque-doctorant.jpg";
@@ -28,6 +27,7 @@ import moovjeeLogo from "@/assets/partners/moovjee.png";
 const HeroMap = lazy(() => import("@/components/HeroMap"));
 import PainPoints from "@/components/PainPoints";
 import ImpactStats from "@/components/ImpactStats";
+import { photoPour } from "@/data/photos";
 const Index = () => {
 
   const homePageSchema = [
@@ -179,7 +179,7 @@ const Index = () => {
 
           <div className="grid gap-4 md:grid-cols-6 md:auto-rows-[minmax(240px,auto)]">
             {[
-              { title: "Incubation", description: "Niteo : programme d’accompagnement", Icon: Rocket, href: "/niteo", place: "md:col-span-4 md:row-span-2", photo: photoAtelier },
+              { title: "Incubation", description: "Niteo : programme d’accompagnement", Icon: Rocket, href: "/niteo", place: "md:col-span-4 md:row-span-2", photo: photoFresque },
               { title: "Formation professionnelle", description: "Certifié Qualiopi", Icon: GraduationCap, href: "/education", place: "md:col-span-2" },
               { title: "Expertise", description: "Pôle d’expertise et d’ingénierie pour l’enseignement supérieur", Icon: Compass, href: "/expertise", place: "md:col-span-2" },
               { title: "Logiciel IA", description: "Veluo : agent IA des chefs de projet et des entrepreneurs", Icon: Bot, href: "https://veluo.marenostrum.tech/", place: "md:col-span-3" },
@@ -189,7 +189,7 @@ const Index = () => {
                 <>
                   {photo && (
                     <>
-                      <img src={photo} alt="" aria-hidden="true" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover opacity-50 transition-transform duration-[1.2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105 motion-reduce:transition-none" />
+                      <img src={photoPour(photo).src} srcSet={photoPour(photo).srcSet || undefined} sizes="(min-width: 768px) 60vw, 100vw" alt="" aria-hidden="true" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover opacity-50 transition-transform duration-[1.2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105 motion-reduce:transition-none" />
                       <div aria-hidden="true" className="absolute inset-0" style={{ background: "linear-gradient(180deg, hsl(var(--mn-ink) / 0.05) 0%, hsl(var(--mn-ink) / 0.95) 100%)" }} />
                     </>
                   )}
@@ -225,7 +225,7 @@ const Index = () => {
       <section className="mn-section">
         <div className="mn-cadre grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
           <figure className="relative aspect-[4/5] overflow-hidden rounded-[18px]" data-r="masque">
-            <img src={photoFresque} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" />
+            <img src={photoPour(photoFresque).src} srcSet={photoPour(photoFresque).srcSet || undefined} sizes="(min-width: 1024px) 50vw, 100vw" alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" />
           </figure>
           <div>
             <h2 className="mn-titre-section text-foreground mb-8" data-r>
