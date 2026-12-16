@@ -1,5 +1,13 @@
-import FondPhoto from "@/components/FondPhoto";
 import { ReactNode } from "react";
+import atelierRose from "@/assets/atelier-rose.jpg";
+import formationWorkshop from "@/assets/formation-workshop.jpg";
+import fresque1 from "@/assets/fresque-1.jpg";
+import fresqueDoctorant from "@/assets/fresque-doctorant.jpg";
+import francophonieScientifique from "@/assets/francophonie-scientifique.jpg";
+import ylookProgramme from "@/assets/ylook-programme.jpg";
+
+/* Photos réelles du site, dans l'ordre de rotation de la mosaïque des héros. */
+const PHOTOS = [fresqueDoctorant, atelierRose, ylookProgramme, fresque1, formationWorkshop, francophonieScientifique];
 
 interface PageHeroProps {
   eyebrow?: string;
@@ -16,7 +24,7 @@ interface PageHeroProps {
   size?: "sm" | "md" | "lg";
   /** Visuel (photo, mosaïque) affiché à droite sur grand écran ; sans lui, le rendu est inchangé. */
   visuel?: React.ReactNode;
-  /** Photo d'arrière-plan atténuée (côté droit, fondue) ; voir FondPhoto. */
+  /** Grande photo nette affichée sous le texte (Notion, Framer, GitHub) ; ignorée si `visuel` est fourni. */
   fond?: string;
 }
 
@@ -29,10 +37,7 @@ const PageHero = ({ title, subtitle, ctas, breadcrumbs, meta, align = "left", si
 
   return (
     <section className={`relative overflow-hidden -mt-24 md:-mt-28 ${py}`}>
-      {fond && <FondPhoto src={fond} cote={visuel ? "plein" : "droite"} />}
       <div className="mn-fond-heros" aria-hidden="true">
-        <span className="mn-faisceau" style={{ left: "15%" }} />
-        <span className="mn-faisceau" style={{ left: "55%" }} />
       </div>
       <div className={`mn-cadre relative z-10 pt-24 md:pt-28 ${visuel ? "lg:grid lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-center lg:gap-16" : ""}`}>
         <div className={`${visuel ? "max-w-2xl" : "max-w-4xl"} ${gauche ? "text-left" : "mx-auto text-center"}`}>
@@ -65,6 +70,11 @@ const PageHero = ({ title, subtitle, ctas, breadcrumbs, meta, align = "left", si
         </div>
         {visuel && <div className="mn-entree mt-10 lg:mt-0" style={etape(2)}>{visuel}</div>}
       </div>
+      {fond && !visuel && (
+        <div className="mn-cadre relative z-10 mt-12 md:mt-16">
+          <MosaiqueHeros premiere={fond} />
+        </div>
+      )}
     </section>
   );
 };
@@ -81,3 +91,25 @@ export const HeroPhoto = ({ srcs }: { srcs: string[] }) => (
     ))}
   </div>
 );
+
+/** Rangée de 3 photos nettes sous le texte du héros (Apple, Airbnb) : la photo de la page d'abord,
+ *  puis les deux suivantes de la rotation. Les photos du site sont petites (600-1200 px) :
+ *  3 colonnes les gardent nettes, là où une seule photo pleine largeur serait floue. */
+export const MosaiqueHeros = ({ premiere }: { premiere: string }) => {
+  const i = Math.max(0, PHOTOS.indexOf(premiere));
+  const autres = PHOTOS.filter((p) => p !== premiere);
+  const suite = [autres[i % autres.length], autres[(i + 1) % autres.length]];
+  return (
+    <div className="grid gap-3 md:grid-cols-3 md:gap-4" aria-hidden="true">
+      {[premiere, ...suite].map((src, n) => (
+        <div
+          key={src}
+          className={`mn-entree overflow-hidden rounded-2xl ring-1 ring-border aspect-[4/3] ${n > 0 ? "hidden md:block" : ""}`}
+          style={{ ["--i" as string]: 4 + n } as React.CSSProperties}
+        >
+          <img src={src} alt="" loading="eager" decoding="async" className="h-full w-full object-cover transition-transform duration-700 ease-out hover:scale-[1.03] motion-reduce:transition-none" />
+        </div>
+      ))}
+    </div>
+  );
+};

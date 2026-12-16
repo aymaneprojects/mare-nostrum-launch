@@ -7,12 +7,12 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { supabase } from "@/integrations/supabase/client";
 import Header from "@/components/Header";
-import FondPhoto from "@/components/FondPhoto";
 import fondFresque from "@/assets/fresque-1.jpg";
 import Footer from "@/components/Footer";
 import EnhancedSEOHead from "@/components/EnhancedSEOHead";
 import { CheckCircle2, Calendar, MapPin, Clock, ArrowRight, Loader2, Trophy, Users } from "lucide-react";
-import logoNiteo from "@/assets/niteo/logo-niteo-2026.png";
+import logoNiteo from "@/assets/niteo/logo-niteo-2026-sur-sombre.png";
+import logoNiteoClair from "@/assets/niteo/logo-niteo-2026-sur-clair.png";
 import { useAntiRobot } from "@/hooks/useAntiRobot";
 
 const stripeKey = import.meta.env.VITE_STRIPE_PUBLIC_KEY as string | undefined;
@@ -99,7 +99,6 @@ export default function NiteoReservation() {
           ].join(", "),
         }}
       >
-        <div className="absolute inset-y-0 right-0 hidden w-1/2 md:block"><FondPhoto src={fondFresque} cote="plein" /></div>
         <div className="mn-fond-heros" aria-hidden="true">
           <span className="mn-faisceau" style={{ left: "30%" }} />
           <span className="mn-faisceau" style={{ left: "70%" }} />
@@ -115,7 +114,8 @@ export default function NiteoReservation() {
 
             {/* ── Colonne gauche ── */}
             <div>
-              <img src={logoNiteo} alt="Niteo Toulouse 2026" className="h-16 md:h-20 mb-6" />
+              <img src={logoNiteo} alt="Niteo Toulouse 2026" width={911} height={475} className="mn-seulement-sombre h-14 md:h-16 w-auto mb-6" />
+              <img src={logoNiteoClair} alt="Niteo Toulouse 2026" width={911} height={475} className="mn-seulement-clair h-14 md:h-16 w-auto mb-6" />
               <div className="mn-eyebrow-light mb-4">Mardi 16 juin 2026</div>
               <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-primary-foreground mb-4 leading-tight">
                 Demo Day<br />Niteo Toulouse 2026

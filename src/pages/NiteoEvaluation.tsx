@@ -8,7 +8,7 @@ import { CheckCircle2, Loader2, Star, UserPlus, ChevronRight, Search, Check } fr
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import EnhancedSEOHead from "@/components/EnhancedSEOHead";
-import logoNiteo from "@/assets/niteo/logo-niteo-2026.png";
+import logoNiteo from "@/assets/niteo/logo-niteo-2026-sur-sombre.png";
 
 const AXES = [
   { key: "marche",       label: "Potentiel du marché",        desc: "Problématique identifiée, intérêt et traction des premiers clients, taille du marché, time to market, opportunité de marché, mode d'accès aux clients." },
@@ -211,7 +211,7 @@ export default function NiteoEvaluation() {
       {/* ── Barre jury */}
       <div className="mn-zone-sombre border-b border-border bg-[hsl(var(--mn-ink))] text-primary-foreground">
         <div className="h-16 px-4 flex items-center justify-between relative">
-          <img src={logoNiteo} alt="Niteo" className="h-12" />
+          <img src={logoNiteo} alt="Niteo" width={911} height={475} className="h-8 w-auto" />
 
           <div className="absolute left-1/2 -translate-x-1/2">
             <span className="text-primary-foreground/80 text-sm font-semibold">Jury</span>

@@ -4,7 +4,6 @@ import { Calendar, User, ArrowRight, Search, ChevronLeft, ChevronRight } from "l
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import PageHero from "@/components/PageHero";
-import photoFond from "@/assets/francophonie-scientifique.jpg";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
@@ -117,7 +116,6 @@ const Blog = () => {
         title="Blog Entrepreneuriat"
         subtitle="Guides pratiques et ressources pour réussir votre aventure entrepreneuriale"
         eyebrow="Ressources · Stratégie · Impact"
-        fond={photoFond}
       />
 
       {/* Recherche + filtres : une seule ligne d'onglets défilants, recherche à droite (Vercel / Stripe) */}
