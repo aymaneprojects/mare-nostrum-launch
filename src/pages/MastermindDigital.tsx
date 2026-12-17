@@ -16,6 +16,7 @@ const MastermindDigital = () => {
   return (
     <div className="min-h-dvh flex flex-col bg-background">
       <EnhancedSEOHead
+        sansFilAuto
         title="Mastermind digital pour jeunes entrepreneurs | Mare Nostrum"
         description="Formation 100 % à distance de 39 h pour jeunes créateurs d'entreprise francophones : codéveloppement, mentorat et réseau international de pairs."
         keywords="mastermind digital entrepreneur, codéveloppement à distance, jeunes entrepreneurs francophones, mentorat entrepreneur en ligne"

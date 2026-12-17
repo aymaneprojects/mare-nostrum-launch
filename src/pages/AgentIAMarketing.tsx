@@ -13,6 +13,7 @@ const AgentIAMarketing = () => {
     <FichePageFormation
       seo={
         <EnhancedSEOHead
+          sansFilAuto
           title="Formation agent IA marketing, à distance | Mare Nostrum"
           description="Formation de 44 heures à distance pour concevoir, construire et déployer un agent IA marketing appliqué à son propre cas."
           keywords="formation agent IA marketing toulouse, formation agent IA marketing, IA générative, automatisation marketing, n8n, prompt engineering, formation IA à distance"

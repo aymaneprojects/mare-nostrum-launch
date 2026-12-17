@@ -12,6 +12,8 @@ interface EnhancedSEOHeadProps {
   structuredData?: object | object[];
   faqSchema?: Array<{ question: string; answer: string }>;
   disableAutoEnhancement?: boolean;
+  /** La page affiche <Breadcrumbs>, qui publie déjà son fil d'Ariane. */
+  sansFilAuto?: boolean;
 }
 
 /**
@@ -33,7 +35,8 @@ const EnhancedSEOHead = ({
   noindex = false,
   structuredData,
   faqSchema,
-  disableAutoEnhancement = false
+  disableAutoEnhancement = false,
+  sansFilAuto = false
 }: EnhancedSEOHeadProps) => {
   const location = useLocation();
   
@@ -61,10 +64,13 @@ const EnhancedSEOHead = ({
     path: location.pathname
   });
   
-  // Combiner les structured data
+  // Combiner les structured data. Une page qui fournit déjà son fil d'Ariane
+  // garde le sien : deux BreadcrumbList sur une même page brouillent Google.
+  const propres = Array.isArray(structuredData) ? structuredData : structuredData ? [structuredData] : [];
+  const aSonFil = sansFilAuto || propres.some((d) => (d as { "@type"?: string })["@type"] === "BreadcrumbList");
   const allStructuredData = [
-    ...(Array.isArray(structuredData) ? structuredData : structuredData ? [structuredData] : []),
-    ...enhanced.structuredData
+    ...propres,
+    ...enhanced.structuredData.filter((d) => !aSonFil || (d as { "@type"?: string })["@type"] !== "BreadcrumbList")
   ];
   
   return (

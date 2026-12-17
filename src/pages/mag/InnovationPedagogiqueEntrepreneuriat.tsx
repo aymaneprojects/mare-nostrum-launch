@@ -34,6 +34,7 @@ const InnovationPedagogiqueEntrepreneuriat = () => {
   return (
     <div className="min-h-dvh flex flex-col">
       <EnhancedSEOHead
+        sansFilAuto
         title="Innovation pédagogique et entrepreneuriat | Mare Nostrum"
         description="Méthodes pédagogiques innovantes pour enseigner l'entrepreneuriat : design thinking, learning by doing, approches expérientielles."
         keywords="innovation pédagogique, enseignement entrepreneuriat, design thinking éducation, learning by doing, pédagogie active, formation entrepreneur"

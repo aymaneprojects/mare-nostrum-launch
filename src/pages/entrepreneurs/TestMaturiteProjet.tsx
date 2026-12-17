@@ -193,6 +193,7 @@ const TestMaturiteProjet = () => {
   return (
     <div className="min-h-dvh flex flex-col">
       <EnhancedSEOHead
+        sansFilAuto
         title="Test de maturité de projet entrepreneurial | Mare Nostrum"
         description="Évaluez la maturité de votre projet entrepreneurial en 5 minutes. Test gratuit pour découvrir le programme d'accompagnement adapté à votre situation."
         keywords="test projet entrepreneurial, évaluation startup, maturité projet, diagnostic entrepreneur, quiz entrepreneuriat"

@@ -34,6 +34,7 @@ const EntrepreneuriatSocialFrancophonie = () => {
   return (
     <div className="min-h-dvh flex flex-col">
       <EnhancedSEOHead
+        sansFilAuto
         title="Entrepreneuriat social en francophonie | Mare Nostrum"
         description="Analyse de l'entrepreneuriat social dans l'espace francophone : tendances, acteurs clés et opportunités pour les entrepreneurs à impact."
         keywords="entrepreneuriat social francophonie, startup impact afrique, économie sociale solidaire, entrepreneur social, innovation sociale francophone"

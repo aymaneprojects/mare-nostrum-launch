@@ -275,7 +275,8 @@ const BlogArticle = () => {
     <div className="min-h-dvh flex flex-col">
       <EnhancedSEOHead
         disableAutoEnhancement={true}
-        title={`${article.title} | Blog Entrepreneuriat Mare Nostrum`}
+        // Google coupe vers 60 caractères : la marque n'est ajoutée que si elle tient.
+        title={`${article.title} | Mare Nostrum`.length <= 65 ? `${article.title} | Mare Nostrum` : article.title}
         description={cleanExcerpt}
         keywords={articleKeywords}
         image={article.image}

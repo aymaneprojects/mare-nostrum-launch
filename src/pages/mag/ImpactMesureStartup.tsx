@@ -34,6 +34,7 @@ const ImpactMesureStartup = () => {
   return (
     <div className="min-h-dvh flex flex-col">
       <EnhancedSEOHead
+        sansFilAuto
         title="Mesurer l'impact social de sa startup | Mare Nostrum"
         description="Comment mesurer l'impact social de votre startup ? Découvrez les frameworks, KPIs et méthodologies pour quantifier votre contribution au bien commun."
         keywords="mesure impact social, KPIs startup impact, théorie du changement, SROI, indicateurs impact, reporting ESG, entreprise à mission"

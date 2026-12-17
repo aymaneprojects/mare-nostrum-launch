@@ -72,6 +72,7 @@ const MentoratIndividuel = () => {
   return (
     <div className="min-h-dvh flex flex-col">
       <EnhancedSEOHead
+        sansFilAuto
         title="Mentorat entrepreneur individuel | Mare Nostrum"
         description="Séances de mentorat individuelles avec des entrepreneurs expérimentés pour débloquer vos blocages et accélérer votre projet."
         keywords="mentorat entrepreneur, coaching startup, accompagnement individuel, mentor business, conseil entrepreneur"

@@ -13,6 +13,7 @@ const InitiationIA = () => {
     <FichePageFormation
       seo={
         <EnhancedSEOHead
+          sansFilAuto
           title="Formation initiation IA, Toulouse et distance | Mare Nostrum"
           description="Formation de 7 heures à distance pour comprendre, utiliser et apprivoiser l'intelligence artificielle générative de façon utile et responsable."
           keywords="formation IA toulouse, formation intelligence artificielle toulouse, formation initiation IA, intelligence artificielle générative, ChatGPT, usage responsable IA, formation IA à distance"
