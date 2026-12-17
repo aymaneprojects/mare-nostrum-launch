@@ -15,9 +15,9 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ['"Ubuntu"', 'system-ui', 'sans-serif'],
-        display: ['"Ubuntu"', 'system-ui', 'sans-serif'],
-        editorial: ['"Ubuntu"', 'system-ui', 'sans-serif'],
+        sans: ['"Asap"', 'system-ui', 'sans-serif'],
+        display: ['"Asap"', 'system-ui', 'sans-serif'],
+        editorial: ['"Asap"', 'system-ui', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
       },
       colors: {
