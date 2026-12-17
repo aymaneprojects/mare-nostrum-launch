@@ -1096,7 +1096,8 @@ code, kbd, samp, pre, .font-mono { font-variant-numeric: slashed-zero; }
 .mn-guillemet-suspendu { position: absolute; right: 100%; white-space: pre; }
 /* Libellé de bouton sur une seule ligne : le bouton ne se tasse plus dans sa rangée.
    Seul un libellé plus long que l'écran passe sur deux lignes équilibrées. */
-.mn-btn { flex-shrink: 0; max-width: 100%; text-wrap: balance; }
+.mn-btn { flex-shrink: 0; max-width: 100%; white-space: nowrap; }
+.mn-btn.mn-btn-2l { white-space: normal; text-wrap: balance; }
 @media (hover: hover) and (pointer: fine) {
   .mn-btn-lift.bg-destructive:not(:disabled):hover { box-shadow: 0 10px 22px -10px hsl(var(--destructive) / 0.55); }
 }
