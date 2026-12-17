@@ -4,9 +4,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import EnhancedSEOHead from "@/components/EnhancedSEOHead";
 import Breadcrumbs from "@/components/Breadcrumbs";
-import PageHero, { HeroPhoto } from "@/components/PageHero";
-import atelierRose from "@/assets/atelier-rose.jpg";
-import fresque1 from "@/assets/fresque-1.jpg";
+import PageHero from "@/components/PageHero";
 import { Button } from "@/components/ui/button";
 
 import FicheFormation, { ContactFiche } from "@/components/FicheFormation";
@@ -24,7 +22,7 @@ const MastermindDigital = () => {
         structuredData={{ "@context": "https://schema.org", "@type": "Course", name: "Mastermind digital", description: "Formation 100 % à distance pour jeunes créateurs d'entreprise de l'espace francophone.", provider: { "@type": "Organization", name: "Mare Nostrum", url: "https://www.marenostrum.tech" }, timeRequired: "PT39H", courseMode: "online" }}
       />
       <Header />
-      <PageHero size="sm" fond={ylookProgramme} visuel={<HeroPhoto srcs={[atelierRose, fresque1]} />} breadcrumbs={<Breadcrumbs items={[{ label: "Centre de formation", href: "/education" }, { label: "Mastermind digital", href: "/mastermind-digital" }]} />} eyebrow="100 % à distance · Espace francophone" title="Mastermind digital" subtitle="Codévelopper entre jeunes dirigeants francophones : résoudre ses problématiques de jeune dirigeant par l'intelligence collective." ctas={brochureButton} />
+      <PageHero size="sm" fond={ylookProgramme} breadcrumbs={<Breadcrumbs items={[{ label: "Centre de formation", href: "/education" }, { label: "Mastermind digital", href: "/mastermind-digital" }]} />} eyebrow="100 % à distance · Espace francophone" title="Mastermind digital" subtitle="Codévelopper entre jeunes dirigeants francophones : résoudre ses problématiques de jeune dirigeant par l'intelligence collective." ctas={brochureButton} />
 
       <main id="contenu" className="flex-1">
         <FicheFormation

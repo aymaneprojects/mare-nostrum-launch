@@ -1,4 +1,5 @@
 import { useState, useCallback, useMemo, useEffect } from "react";
+import FondPhoto from "@/components/FondPhoto";
 import { useSearchParams, Link } from "react-router-dom";
 import { loadStripe } from "@stripe/stripe-js";
 import { EmbeddedCheckout, EmbeddedCheckoutProvider } from "@stripe/react-stripe-js";
@@ -99,6 +100,7 @@ export default function NiteoReservation() {
           ].join(", "),
         }}
       >
+        <FondPhoto src={fondFresque} cote="heros" />
         <div className="mn-fond-heros" aria-hidden="true">
           <span className="mn-faisceau" style={{ left: "30%" }} />
           <span className="mn-faisceau" style={{ left: "70%" }} />

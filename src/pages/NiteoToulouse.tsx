@@ -190,6 +190,7 @@ const NiteoToulouse = () => {
 
       {/* ── 1. Héros : logo, annonce, titre à gauche, bandeau de preuves ── */}
       <section className="relative overflow-hidden -mt-24 pt-24 md:-mt-28 md:pt-28">
+        <FondPhoto src={fondFresque} cote="heros" />
         <div className="mn-fond-heros" aria-hidden="true">
           <span className="mn-faisceau" style={{ left: "10%" }} />
           <span className="mn-faisceau" style={{ left: "45%" }} />

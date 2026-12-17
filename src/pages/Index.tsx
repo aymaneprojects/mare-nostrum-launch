@@ -112,6 +112,7 @@ const Index = () => {
 
       {/* ── 1. Héros : titre à gauche en deux tons, carte des traversées à droite, faisceaux turquoise ── */}
       <section className="relative overflow-hidden -mt-24 pt-24 md:-mt-28 md:pt-28">
+        <FondPhoto src={photoFondAppel} cote="heros" />
         <div className="mn-fond-heros" aria-hidden="true">
           <span className="mn-faisceau" style={{ left: "10%" }} />
           <span className="mn-faisceau" style={{ left: "40%" }} />

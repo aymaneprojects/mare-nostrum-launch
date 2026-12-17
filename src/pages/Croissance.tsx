@@ -6,8 +6,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { useToast } from "@/hooks/use-toast";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import PageHero, { HeroPhoto } from "@/components/PageHero";
-import photoFresqueDoctorant from "@/assets/fresque-doctorant.jpg";
+import PageHero from "@/components/PageHero";
 import PainPoints from "@/components/PainPoints";
 import ImpactStats from "@/components/ImpactStats";
 import TestimonialCard from "@/components/TestimonialCard";
@@ -384,7 +383,6 @@ const Croissance = () => {
         subtitle="Vos premiers outils d'IA, vos partenaires & clients, dans un seul espace digital. 50% de nos membres se rémunèrent en moins de 2 ans. Accès gratuit, offres payantes dès 30€/mois."
         size="lg"
         fond={photoFormation}
-        visuel={<HeroPhoto srcs={[atelierRose, photoFresqueDoctorant]} />}
         ctas={
           <Button size="lg" variant="secondary" className="w-full sm:w-auto" onClick={() => {
             document.getElementById('offres')?.scrollIntoView({ behavior: 'smooth' });

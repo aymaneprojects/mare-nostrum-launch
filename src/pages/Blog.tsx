@@ -1,4 +1,5 @@
 import { useState, useMemo, useRef, useCallback, useEffect } from "react";
+import photoFond from "@/assets/ylook-programme.jpg";
 import { Link } from "react-router-dom";
 import { Calendar, User, ArrowRight, Search, ChevronLeft, ChevronRight } from "lucide-react";
 import Header from "@/components/Header";
@@ -113,6 +114,7 @@ const Blog = () => {
       <main id="contenu" className="flex-1">
 
       <PageHero
+        fond={photoFond}
         title="Blog Entrepreneuriat"
         subtitle="Guides pratiques et ressources pour réussir votre aventure entrepreneuriale"
         eyebrow="Ressources · Stratégie · Impact"

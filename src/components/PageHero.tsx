@@ -1,5 +1,5 @@
 import { ReactNode } from "react";
-import { photosPour, photoPour } from "@/data/photos";
+import FondPhoto from "@/components/FondPhoto";
 
 interface PageHeroProps {
   eyebrow?: string;
@@ -14,25 +14,22 @@ interface PageHeroProps {
   /** « left » pour les articles ; « center » (défaut) pour les pages. */
   align?: "center" | "left";
   size?: "sm" | "md" | "lg";
-  /** Visuel (photo, mosaïque) affiché à droite sur grand écran ; sans lui, le rendu est inchangé. */
-  visuel?: React.ReactNode;
-  /** Grande photo nette affichée sous le texte (Notion, Framer, GitHub) ; ignorée si `visuel` est fourni. */
+  /** Photo de fond atténuée derrière le titre (demande d'Aymane, 17 déc.). */
   fond?: string;
 }
 
 /** En-tête des pages intérieures (refonte déc. 2026, façon Linear / Vercel) :
  *  titre aligné à gauche, halo et faisceaux turquoise, entrée en cascade au chargement. */
-const PageHero = ({ title, subtitle, ctas, breadcrumbs, meta, align = "left", size = "md", visuel, fond }: PageHeroProps) => {
+const PageHero = ({ title, subtitle, ctas, breadcrumbs, meta, align = "left", size = "md", fond }: PageHeroProps) => {
   const gauche = align === "left";
   const py = size === "sm" ? "pt-14 pb-14 md:pt-24 md:pb-20" : size === "lg" ? "pt-20 pb-20 md:pt-36 md:pb-32" : "pt-16 pb-16 md:pt-28 md:pb-24";
   const etape = (i: number) => ({ ["--i" as string]: i }) as React.CSSProperties;
 
   return (
     <section className={`relative overflow-hidden -mt-24 md:-mt-28 ${py}`}>
-      <div className="mn-fond-heros" aria-hidden="true">
-      </div>
-      <div className={`mn-cadre relative z-10 pt-24 md:pt-28 ${visuel ? "lg:grid lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-center lg:gap-16" : ""}`}>
-        <div className={`${visuel ? "max-w-2xl" : "max-w-4xl"} ${gauche ? "text-left" : "mx-auto text-center"}`}>
+      {fond && <FondPhoto src={fond} cote="heros" />}
+      <div className="mn-cadre relative z-10 pt-24 md:pt-28">
+        <div className={`max-w-4xl ${gauche ? "text-left" : "mx-auto text-center"}`}>
           {breadcrumbs && (
             /* Le fil d'Ariane est écrit pour un fond clair : on le recolore ici et on
                neutralise son conteneur centré et ses marges. */
@@ -60,43 +57,9 @@ const PageHero = ({ title, subtitle, ctas, breadcrumbs, meta, align = "left", si
             </div>
           )}
         </div>
-        {visuel && <div className="mn-entree mt-10 lg:mt-0" style={etape(2)}>{visuel}</div>}
       </div>
-      {fond && !visuel && (
-        <div className="mn-cadre relative z-10 mt-12 md:mt-16">
-          <MosaiqueHeros premiere={fond} />
-        </div>
-      )}
     </section>
   );
 };
 
 export default PageHero;
-
-/** Visuel photo pour le héros : une photo, ou une mosaïque de 2-3 photos (la première en grand). */
-export const HeroPhoto = ({ srcs }: { srcs: string[] }) => (
-  <div className={`grid gap-3 ${srcs.length > 1 ? "grid-cols-2" : ""}`} aria-hidden="true">
-    {srcs.map((src, i) => (
-      <div key={src} data-r="masque" className={`overflow-hidden rounded-2xl ring-1 ring-border ${srcs.length > 1 && i === 0 ? "col-span-2 aspect-[16/10]" : srcs.length === 2 ? "col-span-2 aspect-[21/9]" : srcs.length > 1 ? "aspect-[4/3]" : "aspect-[4/3] lg:aspect-[5/4]"}`}>
-        <img src={photoPour(src).src} srcSet={photoPour(src).srcSet || undefined} sizes="(min-width: 1024px) 40vw, 100vw" alt="" loading="eager" decoding="async" className="h-full w-full object-cover" />
-      </div>
-    ))}
-  </div>
-);
-
-/** Rangée de 3 photos nettes sous le texte du héros (Apple, Airbnb) : photos HD des événements,
- *  choisies selon la photo de la page (voir src/data/photos.ts). */
-export const MosaiqueHeros = ({ premiere }: { premiere: string }) => (
-  <div className="grid gap-3 md:grid-cols-3 md:gap-4" aria-hidden="true">
-    {photosPour(premiere).slice(0, 3).map((ph, n) => (
-      <div
-        key={ph.src}
-        className={`mn-entree overflow-hidden rounded-2xl ring-1 ring-border aspect-[4/3] ${n > 0 ? "hidden md:block" : ""}`}
-        style={{ ["--i" as string]: 4 + n } as React.CSSProperties}
-      >
-        <img src={ph.src} srcSet={ph.srcSet || undefined} sizes="(min-width: 768px) 33vw, 100vw" alt="" loading="eager" decoding="async"
-          className="h-full w-full object-cover transition-transform duration-700 ease-out hover:scale-[1.03] motion-reduce:transition-none" />
-      </div>
-    ))}
-  </div>
-);
