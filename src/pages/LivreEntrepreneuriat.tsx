@@ -1,4 +1,5 @@
 import { useState } from "react";
+import FondPhoto from "@/components/FondPhoto";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -145,6 +146,7 @@ const LivreEntrepreneuriat = () => {
       <main id="contenu" className="flex-1">
         {/* ── Héros : titre et couverture à gauche, formulaire à droite ── */}
         <section className="relative overflow-hidden -mt-24 pt-24 md:-mt-28 md:pt-28">
+          <FondPhoto src={fondAtelier} cote="heros" />
           <div className="mn-fond-heros" aria-hidden="true">
             <span className="mn-faisceau" style={{ left: "12%" }} />
             <span className="mn-faisceau" style={{ left: "58%" }} />

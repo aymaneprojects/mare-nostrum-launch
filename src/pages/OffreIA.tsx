@@ -2,8 +2,7 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Brain, BarChart3, Bot, Lightbulb, GraduationCap, Cog, TrendingUp, Users, ArrowRight, Check } from "lucide-react";
 import Header from "@/components/Header";
-import PageHero, { HeroPhoto } from "@/components/PageHero";
-import atelierRose from "@/assets/atelier-rose.jpg";
+import PageHero from "@/components/PageHero";
 import formationWorkshop from "@/assets/formation-workshop.jpg";
 import Footer from "@/components/Footer";
 import EnhancedSEOHead from "@/components/EnhancedSEOHead";
@@ -90,7 +89,6 @@ const OffreIA = () => {
       <PageHero
         size="lg"
         fond={ylookProgramme}
-        visuel={<HeroPhoto srcs={[atelierRose, formationWorkshop]} />}
         eyebrow="Mare Nostrum IA"
         title="L'IA au service de votre projet entrepreneurial"
         subtitle="Transformez votre entreprise grâce à l'intelligence artificielle. De la formation aux solutions sur mesure, nous vous accompagnons."

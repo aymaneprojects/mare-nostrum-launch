@@ -68,3 +68,10 @@ const REMPLACE: Record<string, PhotoHD[]> = {
 export const photosPour = (ancienne: string): PhotoHD[] =>
   REMPLACE[ancienne] ?? [{ src: ancienne, srcSet: "" }];
 export const photoPour = (ancienne: string): PhotoHD => photosPour(ancienne)[0];
+
+/** Photo de fond d'un en-tête : jamais la conférence, dont la diapositive écrite
+ *  se lirait comme un second titre derrière le vrai. */
+export const photoFondHeros = (ancienne: string): PhotoHD => {
+  const liste = photosPour(ancienne);
+  return liste.find((ph) => ph !== P.conference) ?? liste[0];
+};

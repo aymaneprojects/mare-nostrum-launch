@@ -2,9 +2,7 @@ import type { ReactNode, ElementType } from "react";
 import { Check } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import PageHero, { HeroPhoto } from "@/components/PageHero";
-import atelierRose from "@/assets/atelier-rose.jpg";
-import formationWorkshop from "@/assets/formation-workshop.jpg";
+import PageHero from "@/components/PageHero";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import FondPhoto from "@/components/FondPhoto";
 import fresqueDoctorant from "@/assets/fresque-doctorant.jpg";
@@ -76,7 +74,6 @@ const FichePageFormation = ({ seo, title, subtitle, cta, fil, faits, intro, obje
       ctas={cta}
       size="sm"
       fond={fresqueDoctorant}
-      visuel={<HeroPhoto srcs={[atelierRose, formationWorkshop]} />}
       breadcrumbs={
         <>
           <Breadcrumbs items={fil} />

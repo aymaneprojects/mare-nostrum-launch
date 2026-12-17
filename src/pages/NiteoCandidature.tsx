@@ -13,7 +13,6 @@ import Footer from "@/components/Footer";
 import EnhancedSEOHead from "@/components/EnhancedSEOHead";
 
 import logoNiteo from "@/assets/niteo/logo-niteo-2026-sur-sombre.png";
-import { MosaiqueHeros } from "@/components/PageHero";
 import logoNiteoClair from "@/assets/niteo/logo-niteo-2026-sur-clair.png";
 import bertrandSerp from "@/assets/niteo/bertrand-serp.png";
 import alexisJanicot from "@/assets/team/alexis-janicot.png";
@@ -329,6 +328,7 @@ const NiteoCandidature = () => {
 
       {/* ===== HERO ===== */}
       <section className="relative overflow-hidden -mt-24 pt-36 pb-16 md:-mt-28 md:pt-40 md:pb-20">
+        <FondPhoto src={fondFresque} cote="heros" />
         <div className="mn-fond-heros" aria-hidden="true">
           <span className="mn-faisceau" style={{ left: "10%" }} />
           <span className="mn-faisceau" style={{ left: "50%" }} />
@@ -359,7 +359,6 @@ const NiteoCandidature = () => {
             </div>
             <p className="mn-entree text-muted-foreground text-sm mt-4" style={{ ["--i" as string]: 4 }}>4ème édition - coming soon</p>
           </div>
-          <div className="mt-12 md:mt-16"><MosaiqueHeros premiere={fondFresque} /></div>
         </div>
       </section>
 
