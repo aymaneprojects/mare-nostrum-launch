@@ -15,6 +15,7 @@ const ChatBot = lazy(() => import("@/components/ChatBot"));
 const ExitIntentPopup = lazy(() => import("@/components/ExitIntentPopup"));
 const BottomNav = lazy(() => import("@/components/BottomNav"));
 const EffetsClic = lazy(() => import("@/components/EffetsClic"));
+const BoutonsUneLigne = lazy(() => import("@/components/BoutonsUneLigne"));
 const CookieBanner = lazy(() => import("@/components/CookieBanner"));
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
@@ -186,6 +187,7 @@ const AppContent = () => {
         {!bare && <ErrorBoundary fallback={null}><BottomNav /></ErrorBoundary>}
         {!bare && <ErrorBoundary fallback={null}><CookieBanner /></ErrorBoundary>}
         <ErrorBoundary fallback={null}><EffetsClic /></ErrorBoundary>
+        <ErrorBoundary fallback={null}><BoutonsUneLigne /></ErrorBoundary>
         {!quiet && auRepos && <ErrorBoundary fallback={null}><ExitIntentPopup /></ErrorBoundary>}
       </Suspense>
 

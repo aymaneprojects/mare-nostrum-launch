@@ -326,7 +326,7 @@ const Education = () => {
             </p>
           </div>
 
-          <div className="mn-panneau mb-10 px-5 py-4 md:mb-12 md:px-7" data-r>
+          <div className="mn-panneau mb-10 px-5 py-4 md:mb-12 md:px-8" data-r>
             <p className="text-foreground/90 font-medium">
               D'autres formations seront annoncées sur cette page. Pour être informé·e de l'ouverture des sessions, <Link to="/contact" className="mn-link-u text-turquoise font-semibold">cliquez ici</Link>.
             </p>
@@ -550,7 +550,7 @@ const Education = () => {
               Choisissez l'entrée qui vous convient
             </p>
           </div>
-          <div className="grid gap-4 md:grid-cols-3">
+          <div className="grid gap-4 lg:grid-cols-3">
             <div className="mn-bento mn-spot flex flex-col p-8" data-r>
               <h3 className="mn-titre-carte text-foreground mb-4">Responsable pédagogique ?</h3>
               <p className="text-muted-foreground mb-8">

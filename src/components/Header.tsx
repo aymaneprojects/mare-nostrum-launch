@@ -215,7 +215,7 @@ const Header = () => {
         </div>
 
         {/* Nav links */}
-        <nav aria-label="Pages du site" className="flex-1 overflow-y-auto px-4 py-3 flex flex-col">
+        <nav aria-label="Pages du site" className="flex-1 overflow-y-auto px-1 py-3 flex flex-col">
           {navLinks.map(({ to, label, Icon, external }) => {
             const active = !external && isActive(to);
             const className = `flex flex-1 min-h-14 max-h-20 items-center gap-3.5 px-4 rounded-xl mb-1 transition-colors duration-200 active:scale-[0.98] motion-reduce:active:scale-100 ${
