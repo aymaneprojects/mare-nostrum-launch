@@ -108,6 +108,7 @@ const DiagnosticGratuit = () => {
   return (
     <div className="min-h-dvh flex flex-col">
       <EnhancedSEOHead
+        sansFilAuto
         title="Diagnostic gratuit entrepreneuriat école | Mare Nostrum"
         description="Demandez votre diagnostic gratuit de 30 minutes pour intégrer l'entrepreneuriat dans votre établissement. Sans engagement."
         keywords="diagnostic entrepreneuriat école, évaluation programme entrepreneurial, audit pédagogique gratuit, conseil formation entrepreneuriale"

@@ -13,6 +13,7 @@ const UtiliserIAAIProjects = () => {
     <FichePageFormation
       seo={
         <EnhancedSEOHead
+          sansFilAuto
           title="Utiliser l'IA dans la conduite de projets | Mare Nostrum"
           description="Formation en situation de travail de 35 heures pour les chefs de projet. Intégrer l'IA dans vos projets réels : produire vos livrables, les vérifier et capitaliser vos usages, de façon fiable et responsable. Format AFEST sur 3 à 5 semaines."
           keywords="formation chef de projet IA, formation utilisié l IA dans les projets, formation AFEST, formation en situation de travail, IA pour chefs de projet, formation projets réels, utiliser l IA dans les projets, chef de projet IA, formation 35 heures AFEST"

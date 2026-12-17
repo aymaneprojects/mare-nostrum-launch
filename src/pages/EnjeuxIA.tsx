@@ -12,6 +12,7 @@ const EnjeuxIA = () => {
     <FichePageFormation
       seo={
         <EnhancedSEOHead
+          sansFilAuto
           title="Les enjeux de l'intelligence artificielle pour les dirigeants | Mare Nostrum"
           description="Formation de 10 heures pour les dirigeants, COMEX et CODIR : comprendre ce que l'IA change pour votre organisation, peser les opportunités et les risques, et poser les bases d'une charte IA responsable."
           keywords="enjeux intelligence artificielle dirigeants, formation IA dirigeants, charte IA responsable, gouvernance IA, IA pour entreprise, formation dirigeants COMEX, CODIR IA, intelligence artificielle organisation"

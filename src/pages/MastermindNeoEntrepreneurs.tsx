@@ -20,6 +20,7 @@ const MastermindNeoEntrepreneurs = () => {
   return (
     <div className="min-h-dvh flex flex-col bg-background">
       <EnhancedSEOHead
+        sansFilAuto
         title="Mastermind néo-entrepreneurs à Toulouse | Mare Nostrum"
         description="Formation de 56 h sur 12 mois à Toulouse pour créateurs d'entreprise : codéveloppement, mentorat individuel et entrepreneur invité à chaque session."
         keywords="mastermind entrepreneur Toulouse, codéveloppement dirigeant, mentorat entrepreneur, formation créateur entreprise, repreneur entreprise"
