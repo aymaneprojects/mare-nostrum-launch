@@ -7,10 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { supabase } from "@/integrations/supabase/client";
 import { useNavigate } from "react-router-dom";
-import {
-  ArrowRight, ArrowLeft, Loader2, CheckCircle2, X,
-  User, Briefcase, CreditCard,
-} from "lucide-react";
+import { ArrowRight, ArrowLeft, Loader2, X } from "lucide-react";
 import { EVT, track, trackOnce } from "@/lib/analytics";
 
 const stripeKey = import.meta.env.VITE_STRIPE_PUBLIC_KEY as string | undefined;
@@ -64,9 +61,9 @@ interface Props {
 }
 
 const ALL_STEPS = [
-  { icon: User,       label: "Toi"      },
-  { icon: Briefcase,  label: "Projet"   },
-  { icon: CreditCard, label: "Paiement" },
+  { label: "Toi"      },
+  { label: "Projet"   },
+  { label: "Paiement" },
 ];
 
 const phaseToStep: Record<Phase, number> = {
@@ -75,8 +72,8 @@ const phaseToStep: Record<Phase, number> = {
 
 // Parcours gratuit : pas de paiement.
 const FREE_STEPS = [
-  { icon: User,      label: "Toi"    },
-  { icon: Briefcase, label: "Projet" },
+  { label: "Toi"    },
+  { label: "Projet" },
 ];
 
 const freePhaseToStep: Record<Phase, number> = {
@@ -279,7 +276,6 @@ export default function ClubOnboarding({ open, onClose, offer, location, billing
             </p>
             <ol className="flex items-center justify-center">
               {steps.map((s, i) => {
-                const Icon   = s.icon;
                 const active = currentStep === i;
                 const done   = currentStep > i;
                 return (
@@ -290,7 +286,7 @@ export default function ClubOnboarding({ open, onClose, offer, location, billing
                         active ? "bg-primary text-primary-foreground" :
                                  "bg-muted text-foreground"
                       }`}>
-                        {done ? <CheckCircle2 className="h-5 w-5" /> : <Icon className="h-5 w-5" />}
+                        <span className="text-sm font-semibold tabular-nums">{i + 1}</span>
                       </div>
                       <span className={`text-sm font-medium leading-tight ${active ? "text-primary" : "text-foreground"}`}>
                         {s.label}
@@ -415,12 +411,10 @@ export default function ClubOnboarding({ open, onClose, offer, location, billing
                 </Button>
                 {isFree ? (
                   <Button className="flex-1" onClick={handleFreeSignup}>
-                    <CheckCircle2 className="mr-2 h-4 w-4" />
                     Rejoindre gratuitement
                   </Button>
                 ) : (
                   <Button className="flex-1" disabled={!entreprise.trim() || !cgvAccepted} onClick={handleStartPayment}>
-                    <CreditCard className="mr-2 h-4 w-4" />
                     Passer au paiement
                   </Button>
                 )}

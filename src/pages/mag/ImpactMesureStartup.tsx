@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Calendar, User, Clock, BarChart3, Target, TrendingUp, CheckCircle2, PieChart } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import PageHero from "@/components/PageHero";
 import photoFond from "@/assets/ylook-programme.jpg";
@@ -59,16 +59,13 @@ const ImpactMesureStartup = () => {
         title="Mesurer l'Impact Social de sa Startup : Guide Complet des Méthodes et Frameworks"
         meta={
           <div className="flex flex-wrap items-center gap-6 text-foreground/75">
-                        <div className="flex items-center gap-2">
-                          <User className="h-4 w-4" />
+                        <div>
                           <span>Mare Nostrum</span>
                         </div>
-                        <div className="flex items-center gap-2">
-                          <Calendar className="h-4 w-4" />
+                        <div>
                           <span>Janvier 2025</span>
                         </div>
-                        <div className="flex items-center gap-2">
-                          <Clock className="h-4 w-4" />
+                        <div>
                           <span>15 min de lecture</span>
                         </div>
                       </div>

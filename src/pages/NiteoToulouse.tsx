@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, CheckCircle2, GraduationCap, Users, Lightbulb, Trophy, BookOpen, Calendar, Star, Briefcase, Target, Clock, Award, Mic } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Header from "@/components/Header";
 import FondPhoto from "@/components/FondPhoto";
 import fondFresque from "@/assets/fresque-1.jpg";
@@ -161,13 +161,13 @@ const NiteoToulouse = () => {
   ];
 
   const timeline = [
-    { date: "Mars 2026", label: "Appel à candidatures", icon: <Mic className="h-5 w-5" /> },
-    { date: "1-3 avril", label: "Sélection des participants", icon: <Target className="h-5 w-5" /> },
-    { date: "11 avril", label: "Atelier collectif 1", icon: <Users className="h-5 w-5" /> },
-    { date: "5 mai", label: "Atelier collectif 2", icon: <Users className="h-5 w-5" /> },
-    { date: "30 mai", label: "Atelier collectif 3", icon: <Users className="h-5 w-5" /> },
-    { date: "13 juin", label: "Atelier collectif 4", icon: <Users className="h-5 w-5" /> },
-    { date: "16 juin", label: "Demo Day", icon: <Trophy className="h-5 w-5" /> },
+    { date: "Mars 2026", label: "Appel à candidatures" },
+    { date: "1-3 avril", label: "Sélection des participants" },
+    { date: "11 avril", label: "Atelier collectif 1" },
+    { date: "5 mai", label: "Atelier collectif 2" },
+    { date: "30 mai", label: "Atelier collectif 3" },
+    { date: "13 juin", label: "Atelier collectif 4" },
+    { date: "16 juin", label: "Demo Day" },
   ];
 
   const photoMembre = "h-20 w-20 md:h-24 md:w-24 rounded-xl object-cover mx-auto mb-3 ring-1 ring-border";
@@ -231,15 +231,12 @@ const NiteoToulouse = () => {
           </h2>
           <div className="mn-grille-filets md:grid-cols-2 lg:grid-cols-4" data-r>
             {[
-              { icon: <GraduationCap className="h-6 w-6" aria-hidden="true" />, title: "Attirer plus d'étudiants", desc: "Proposer des formations alignées avec les attentes du marché et les aspirations des jeunes" },
-              { icon: <Lightbulb className="h-6 w-6" aria-hidden="true" />, title: "Compétences transversales", desc: "Développer le learning by doing, la créativité et l'autonomie entrepreneuriale" },
-              { icon: <Users className="h-6 w-6" aria-hidden="true" />, title: "Communauté alumni", desc: "Structurer une communauté d'anciens engagée et active dans l'écosystème" },
-              { icon: <Trophy className="h-6 w-6" aria-hidden="true" />, title: "Image d'insertion", desc: "Renforcer votre positionnement en matière d'insertion professionnelle et d'employabilité" },
+              { title: "Attirer plus d'étudiants", desc: "Proposer des formations alignées avec les attentes du marché et les aspirations des jeunes" },
+              { title: "Compétences transversales", desc: "Développer le learning by doing, la créativité et l'autonomie entrepreneuriale" },
+              { title: "Communauté alumni", desc: "Structurer une communauté d'anciens engagée et active dans l'écosystème" },
+              { title: "Image d'insertion", desc: "Renforcer votre positionnement en matière d'insertion professionnelle et d'employabilité" },
             ].map((item, i) => (
               <div key={i} className="group p-8 md:p-10">
-                <span className="mn-picto mb-8">
-                  {item.icon}
-                </span>
                 <h3 className="mn-titre-carte text-foreground mb-3">{item.title}</h3>
                 <p className="text-muted-foreground">{item.desc}</p>
               </div>
@@ -263,14 +260,11 @@ const NiteoToulouse = () => {
           </div>
           <div className="grid gap-4 lg:col-span-7">
             {[
-              { icon: <Star className="h-6 w-6" aria-hidden="true" />, title: "Faire rayonner l'école", desc: "Positionnez votre établissement comme acteur clé de l'entrepreneuriat étudiant" },
-              { icon: <Briefcase className="h-6 w-6" aria-hidden="true" />, title: "Accompagner les jeunes", desc: "Offrez à vos étudiants un tremplin concret vers la création d'entreprise" },
-              { icon: <Award className="h-6 w-6" aria-hidden="true" />, title: "Valoriser l'enseignement", desc: "Renforcez l'image de l'enseignement supérieur toulousain à travers l'entrepreneuriat" },
+              { title: "Faire rayonner l'école", desc: "Positionnez votre établissement comme acteur clé de l'entrepreneuriat étudiant" },
+              { title: "Accompagner les jeunes", desc: "Offrez à vos étudiants un tremplin concret vers la création d'entreprise" },
+              { title: "Valoriser l'enseignement", desc: "Renforcez l'image de l'enseignement supérieur toulousain à travers l'entrepreneuriat" },
             ].map((item, i) => (
-              <div key={i} className="mn-bento mn-spot group flex items-start gap-6 p-7 md:p-8" data-r>
-                <span className="mn-picto flex-none mt-1">
-                  {item.icon}
-                </span>
+              <div key={i} className="mn-bento mn-spot group p-7 md:p-8" data-r>
                 <div>
                   <h3 className="mn-titre-carte text-foreground mb-2">{item.title}</h3>
                   <p className="text-muted-foreground">{item.desc}</p>
@@ -294,15 +288,12 @@ const NiteoToulouse = () => {
           </div>
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
             {[
-              { icon: <BookOpen className="h-5 w-5" aria-hidden="true" />, hours: "19h", title: "E-learning", desc: "Formation en ligne flexible, accessible à tout moment" },
-              { icon: <Users className="h-5 w-5" aria-hidden="true" />, hours: "24h", title: "Sessions collectives", desc: "4 ateliers pratiques multi-écoles le samedi" },
-              { icon: <Target className="h-5 w-5" aria-hidden="true" />, hours: "2h", title: "Coaching individuel", desc: "Accompagnement personnalisé pour chaque porteur de projet" },
-              { icon: <Trophy className="h-5 w-5" aria-hidden="true" />, hours: "5h", title: "Demo Day", desc: "Pitch final devant un jury de professionnels et décideurs" },
+              { hours: "19h", title: "E-learning", desc: "Formation en ligne flexible, accessible à tout moment" },
+              { hours: "24h", title: "Sessions collectives", desc: "4 ateliers pratiques multi-écoles le samedi" },
+              { hours: "2h", title: "Coaching individuel", desc: "Accompagnement personnalisé pour chaque porteur de projet" },
+              { hours: "5h", title: "Demo Day", desc: "Pitch final devant un jury de professionnels et décideurs" },
             ].map((item, i) => (
               <div key={i} className="mn-bento mn-spot group flex flex-col p-7 md:p-8" data-r>
-                <div className="mb-10 flex items-center justify-between">
-                  <span className="mn-picto">{item.icon}</span>
-                </div>
                 <div className="mn-chiffre mb-6" data-compte>{item.hours}</div>
                 <h3 className="mn-titre-carte text-foreground mb-2">{item.title}</h3>
                 <p className="text-muted-foreground text-sm">{item.desc}</p>
@@ -320,16 +311,15 @@ const NiteoToulouse = () => {
           </h2>
           <div className="mn-grille-filets md:grid-cols-3" data-r>
             {[
-              { Icon: CheckCircle2, titre: "Pédagogie éprouvée", pts: ["Testée et validée", "Conforme Qualiopi", "Livrables concrets"] },
-              { Icon: Users, titre: "Écosystème mobilisé", pts: ["30 décideurs au Demo Day", "+10 000 EUR de dotations", "Réseau professionnel actif"] },
-              { Icon: Briefcase, titre: "Structure optimisée", pts: ["Programme clé en main", "Mutualisation inter-écoles", "Plateforme numérique dédiée"] },
-            ].map(({ Icon, titre, pts }) => (
+              { titre: "Pédagogie éprouvée", pts: ["Testée et validée", "Conforme Qualiopi", "Livrables concrets"] },
+              { titre: "Écosystème mobilisé", pts: ["30 décideurs au Demo Day", "+10 000 EUR de dotations", "Réseau professionnel actif"] },
+              { titre: "Structure optimisée", pts: ["Programme clé en main", "Mutualisation inter-écoles", "Plateforme numérique dédiée"] },
+            ].map(({ titre, pts }) => (
               <div key={titre} className="group p-8 md:p-10">
-                <span className="mn-picto mb-6"><Icon className="h-6 w-6" aria-hidden="true" /></span>
                 <h3 className="mn-titre-carte text-foreground mb-5">{titre}</h3>
                 <ul className="space-y-3 text-muted-foreground text-sm md:text-base">
                   {pts.map((p) => (
-                    <li key={p} className="flex items-start gap-2.5"><CheckCircle2 className="mt-0.5 h-4 w-4 flex-none text-turquoise" aria-hidden="true" /> {p}</li>
+                    <li key={p}>{p}</li>
                   ))}
                 </ul>
               </div>
@@ -353,8 +343,8 @@ const NiteoToulouse = () => {
             <div className="space-y-4">
               {timeline.map((item, i) => (
                 <div key={i} className="group relative flex items-center gap-6 md:gap-8" data-r>
-                  <div className="relative z-10 flex h-14 w-14 flex-none items-center justify-center rounded-full border border-turquoise/40 bg-background text-turquoise transition-all duration-300 group-hover:scale-110 group-hover:bg-turquoise group-hover:text-[hsl(var(--mn-nuit))] motion-reduce:transition-none">
-                    {item.icon}
+                  <div className="relative z-10 flex w-14 flex-none justify-center" aria-hidden="true">
+                    <span className="h-2.5 w-2.5 rounded-full bg-turquoise ring-4 ring-background" />
                   </div>
                   <div className="mn-bento flex-1 px-6 py-4">
                     <div className="text-sm font-medium text-muted-foreground">{item.date}</div>

@@ -457,7 +457,7 @@ const ChatBot = () => {
           {[
             // Rendez-vous : le Meet de l'équipe (même lien que /contact). Appel : la ligne d'Alexis,
             // lue dans sa fiche d'équipe pour suivre un changement de numéro.
-            { Icon: CalendarDays, label: "Prendre rendez-vous", href: "https://meet.marenostrum.tech/rdv-equipe", external: true },
+            { Icon: CalendarDays, label: "Prendre rendez-vous", href: "https://meet.marenostrum.tech/aymane/30min", external: true },
             { Icon: Phone, label: "Appeler", href: telHref(getMember("alexis")?.telephone ?? "+33617358167") },
             { Icon: Mail, label: "Envoyer un message", to: "/contact" },
           ].map(({ Icon, label, to, href, external }) => {

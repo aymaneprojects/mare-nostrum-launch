@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { CheckCircle2, ArrowRight, Clock, Target, Users } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import PageHero from "@/components/PageHero";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -146,14 +146,12 @@ const DiagnosticGratuit = () => {
 
               <ol className="relative space-y-8 border-l border-border pl-8">
                 {[
-                  { Icon: Target, titre: "Analyse de votre situation", texte: "Nous évaluons vos dispositifs actuels, vos objectifs et vos contraintes pour comprendre votre contexte." },
-                  { Icon: Users, titre: "Recommandations personnalisées", texte: "Des propositions concrètes adaptées à votre établissement, votre budget et votre calendrier." },
-                  { Icon: Clock, titre: "Plan d'action clair", texte: "Un compte-rendu avec les prochaines étapes pour lancer ou renforcer votre programme entrepreneurial." },
-                ].map(({ Icon, titre, texte }) => (
-                  <li key={titre} className="group relative" data-r>
-                    <span className="absolute -left-[3.25rem] top-0 flex h-10 w-10 items-center justify-center rounded-xl bg-background text-turquoise ring-1 ring-turquoise/30 transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none">
-                      <Icon className="h-5 w-5" aria-hidden="true" />
-                    </span>
+                  { titre: "Analyse de votre situation", texte: "Nous évaluons vos dispositifs actuels, vos objectifs et vos contraintes pour comprendre votre contexte." },
+                  { titre: "Recommandations personnalisées", texte: "Des propositions concrètes adaptées à votre établissement, votre budget et votre calendrier." },
+                  { titre: "Plan d'action clair", texte: "Un compte-rendu avec les prochaines étapes pour lancer ou renforcer votre programme entrepreneurial." },
+                ].map(({ titre, texte }) => (
+                  <li key={titre} className="relative" data-r>
+                    <span aria-hidden="true" className="absolute -left-[calc(2rem+4.5px)] top-[10px] h-2 w-2 rounded-full bg-turquoise" />
                     <h3 className="font-bold text-lg tracking-tight text-foreground mb-2">{titre}</h3>
                     <p className="text-muted-foreground">{texte}</p>
                   </li>

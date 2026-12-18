@@ -1,5 +1,4 @@
 import type { ReactNode, ElementType } from "react";
-import { Check } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import PageHero from "@/components/PageHero";
@@ -8,35 +7,29 @@ import FondPhoto from "@/components/FondPhoto";
 import fresqueDoctorant from "@/assets/fresque-doctorant.jpg";
 import francoFond from "@/assets/francophonie-scientifique.jpg";
 
-/** Carte d'une fiche formation : verre sombre, halo qui suit la souris, icône à gauche du titre. */
-export const Bloc = ({ title, icon: Icon, children, className = "", vivant = false }: {
-  title: string; icon: ElementType; children: ReactNode; className?: string; vivant?: boolean;
+/** Carte d'une fiche formation : verre sombre, halo qui suit la souris.
+ *  `icon` est ignoré : plus de pictogramme (déc. 2026), gardé pour ne pas casser les appels. */
+export const Bloc = ({ title, children, className = "", vivant = false }: {
+  title: string; icon?: ElementType; children: ReactNode; className?: string; vivant?: boolean;
 }) => (
   <article className={`${vivant ? "mn-panneau mn-bord-vivant" : "mn-bento"} mn-spot group p-6 md:p-8 ${className}`} data-r>
-    <div className="mb-5 flex items-center gap-3">
-      <span className="mn-picto flex-none mt-1">
-        <Icon className="h-5 w-5" aria-hidden="true" />
-      </span>
-      <h2 className="mn-titre-carte text-foreground">{title}</h2>
-    </div>
+    <h2 className="mn-titre-carte mb-5 text-foreground">{title}</h2>
     <div className="space-y-3 leading-relaxed text-muted-foreground [&_a]:font-semibold [&_a]:text-turquoise [&_a]:underline [&_a]:underline-offset-4 [&_a:hover]:opacity-80">{children}</div>
   </article>
 );
 
-/** Repère d'une grille à filets : icône, titre, texte. */
-export const Fait = ({ title, icon: Icon, children }: { title: string; icon: ElementType; children: ReactNode }) => (
+/** Repère d'une grille à filets : titre, texte (`icon` ignoré, voir Bloc). */
+export const Fait = ({ title, children }: { title: string; icon?: ElementType; children: ReactNode }) => (
   <article className="group p-6 md:p-8 transition-colors duration-300 hover:!bg-[hsl(var(--mn-voile)/0.04)]">
-    <Icon className="mb-6 h-6 w-6 text-turquoise transition-transform duration-300 group-hover:-translate-y-1 motion-reduce:transition-none" aria-hidden="true" />
     <h2 className="mn-titre-carte mb-3 text-foreground">{title}</h2>
     <div className="space-y-3 leading-relaxed text-muted-foreground">{children}</div>
   </article>
 );
 
-/** Puce d'une liste d'objectifs : coche turquoise. */
+/** Élément d'une liste d'objectifs : texte seul, sans puce. */
 export const Coche = ({ children }: { children: ReactNode }) => (
-  <li className="flex items-start gap-3 text-foreground/85">
-    <span className="mn-picto mt-1 flex-none"><Check className="h-3.5 w-3.5" aria-hidden="true" /></span>
-    <span>{children}</span>
+  <li className="text-foreground/85">
+    {children}
   </li>
 );
 

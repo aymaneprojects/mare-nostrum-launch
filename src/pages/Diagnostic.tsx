@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { ArrowRight, ArrowLeft, CheckCircle2 } from "lucide-react";
+import { ArrowRight, ArrowLeft } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import EnhancedSEOHead from "@/components/EnhancedSEOHead";
@@ -301,7 +301,6 @@ const Diagnostic = () => {
                         <span className={`text-[15px] leading-snug ${selected ? "text-foreground font-semibold" : "text-foreground/90"}`}>
                           {c.label}
                         </span>
-                        {selected && <CheckCircle2 className="h-5 w-5 text-turquoise ml-auto flex-shrink-0" aria-hidden="true" />}
                       </button>
                     );
                   })}

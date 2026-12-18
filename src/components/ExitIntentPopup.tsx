@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
-import { X, Phone, Mail, User, MapPin, Loader2, CheckCircle2, Sparkles, Shield } from "lucide-react";
+import { X, Loader2 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
@@ -129,8 +129,7 @@ export default function ExitIntentPopup() {
             <X className="h-4 w-4 text-primary-foreground" />
           </button>
 
-          <div className="flex items-center gap-2 mb-3">
-            <Sparkles className="h-4 w-4 text-turquoise" />
+          <div className="mb-3">
             <span className="text-sm font-bold text-turquoise">
               Offre exclusive · places limitées
             </span>
@@ -149,7 +148,6 @@ export default function ExitIntentPopup() {
         <div className="px-7 py-6">
           {sent ? (
             <div className="flex flex-col items-center text-center gap-4 py-4">
-              <CheckCircle2 className="h-12 w-12 text-turquoise" strokeWidth={1.5} />
               <div>
                 <p className="font-semibold text-xl text-foreground mb-1">Vérifie ta boîte mail !</p>
                 <p className="text-sm text-muted-foreground leading-relaxed">
@@ -165,13 +163,12 @@ export default function ExitIntentPopup() {
                 <div className="space-y-1">
                   <Label htmlFor="ep-prenom" className="text-sm text-muted-foreground">Prénom *</Label>
                   <div className="relative">
-                    <User className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground pointer-events-none" />
                     <Input
                       id="ep-prenom"
                       placeholder="Prénom"
                       value={prenom}
                       onChange={e => setPrenom(e.target.value)}
-                      className="pl-8 h-11 text-sm"
+                      className="h-11 text-sm"
                       autoComplete="given-name"
                       autoFocus
                     />
@@ -181,14 +178,13 @@ export default function ExitIntentPopup() {
                 <div className="space-y-1">
                   <Label htmlFor="ep-phone" className="text-sm text-muted-foreground">Téléphone</Label>
                   <div className="relative">
-                    <Phone className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground pointer-events-none" />
                     <Input
                       id="ep-phone"
                       type="tel"
                       placeholder="+33 6…"
                       value={phone}
                       onChange={e => setPhone(e.target.value)}
-                      className="pl-8 h-11 text-sm"
+                      className="h-11 text-sm"
                       autoComplete="tel"
                     />
                   </div>
@@ -198,14 +194,13 @@ export default function ExitIntentPopup() {
               <div className="space-y-1">
                 <Label htmlFor="ep-email" className="text-sm text-muted-foreground">Email *</Label>
                 <div className="relative">
-                  <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground pointer-events-none" />
                   <Input
                     id="ep-email"
                     type="email"
                     placeholder="toi@exemple.com"
                     value={email}
                     onChange={e => setEmail(e.target.value)}
-                    className="pl-8 h-11 text-sm"
+                    className="h-11 text-sm"
                     autoComplete="email"
                   />
                 </div>
@@ -214,9 +209,8 @@ export default function ExitIntentPopup() {
               <div className="space-y-1">
                 <Label htmlFor="ep-zone" className="text-sm text-muted-foreground">Zone *</Label>
                 <div className="relative">
-                  <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground z-10 pointer-events-none" />
                   <Select onValueChange={setZone} value={zone}>
-                    <SelectTrigger id="ep-zone" className="pl-8 h-11 text-sm">
+                    <SelectTrigger id="ep-zone" className="h-11 text-sm">
                       <SelectValue placeholder="Où es-tu basé ?" />
                     </SelectTrigger>
                     <SelectContent>
@@ -239,7 +233,6 @@ export default function ExitIntentPopup() {
                   required
                 />
                 <span className="text-sm text-muted-foreground leading-relaxed group-hover:text-foreground transition-colors">
-                  <Shield className="inline h-4 w-4 mr-1 text-turquoise" />
                   J'accepte d'être contacté par Mare Nostrum pour activer mon offre. <span className="font-medium text-foreground">Requis *</span>
                 </span>
               </label>

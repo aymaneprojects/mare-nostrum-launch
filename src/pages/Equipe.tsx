@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Download, MapPin, Users } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import PageHero from "@/components/PageHero";
@@ -51,7 +51,6 @@ const Equipe = () => {
           ctas={
             <Button asChild size="lg" variant="secondary" className="w-full sm:w-auto">
               <a href={TEAM_VCARD_PATH}>
-                <Users className="mr-2 h-5 w-5" />
                 Enregistrer toute l'équipe
               </a>
             </Button>
@@ -74,8 +73,7 @@ const Equipe = () => {
                       <div className="min-w-0">
                         <h2 className="mn-titre-carte !text-xl text-foreground break-words">{name}</h2>
                         <p className="text-sm text-muted-foreground mt-1">{m.titre}</p>
-                        <p className="inline-flex items-center gap-1 text-xs text-turquoise mt-2">
-                          <MapPin className="h-3 w-3" aria-hidden="true" />
+                        <p className="text-xs text-turquoise mt-2">
                           {m.bureau}
                         </p>
                       </div>
@@ -89,7 +87,6 @@ const Equipe = () => {
                       </Button>
                       <Button asChild size="default">
                         <a href={vcardPath(m)} aria-label={`Ajouter ${name} à mes contacts`}>
-                          <Download className="mr-1.5 h-3.5 w-3.5" />
                           Ajouter
                         </a>
                       </Button>

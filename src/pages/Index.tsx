@@ -1,7 +1,7 @@
 import { lazy, Suspense } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, GraduationCap, TrendingUp, Users, Target, Lightbulb, Globe, ShieldCheck, Star, Award, MapPin, Rocket, Compass, Bot } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import photoFresque from "@/assets/fresque-1.jpg";
 import FondPhoto from "@/components/FondPhoto";
 import photoFondChiffres from "@/assets/atelier-rose.jpg";
@@ -135,13 +135,11 @@ const Index = () => {
             <div className="mn-cta-row mn-entree" style={{ ["--i" as string]: 4 }}>
               <Button asChild size="lg">
                 <Link to="/expertise">
-                  <GraduationCap aria-hidden="true" />
                   Je suis une institution
                 </Link>
               </Button>
               <Button asChild size="lg" variant="verre">
                 <Link to="/education">
-                  <TrendingUp aria-hidden="true" />
                   Je suis un entrepreneur
                 </Link>
               </Button>
@@ -155,15 +153,14 @@ const Index = () => {
         <div className="mn-cadre">
           <ul className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6">
             {[
-              { icon: ShieldCheck, label: "Société à Mission" },
-              { icon: Users, label: "100+ entrepreneurs accompagnés" },
-              { icon: Star, label: "30+ écoles partenaires" },
-              { icon: Users, label: "135+ experts actifs" },
-              { icon: MapPin, label: "11 pays d'intervention" },
-              { icon: Award, label: "Depuis 2023" },
-            ].map(({ icon: Icon, label }) => (
-              <li key={label} className="flex items-center gap-3 py-5 pr-4 text-sm font-medium text-foreground/80 lg:border-l lg:border-border lg:pl-5 lg:first:border-l-0 lg:first:pl-0" data-r>
-                <Icon className="h-4 w-4 flex-none text-turquoise" aria-hidden="true" />
+              { label: "Société à Mission" },
+              { label: "100+ entrepreneurs accompagnés" },
+              { label: "30+ écoles partenaires" },
+              { label: "135+ experts actifs" },
+              { label: "11 pays d'intervention" },
+              { label: "Depuis 2023" },
+            ].map(({ label }) => (
+              <li key={label} className="flex items-center py-5 pr-4 text-sm font-medium text-foreground/80 lg:border-l lg:border-border lg:pl-5 lg:first:border-l-0 lg:first:pl-0" data-r>
                 <span data-compte>{label}</span>
               </li>
             ))}
@@ -180,12 +177,12 @@ const Index = () => {
 
           <div className="grid gap-4 md:grid-cols-6 md:auto-rows-[minmax(240px,auto)]">
             {[
-              { title: "Incubation", description: "Niteo : programme d’accompagnement", Icon: Rocket, href: "/niteo", place: "md:col-span-4 md:row-span-2", photo: photoFresque },
-              { title: "Formation professionnelle", description: "Certifié Qualiopi", Icon: GraduationCap, href: "/education", place: "md:col-span-2" },
-              { title: "Expertise", description: "Pôle d’expertise et d’ingénierie pour l’enseignement supérieur", Icon: Compass, href: "/expertise", place: "md:col-span-2" },
-              { title: "Logiciel IA", description: "Veluo : agent IA des chefs de projet et des entrepreneurs", Icon: Bot, href: "https://veluo.marenostrum.tech/", place: "md:col-span-3" },
-              { title: "Réseau", description: "Club Mare Nostrum : communauté d’entrepreneurs dans la francophonie", Icon: Users, href: "/club", place: "md:col-span-3" },
-            ].map(({ title, description, Icon, href, place, photo }) => {
+              { title: "Incubation", description: "Niteo : programme d’accompagnement", href: "/niteo", place: "md:col-span-4 md:row-span-2", photo: photoFresque },
+              { title: "Formation professionnelle", description: "Certifié Qualiopi", href: "/education", place: "md:col-span-2" },
+              { title: "Expertise", description: "Pôle d’expertise et d’ingénierie pour l’enseignement supérieur", href: "/expertise", place: "md:col-span-2" },
+              { title: "Logiciel IA", description: "Veluo : agent IA des chefs de projet et des entrepreneurs", href: "https://veluo.marenostrum.tech/", place: "md:col-span-3" },
+              { title: "Réseau", description: "Club Mare Nostrum : communauté d’entrepreneurs dans la francophonie", href: "/club", place: "md:col-span-3" },
+            ].map(({ title, description, href, place, photo }) => {
               const contenu = (
                 <>
                   {photo && (
@@ -194,9 +191,6 @@ const Index = () => {
                       <div aria-hidden="true" className="absolute inset-0" style={{ background: "linear-gradient(180deg, hsl(var(--mn-ink) / 0.05) 0.0%, hsl(var(--mn-ink) / 0.117) 16.7%, hsl(var(--mn-ink) / 0.283) 33.3%, hsl(var(--mn-ink) / 0.5) 50.0%, hsl(var(--mn-ink) / 0.717) 66.7%, hsl(var(--mn-ink) / 0.883) 83.3%, hsl(var(--mn-ink) / 0.95) 100.0%)" }} />
                     </>
                   )}
-                  <span className="mn-picto relative">
-                    <Icon className="h-6 w-6" aria-hidden="true" />
-                  </span>
                   <span className="relative mt-auto flex items-end justify-between gap-6 pt-12">
                     <span>
                       <span className={`block font-bold text-foreground ${photo ? "text-2xl md:text-4xl tracking-tight mb-2" : "text-lg md:text-xl mb-1"}`}>{title}</span>
@@ -240,14 +234,13 @@ const Index = () => {
             </p>
             <ul className="flex flex-wrap gap-2.5" data-r>
               {[
-                { Icon: Target, label: "Respect" },
-                { Icon: Lightbulb, label: "Enthousiasme" },
-                { Icon: Users, label: "Fiabilité" },
-                { Icon: TrendingUp, label: "Impact" },
-                { Icon: Globe, label: "Co-apprentissage" },
-              ].map(({ Icon, label }) => (
-                <li key={label} className="inline-flex items-center gap-2 rounded-lg border border-border bg-[hsl(var(--mn-voile)/0.04)] px-4 py-2.5 font-medium text-foreground transition-colors hover:border-turquoise/50 hover:text-turquoise">
-                  <Icon className="h-4 w-4 text-turquoise" aria-hidden="true" />
+                { label: "Respect" },
+                { label: "Enthousiasme" },
+                { label: "Fiabilité" },
+                { label: "Impact" },
+                { label: "Co-apprentissage" },
+              ].map(({ label }) => (
+                <li key={label} className="inline-flex items-center rounded-lg border border-border bg-[hsl(var(--mn-voile)/0.04)] px-4 py-2.5 font-medium text-foreground transition-colors hover:border-turquoise/50 hover:text-turquoise">
                   <span>{label}</span>
                 </li>
               ))}

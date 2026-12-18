@@ -11,7 +11,7 @@ import Header from "@/components/Header";
 import fondFresque from "@/assets/fresque-1.jpg";
 import Footer from "@/components/Footer";
 import EnhancedSEOHead from "@/components/EnhancedSEOHead";
-import { CheckCircle2, Calendar, MapPin, Clock, ArrowRight, Loader2, Trophy, Users } from "lucide-react";
+import { ArrowRight, Loader2 } from "lucide-react";
 import logoNiteo from "@/assets/niteo/logo-niteo-2026-sur-sombre.png";
 import logoNiteoClair from "@/assets/niteo/logo-niteo-2026-sur-clair.png";
 import { useAntiRobot } from "@/hooks/useAntiRobot";
@@ -128,16 +128,15 @@ export default function NiteoReservation() {
               </p>
               <div className="flex flex-col sm:flex-row flex-wrap gap-3">
                 {[
-                  { icon: <Calendar className="h-4 w-4 flex-shrink-0" />, text: "16 juin 2026" },
-                  { icon: <Clock className="h-4 w-4 flex-shrink-0" />, text: "14h – 19h30" },
-                  { icon: <MapPin className="h-4 w-4 flex-shrink-0" />, text: "Résidence Baragnon" },
+                  { text: "16 juin 2026" },
+                  { text: "14h – 19h30" },
+                  { text: "Résidence Baragnon" },
                 ].map((item, i) => (
                   <div
                     key={i}
-                    className="flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium text-primary-foreground/90"
+                    className="px-4 py-2 rounded-lg text-sm font-medium text-primary-foreground/90"
                     style={{ background: "hsl(var(--primary-foreground) / 0.08)", border: "1px solid hsl(var(--primary-foreground) / 0.12)" }}
                   >
-                    <span style={{ color: "hsl(var(--mn-turquoise))" }}>{item.icon}</span>
                     {item.text}
                   </div>
                 ))}
@@ -229,9 +228,6 @@ export default function NiteoReservation() {
             {/* PHASE: SUCCESS */}
             {phase === "success" && (
               <div className="text-center py-12">
-                <div className="w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6" style={{ background: "hsl(var(--mn-turquoise) / 0.12)" }}>
-                  <CheckCircle2 className="h-10 w-10" aria-hidden="true" style={{ color: "hsl(var(--mn-turquoise))" }} />
-                </div>
                 <h2 className="mn-titre-section !text-[clamp(28px,14px+2vw,40px)] mb-3 text-foreground">
                   Votre présence est confirmée !
                 </h2>
@@ -355,14 +351,11 @@ export default function NiteoReservation() {
         <div className="container mx-auto px-4">
           <div className="flex flex-wrap justify-center gap-8">
             {[
-              { icon: <Users className="h-5 w-5" />, value: "30+", label: "décideurs présents" },
-              { icon: <Trophy className="h-5 w-5" />, value: "+10 000 €", label: "de dotations" },
-              { icon: <CheckCircle2 className="h-5 w-5" />, value: "95", label: "projets accompagnés" },
+              { value: "30+", label: "décideurs présents" },
+              { value: "+10 000 €", label: "de dotations" },
+              { value: "95", label: "projets accompagnés" },
             ].map((s, i) => (
-              <div key={i} className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-sm flex items-center justify-center" style={{ background: "hsl(var(--mn-turquoise) / 0.12)", color: "hsl(var(--mn-turquoise))" }}>
-                  {s.icon}
-                </div>
+              <div key={i}>
                 <div>
                   <div className="font-bold text-lg" style={{ color: "hsl(var(--foreground))" }}>{s.value}</div>
                   <div className="text-xs text-muted-foreground">{s.label}</div>

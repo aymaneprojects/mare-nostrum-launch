@@ -10,7 +10,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
-import { BookOpen, Download, GraduationCap, Target, Users, Loader2 } from "lucide-react";
+import { Loader2 } from "lucide-react";
 import { Checkbox } from "@/components/ui/checkbox";
 import Header from "@/components/Header";
 import fondAtelier from "@/assets/atelier-rose.jpg";
@@ -179,9 +179,6 @@ const LivreEntrepreneuriat = () => {
                 {/* Right Column - Form */}
                 <div className="lg:mt-0">
                   {isSuccess ? <div className="mn-bord-vivant rounded-[20px] text-center p-12">
-                      <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-turquoise/10 ring-1 ring-turquoise/30 mb-6">
-                        <Download className="w-10 h-10 text-turquoise" />
-                      </div>
                       <h2 className="mn-titre-section mb-4 text-foreground">Merci!</h2>
                       <p className="text-lg text-muted-foreground mb-2">
                         Le Livre Blanc a été envoyé à votre adresse email.
@@ -331,7 +328,6 @@ const LivreEntrepreneuriat = () => {
                                 Envoi en cours...
                               </> : <>
                                 Recevoir le Livre Blanc par Email
-                                <Download aria-hidden="true" />
                               </>}
                           </Button>
                         </form>
@@ -354,14 +350,11 @@ const LivreEntrepreneuriat = () => {
             </div>
             <div className="lg:col-span-7 divide-y divide-border border-y border-border">
               {[
-                { Icon: Target, t: "Méthodes Innovantes", d: "Les approches pédagogiques les plus efficaces pour développer l'esprit entrepreneurial" },
-                { Icon: GraduationCap, t: "Cas Pratiques", d: "Des exemples concrets d'implémentation dans différents types d'établissements" },
-                { Icon: Users, t: "Résultats Mesurables", d: "L'impact de la pédagogie entrepreneuriale sur vos étudiants et votre établissement" },
-              ].map(({ Icon, t, d }) => (
-                <div key={t} className="group flex gap-5 py-8 md:gap-8 md:py-10" data-r>
-                  <span className="mn-picto flex-none mt-1">
-                    <Icon className="h-6 w-6" aria-hidden="true" />
-                  </span>
+                { t: "Méthodes Innovantes", d: "Les approches pédagogiques les plus efficaces pour développer l'esprit entrepreneurial" },
+                { t: "Cas Pratiques", d: "Des exemples concrets d'implémentation dans différents types d'établissements" },
+                { t: "Résultats Mesurables", d: "L'impact de la pédagogie entrepreneuriale sur vos étudiants et votre établissement" },
+              ].map(({ t, d }) => (
+                <div key={t} className="group py-8 md:py-10" data-r>
                   <div>
                     <h3 className="mn-titre-carte text-foreground mb-2">{t}</h3>
                     <p className="text-muted-foreground">{d}</p>

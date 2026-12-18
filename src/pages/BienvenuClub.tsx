@@ -1,7 +1,7 @@
 import FondPhoto from "@/components/FondPhoto";
 import photoFond from "@/assets/fresque-1.jpg";
 import { Link, useSearchParams } from "react-router-dom";
-import { CheckCircle2, ArrowRight, Mail, Users, Calendar, BookOpen, Sparkles, Download, MessageSquare } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import SEOHead from "@/components/SEOHead";
 import Header from "@/components/Header";
@@ -13,17 +13,14 @@ const SLACK_URL = "https://join.slack.com/t/clubmarenostrum/shared_invite/zt-3k9
 
 const steps = [
   {
-    icon: Download,
     title: "Kit de bienvenue",
     desc: "Télécharge le kit joint : il présente l'espace d'échanges, la veille d'opportunités et la prise de rendez-vous « visio galère ».",
   },
   {
-    icon: Users,
     title: "Rejoindre l'espace digital",
     desc: "Inscris-toi sur notre Slack privé pour commencer à échanger avec la communauté dès maintenant.",
   },
   {
-    icon: Calendar,
     title: "Première session collective",
     desc: "Tu recevras le lien pour la prochaine session. Prépare tes questions - c'est là que tout commence.",
   },
@@ -53,19 +50,13 @@ const BienvenuClub = () => {
             </div>
             <div className="mn-cadre relative z-10 pt-16 pb-12 md:pt-28 md:pb-16">
               <div className="max-w-3xl">
-                <div className="mn-entree mb-8 flex items-center gap-4" style={{ ["--i" as string]: 0 }}>
-                  <div className="relative">
-                    <div className="flex h-16 w-16 items-center justify-center rounded-full bg-turquoise/15 ring-1 ring-turquoise/30">
-                      <CheckCircle2 className="h-8 w-8 text-turquoise" strokeWidth={1.8} aria-hidden="true" />
-                    </div>
-                    <Sparkles className="absolute -top-1 -right-1 h-5 w-5 text-turquoise animate-pulse motion-reduce:animate-none" aria-hidden="true" />
-                  </div>
-                  {!isFree && (
+                {!isFree && (
+                  <div className="mn-entree mb-8" style={{ ["--i" as string]: 0 }}>
                     <p className="mn-annonce">
                       Paiement confirmé
                     </p>
-                  )}
-                </div>
+                  </div>
+                )}
 
                 <h1 className="mn-titre-heros text-foreground mb-6 md:mb-8 mn-entree" style={{ ["--i" as string]: 1 }}>
                   Bienvenue au Club<br /><span className="text-turquoise">Mare Nostrum</span>
@@ -93,14 +84,9 @@ const BienvenuClub = () => {
                 Par où commencer
               </h2>
               <ol className="mn-grille-filets md:grid-cols-3 mb-14">
-                {steps.map(({ icon: Icon, title, desc }, i) => (
+                {steps.map(({ title, desc }, i) => (
                   <li key={i} className="mn-spot group flex flex-col gap-5 p-6 md:p-8" data-r>
-                    <div className="flex items-center justify-between">
-                      <span className="mn-picto">
-                        <Icon className="h-6 w-6" aria-hidden="true" />
-                      </span>
-                      <span className="text-sm font-bold text-foreground/65" aria-hidden="true">0{i + 1}</span>
-                    </div>
+                    <span className="text-sm font-bold text-foreground/65" aria-hidden="true">0{i + 1}</span>
                     <div>
                       <p className="text-lg font-bold text-foreground mb-2">
                         <span className="sr-only">0{i + 1}. </span>
@@ -121,9 +107,6 @@ const BienvenuClub = () => {
                   className="mn-bento mn-spot group flex items-center gap-4 p-6 md:p-8 !border-turquoise/40"
                   data-r
                 >
-                  <span className="flex h-12 w-12 flex-none items-center justify-center rounded-xl bg-turquoise text-nuit">
-                    <MessageSquare className="h-6 w-6" aria-hidden="true" />
-                  </span>
                   <span className="flex-1 text-left">
                     <span className="block font-bold text-lg text-foreground">Rejoindre l'espace digital du Club</span>
                     <span className="block text-sm text-foreground/70 mt-0.5">Commence à échanger avec la communauté sur Slack</span>
@@ -138,9 +121,6 @@ const BienvenuClub = () => {
                   className="mn-bento mn-spot group flex items-center gap-4 p-6 md:p-8"
                   data-r
                 >
-                  <span className="mn-picto flex-none mt-1">
-                    <Download className="h-6 w-6" aria-hidden="true" />
-                  </span>
                   <span className="flex-1 text-left">
                     <span className="block font-bold text-lg text-foreground">Télécharger le kit de bienvenue</span>
                     <span className="block text-sm text-foreground/70 mt-0.5">Guide pratique : fonctionnement du Club, espace digital, rendez-vous</span>
@@ -153,7 +133,6 @@ const BienvenuClub = () => {
               <div className="mn-cta-row mt-8" data-r>
                 <Button asChild variant="verre" size="lg" className="w-full sm:w-auto">
                   <Link to="/blog">
-                    <BookOpen aria-hidden="true" />
                     Explorer le blog
                   </Link>
                 </Button>

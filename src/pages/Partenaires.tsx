@@ -7,7 +7,6 @@ import Footer from "@/components/Footer";
 import EnhancedSEOHead from "@/components/EnhancedSEOHead";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
-import { ArrowUpRight } from "lucide-react";
 
 // ── Partners ──────────────────────────────────────────────────
 import partnerToulouseMetropole from "@/assets/partners/toulouse-metropole.png";
@@ -95,7 +94,6 @@ function LogoGrid({ items }: { items: typeof PARTNERS }) {
           <span className="flex h-20 w-full max-w-[200px] items-center justify-center rounded-xl bg-ivory p-4 transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-[1.03]">
             <img loading="lazy" decoding="async" src={p.src} alt={p.alt} className="max-h-12 max-w-full object-contain" />
           </span>
-          <ArrowUpRight aria-hidden="true" className="absolute right-3 top-3 h-4 w-4 text-turquoise opacity-0 -translate-x-1 translate-y-1 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0 group-hover:translate-y-0" />
         </a>
       ))}
     </div>

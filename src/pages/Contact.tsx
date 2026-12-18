@@ -4,7 +4,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Mail, Phone, MapPin, Calendar, Send, Loader2, CheckCircle2 } from "lucide-react";
+import { Loader2 } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import PageHero from "@/components/PageHero";
@@ -192,17 +192,14 @@ const Contact = () => {
               <div className="space-y-4 mb-6 md:mb-8">
                 {/* Bureau de Toulouse */}
                 <div className="mn-bento mn-spot p-5 md:p-6" data-r>
-                  <h3 className="font-semibold text-foreground mb-3 flex items-center gap-2 text-sm md:text-base">
-                    <MapPin className="h-5 w-5 text-turquoise" />
+                  <h3 className="font-semibold text-foreground mb-3 text-sm md:text-base">
                     Bureau de Toulouse (France)
                   </h3>
                   <div className="space-y-2">
-                    <a href="mailto:contact@marenostrum.tech" className="flex min-h-11 items-center gap-2 text-muted-foreground hover:text-turquoise transition-colors text-sm md:text-base">
-                      <Mail className="h-4 w-4 flex-shrink-0" />
+                    <a href="mailto:contact@marenostrum.tech" className="flex min-h-11 items-center text-muted-foreground hover:text-turquoise transition-colors text-sm md:text-base">
                       <span className="break-all">contact@marenostrum.tech</span>
                     </a>
-                    <a href="tel:+33617358167" className="flex min-h-11 items-center gap-2 text-muted-foreground hover:text-turquoise transition-colors text-sm md:text-base">
-                      <Phone className="h-4 w-4 flex-shrink-0" />
+                    <a href="tel:+33617358167" className="flex min-h-11 items-center text-muted-foreground hover:text-turquoise transition-colors text-sm md:text-base">
                       +33 6 17 35 81 67
                     </a>
                   </div>
@@ -210,13 +207,11 @@ const Contact = () => {
 
                 {/* Bureau de Casablanca */}
                 <div className="mn-bento mn-spot p-5 md:p-6" data-r>
-                  <h3 className="font-semibold text-foreground mb-3 flex items-center gap-2 text-sm md:text-base">
-                    <MapPin className="h-5 w-5 text-turquoise" />
+                  <h3 className="font-semibold text-foreground mb-3 text-sm md:text-base">
                     Bureau de Casablanca (Maroc)
                   </h3>
                   <div className="space-y-2">
-                    <a href="mailto:maroc@marenostrum.tech" className="flex min-h-11 items-center gap-2 text-muted-foreground hover:text-turquoise transition-colors text-sm md:text-base">
-                      <Mail className="h-4 w-4 flex-shrink-0" />
+                    <a href="mailto:maroc@marenostrum.tech" className="flex min-h-11 items-center text-muted-foreground hover:text-turquoise transition-colors text-sm md:text-base">
                       <span className="break-all">maroc@marenostrum.tech</span>
                     </a>
                   </div>
@@ -225,17 +220,13 @@ const Contact = () => {
                 {/* Bureau de Tunis */}
                 
 
-                <div className="mn-bento mn-spot flex items-start gap-4 p-5 md:p-6" data-r>
-                  <div className="mn-picto flex-shrink-0">
-                    <Calendar className="h-5 w-5 md:h-6 md:w-6 text-turquoise" />
-                  </div>
-                  <div className="flex-1">
+                <div className="mn-bento mn-spot p-5 md:p-6" data-r>
+                  <div>
                     <h3 className="font-semibold text-foreground mb-1 text-sm md:text-base">Prendre rendez-vous</h3>
                     <p className="text-muted-foreground mb-3 text-xs md:text-sm">Réservez un créneau directement avec notre équipe</p>
                     <div className="flex flex-col gap-2">
                       <Button asChild variant="verre" className="w-full">
-                        <a href="https://meet.marenostrum.tech/rdv-equipe" target="_blank" rel="noopener noreferrer">
-                          <Calendar className="mr-2 h-3 w-3 md:h-4 md:w-4" />
+                        <a href="https://meet.marenostrum.tech/aymane/30min" target="_blank" rel="noopener noreferrer">
                           Prendre rendez-vous
                         </a>
                       </Button>
@@ -265,9 +256,6 @@ const Contact = () => {
               )}
               {isSuccess ? (
                 <div className="text-center py-12">
-                  <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-turquoise/15 mb-6">
-                    <CheckCircle2 className="w-10 h-10 text-turquoise" />
-                  </div>
                   <h2 className="mn-titre-section mb-4 text-foreground">Merci !</h2>
                   <p className="text-lg text-muted-foreground mb-2">
                     Votre message a bien été envoyé.
@@ -387,10 +375,7 @@ const Contact = () => {
                       Envoi en cours...
                     </>
                   ) : (
-                    <>
-                      <Send className="mr-2 h-5 w-5" />
-                      Envoyer le message
-                    </>
+                    "Envoyer le message"
                   )}
                 </Button>
 

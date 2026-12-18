@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, ArrowLeft, CheckCircle2, Sparkles, Rocket, Users } from "lucide-react";
+import { ArrowRight, ArrowLeft } from "lucide-react";
 import PageHero from "@/components/PageHero";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -149,27 +149,18 @@ const TestMaturiteProjet = () => {
     if (percentage < 40) {
       return {
         level: "Tremplin",
-        icon: Sparkles,
-        color: "text-turquoise",
-        bgColor: "bg-turquoise/10",
         description: "Vous êtes au début de votre aventure entrepreneuriale. Le programme Tremplin est idéal pour valider votre idée et poser les bases solides de votre projet.",
         recommendation: "Nous vous recommandons de rejoindre notre programme Tremplin pour structurer votre idée et la valider auprès de vos futurs clients."
       };
     } else if (percentage < 70) {
       return {
         level: "Ascension",
-        icon: Rocket,
-        color: "text-turquoise",
-        bgColor: "bg-turquoise/10",
         description: "Votre projet a des fondations solides. Le programme Ascension vous aidera à structurer votre croissance et à passer au niveau supérieur.",
         recommendation: "Le programme Ascension est fait pour vous ! Avec un accompagnement régulier, vous pourrez accélérer votre développement."
       };
     } else {
       return {
         level: "Élite",
-        icon: Users,
-        color: "text-turquoise",
-        bgColor: "bg-turquoise/10",
         description: "Votre projet est mature et structuré. Le programme Élite vous offrira un accompagnement premium pour maximiser votre impact et votre croissance.",
         recommendation: "Félicitations ! Votre projet est prêt pour un accompagnement Élite avec un mentorat intensif et un accès privilégié à notre réseau."
       };
@@ -177,7 +168,6 @@ const TestMaturiteProjet = () => {
   };
 
   const result = getResult();
-  const ResultIcon = result.icon;
 
   const pageSchema = {
     "@context": "https://schema.org",
@@ -278,11 +268,6 @@ const TestMaturiteProjet = () => {
               </div>
             ) : (
               <div className="mn-bord-vivant rounded-[24px] p-6 sm:p-8 md:p-10 text-center mn-entree">
-                {/* Result Icon */}
-                <div className={`${result.bgColor} w-20 h-20 rounded-full ring-1 ring-turquoise/30 flex items-center justify-center mx-auto mb-6`}>
-                  <ResultIcon className={`h-10 w-10 ${result.color}`} />
-                </div>
-
                 {/* Score */}
                 <div className="mb-6">
                   <p className="text-muted-foreground mb-2">Votre score</p>
