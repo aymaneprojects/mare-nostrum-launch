@@ -375,7 +375,7 @@ const About = () => {
       </section>
 
       {/* 6. Chiffres clés : chiffres géants à filets, compteurs */}
-      <section className="mn-section" style={{ background: "radial-gradient(ellipse 60% 45% at 50% 0%, hsl(var(--mn-turquoise) / 0.12), transparent 70%), hsl(var(--mn-nuit))" }}>
+      <section className="mn-section mn-zone-sombre" style={{ background: "radial-gradient(ellipse 60% 45% at 50% 0%, hsl(var(--mn-turquoise) / 0.12), transparent 70%), hsl(var(--mn-nuit))" }}>
         <div className="mn-cadre">
           <div className="max-w-3xl mb-12 md:mb-16">
             <h2 className="mn-titre-section mb-5" data-r>Nos chiffres clés</h2>
@@ -396,9 +396,9 @@ const About = () => {
           </div>
           <div className="mt-12">
             <p className="text-sm text-muted-foreground mb-4 font-medium">Nos pays d'intervention</p>
-            <div className="flex flex-wrap gap-2.5 max-w-4xl">
+            <div className="flex flex-wrap gap-x-2 gap-y-1 max-w-4xl text-foreground">
               {PAYS_INTERVENTION.map((p) => (
-                <span key={p} className="rounded-lg border border-foreground/10 bg-foreground/[0.04] px-3 py-1.5 text-sm text-foreground transition-colors hover:border-turquoise/50 hover:bg-turquoise/10">{p}</span>
+                <span key={p} className="after:ml-2 after:text-foreground/40 after:content-['·'] last:after:content-none">{p}</span>
               ))}
             </div>
           </div>

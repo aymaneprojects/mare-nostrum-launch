@@ -7,7 +7,6 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import PageHero from "@/components/PageHero";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import EnhancedSEOHead from "@/components/EnhancedSEOHead";
 import { useBlogArticle, useRelatedArticles } from "@/hooks/useBlogArticles";
 import { useToast } from "@/hooks/use-toast";
@@ -289,7 +288,7 @@ const BlogArticle = () => {
         size="sm"
         breadcrumbs={<div className="[&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center"><Breadcrumbs items={[{ label: "Blog", href: "/blog" }, { label: article.title, href: `/blog/${article.slug}` }]} /></div>}
         title={noEmDash(article.title)}
-        meta={<Badge>{article.category}</Badge>}
+        meta={<span className="text-sm font-medium text-[hsl(var(--mn-turquoise-texte))]">{article.category}</span>}
       />
 
       {/* Image de couverture : s'ouvre au défilement */}
@@ -497,7 +496,7 @@ const BlogArticle = () => {
                       )}
                     </div>
                     <div className="p-4 flex flex-col flex-1">
-                      <Badge variant="outline" className="mb-2 w-fit text-xs">{related.category}</Badge>
+                      <p className="mb-2 text-sm font-medium text-[hsl(var(--mn-turquoise-texte))]">{related.category}</p>
                       <h3 className="font-semibold text-base text-foreground line-clamp-2 mb-2">
                         {related.title}
                       </h3>

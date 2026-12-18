@@ -126,10 +126,10 @@ const Index = () => {
               <span className="mn-entree block" style={{ ["--i" as string]: 1 }}>Entre l’idée et les premiers clients, il y a une traversée.</span>
               <span className="mn-entree block text-turquoise" style={{ ["--i" as string]: 2 }}>Nous la menons avec vous.</span>
             </h1>
-            <p className="mn-chapo mn-entree mb-3" style={{ ["--i" as string]: 3 }}>
+            <p className="mn-chapo mn-entree" style={{ ["--i" as string]: 3 }}>
               Mare Nostrum se construit pour celles et ceux qui agissent pour un monde meilleur
             </p>
-            <p className="mn-entree text-[15px] font-medium text-turquoise/90 mb-10" style={{ ["--i" as string]: 3 }}>
+            <p className="mn-chapo mn-entree mb-10" style={{ ["--i" as string]: 3 }}>
               L'alliance des traversées entrepreneuriales francophones
             </p>
             <div className="mn-cta-row mn-entree" style={{ ["--i" as string]: 4 }}>
@@ -232,7 +232,7 @@ const Index = () => {
             <p className="mn-chapo mb-10" data-r>
               Notre raison d'être est de renforcer les capacités des entreprises à devenir des acteurs plus efficaces de la coopération territoriale, de la protection du vivant et de l’inclusion de publics vulnérables.
             </p>
-            <ul className="flex flex-wrap gap-2.5" data-r>
+            <ul className="flex flex-wrap gap-x-3 gap-y-1" data-r>
               {[
                 { label: "Respect" },
                 { label: "Enthousiasme" },
@@ -240,7 +240,7 @@ const Index = () => {
                 { label: "Impact" },
                 { label: "Co-apprentissage" },
               ].map(({ label }) => (
-                <li key={label} className="inline-flex items-center rounded-lg border border-border bg-[hsl(var(--mn-voile)/0.04)] px-4 py-2.5 font-medium text-foreground transition-colors hover:border-turquoise/50 hover:text-turquoise">
+                <li key={label} className="text-xl md:text-2xl font-semibold tracking-tight text-foreground after:ml-2 after:text-foreground/40 after:content-['·'] last:after:content-none after:ml-3">
                   <span>{label}</span>
                 </li>
               ))}
