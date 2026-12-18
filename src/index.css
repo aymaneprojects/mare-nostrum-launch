@@ -382,6 +382,17 @@ All colors MUST be HSL.
   /* Transition entre les pages : opacité seule, 160 ms. Jamais de glissement —
      un décalage au changement de page donne le mal de mer et retarde la lecture.
      La classe est posée sur un conteneur dont la clé est le chemin (src/App.tsx). */
+  /* Fondu entre pages (TransitionsPage.tsx) : croisé rapide, l'en-tête ne bouge pas. */
+  ::view-transition-old(root) { animation: mn-vt-sortie 180ms var(--ease-mn) both; }
+  ::view-transition-new(root) { animation: mn-vt-entree 180ms var(--ease-mn) both; }
+  @keyframes mn-vt-sortie { to { opacity: 0; } }
+  @keyframes mn-vt-entree { from { opacity: 0; transform: scale(0.995); } }
+  header.sticky { view-transition-name: entete; }
+  ::view-transition-group(entete) { animation-duration: 0s; }
+  @supports (view-transition-name: none) { .mn-page { animation: none !important; } }
+  @media (prefers-reduced-motion: reduce) {
+    ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+  }
   .mn-page { animation: mn-page-in 160ms var(--ease-mn) both; }
   @keyframes mn-page-in {
     from { opacity: 0; }

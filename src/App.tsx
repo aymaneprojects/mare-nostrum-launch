@@ -4,6 +4,7 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, useLocation, Navigate } from "react-router-dom";
+import TransitionsPage from "@/components/TransitionsPage";
 import { ScrollToTop } from "@/components/ScrollToTop";
 import { ScrollToTopButton } from "@/components/ScrollToTopButton";
 import { useSpotlight } from "@/hooks/useSpotlight";
@@ -186,6 +187,7 @@ const AppContent = () => {
         {!quiet && auRepos && <ErrorBoundary fallback={null}><ChatBot /></ErrorBoundary>}
         {!bare && <ErrorBoundary fallback={null}><BottomNav /></ErrorBoundary>}
         {!bare && <ErrorBoundary fallback={null}><CookieBanner /></ErrorBoundary>}
+        <TransitionsPage />
         <ErrorBoundary fallback={null}><EffetsClic /></ErrorBoundary>
         <ErrorBoundary fallback={null}><BoutonsUneLigne /></ErrorBoundary>
         {!quiet && auRepos && <ErrorBoundary fallback={null}><ExitIntentPopup /></ErrorBoundary>}
@@ -279,7 +281,8 @@ const App = () => (
     <TooltipProvider>
       <Toaster />
       <Sonner />
-      <BrowserRouter>
+      {/* v7_startTransition : l'ancienne page reste affichée pendant le chargement de la suivante. */}
+      <BrowserRouter future={{ v7_startTransition: true }}>
         <AppContent />
       </BrowserRouter>
     </TooltipProvider>
