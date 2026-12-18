@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { CheckCircle2, Loader2, Star, UserPlus, ChevronRight, Search, Check } from "lucide-react";
+import { Loader2, Star, ChevronRight, Search, Check } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import EnhancedSEOHead from "@/components/EnhancedSEOHead";
@@ -364,7 +364,6 @@ export default function NiteoEvaluation() {
                 <div className="pt-4 border-t border-border">
                   <p className="text-sm text-muted-foreground mb-3">Votre nom n'est pas dans la liste ?</p>
                   <Button size="lg" variant="outline" className="w-full touch-manipulation" onClick={() => setPhase("register")}>
-                    <UserPlus className="h-4 w-4 mr-2" />
                     Je ne suis pas dans la liste
                   </Button>
                 </div>
@@ -666,10 +665,6 @@ export default function NiteoEvaluation() {
           {phase === "next" && (
             <div className="space-y-4">
               <div className="bg-card border border-border rounded-2xl p-6 shadow-sm text-center">
-                <div className="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4"
-                  style={{ background: "hsl(var(--mn-turquoise) / 0.12)" }}>
-                  <CheckCircle2 className="h-8 w-8" style={{ color: TURQUOISE }} />
-                </div>
                 <h2 className="mn-titre-carte mb-1" style={{ color: TEXTE }}>Évaluation envoyée !</h2>
                 <p className="text-muted-foreground text-sm">
                   <strong>« {lastProjet} »</strong> bien transmis. Merci {nomJure.split(" ")[0]} !

@@ -1,5 +1,4 @@
 import { ReactNode } from "react";
-import { Mail } from "lucide-react";
 import FondPhoto from "@/components/FondPhoto";
 import fresqueDoctorant from "@/assets/fresque-doctorant.jpg";
 
@@ -57,8 +56,7 @@ export const ContactFiche = ({ bouton }: { bouton: ReactNode }) => (
         <p className="mn-chapo" data-r>Julienne MUKABUCYANA, directrice du centre de formation</p>
       </div>
       <div className="mn-bord-vivant mn-spot rounded-[18px] p-6 md:p-8" data-r>
-        <a href="mailto:education@marenostrum.tech" className="group mb-7 flex min-h-11 items-center gap-3 font-semibold text-foreground transition-colors hover:text-turquoise">
-          <span className="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-turquoise/10 text-turquoise ring-1 ring-turquoise/25 transition-transform group-hover:scale-110"><Mail className="h-5 w-5" aria-hidden="true" /></span>
+        <a href="mailto:education@marenostrum.tech" className="group mb-7 flex min-h-11 items-center font-semibold text-foreground transition-colors hover:text-turquoise">
           <span className="break-words">education@marenostrum.tech · réponse sous 48 h</span>
         </a>
         <div className="[&_a]:w-full sm:[&_a]:w-auto">{bouton}</div>

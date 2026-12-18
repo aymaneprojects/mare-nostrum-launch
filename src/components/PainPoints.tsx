@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { Clock, Brain, Target, Flame } from "lucide-react";
 
 function ClubCounter() {
   const [count, setCount]         = useState<number | null>(null);
@@ -39,10 +38,10 @@ function ClubCounter() {
  *  Mise en scène façon Linear : titre à gauche, quatre cases séparées par des filets,
  *  puis la réponse dans un panneau à bordure vivante. */
 const FREINS = [
-  { Icon: Clock, ton: "turquoise", titre: "Tu manques de temps", texte: "Ton agenda ne reflète plus tes vrais objectifs ? Tu travailles 60 heures par semaine, mais ton chiffre d'affaires ne bouge pas ? Tu sens que ton énergie ne se transforme pas en résultats concrets ?" },
-  { Icon: Brain, ton: "ocre", titre: "Tu décides seul(e)", texte: "Tu prends toutes les décisions stratégiques seul(e) ? Tu doutes, tu tournes en rond, tu n'as personne pour challenger ou clarifier tes choix stratégiques ? Tu es en stress permanent ?" },
-  { Icon: Target, ton: "turquoise", titre: "Tu ne sais plus par quoi commencer", texte: "Ton offre manque de structure, ta prospection stagne ? Tu as du mal à prioriser tes actions ? Tu confonds urgence et importance ?" },
-  { Icon: Flame, ton: "ocre", titre: "Tu t'épuises sans résultat", texte: "Tu n'as pas le temps de faire de la veille ou du réseau ? Chaque journée se termine avec la sensation de n'avoir rien fait d'utile ?" },
+  { titre: "Tu manques de temps", texte: "Ton agenda ne reflète plus tes vrais objectifs ? Tu travailles 60 heures par semaine, mais ton chiffre d'affaires ne bouge pas ? Tu sens que ton énergie ne se transforme pas en résultats concrets ?" },
+  { titre: "Tu décides seul(e)", texte: "Tu prends toutes les décisions stratégiques seul(e) ? Tu doutes, tu tournes en rond, tu n'as personne pour challenger ou clarifier tes choix stratégiques ? Tu es en stress permanent ?" },
+  { titre: "Tu ne sais plus par quoi commencer", texte: "Ton offre manque de structure, ta prospection stagne ? Tu as du mal à prioriser tes actions ? Tu confonds urgence et importance ?" },
+  { titre: "Tu t'épuises sans résultat", texte: "Tu n'as pas le temps de faire de la veille ou du réseau ? Chaque journée se termine avec la sensation de n'avoir rien fait d'utile ?" },
 ];
 
 const PainPoints = () => (
@@ -53,11 +52,8 @@ const PainPoints = () => (
       </h2>
 
       <div className="mn-grille-filets md:grid-cols-2">
-        {FREINS.map(({ Icon, ton, titre, texte }) => (
+        {FREINS.map(({ titre, texte }) => (
           <div key={titre} className="mn-spot group p-7 md:p-10" data-r>
-            <span className={`mn-picto mb-8 ${ton === "ocre" ? "text-ocre" : ""}`}>
-              <Icon className="h-5 w-5" aria-hidden="true" />
-            </span>
             <h3 className="mn-titre-carte mb-3 text-foreground">{titre}</h3>
             <p className="text-[15px] leading-relaxed text-muted-foreground">{texte}</p>
           </div>

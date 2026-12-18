@@ -114,7 +114,7 @@ const Newsletter = () => {
                 ITER, c'est la lettre hebdomadaire de Mare Nostrum. Reçois gratuitement des méthodes, des ressources et des outils pratiques pour avancer concrètement.
               </p>
 
-              <form onSubmit={handleSubmit} noValidate>
+              <form onSubmit={handleSubmit}>
                 {antiRobot.champPiege}
                 <div className="mb-5">
                   <Label htmlFor="nom" className="mb-1.5 block text-[13px] font-bold text-foreground">

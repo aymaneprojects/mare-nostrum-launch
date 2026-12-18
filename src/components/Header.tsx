@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X, ChevronDown, Home, GraduationCap, Compass, Users, Leaf, BookOpen, Info, Mail, Rocket } from "lucide-react";
+import { Menu, X, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import logoClair from "@/assets/logo.png";
 import logoSombre from "@/assets/logo-sur-sombre.png";
@@ -9,29 +9,29 @@ import { useTheme } from "@/hooks/useTheme";
 import { lienActif } from "@/lib/nav";
 import { useFocusTrap } from "@/hooks/useFocusTrap";
 
-type NavItem = { to: string; label: string; Icon: typeof Home; external?: boolean };
+type NavItem = { to: string; label: string; external?: boolean };
 type NavGroup = { label: string; children: NavItem[] };
 
 // Desktop : 5 entrées maximum (retour d'audit, oct. 2026) - les offres sont
 // regroupées sous « Services », la RSE sous « À propos ». Le logo sert de lien home.
 const desktopNav: (NavItem | NavGroup)[] = [
   { label: "Services", children: [
-    { to: "/niteo",              label: "Incubation", Icon: Rocket },
-    { to: "/education",         label: "Formation professionnelle", Icon: GraduationCap },
-    { to: "/expertise",         label: "Expertise",        Icon: Compass        },
+    { to: "/niteo",              label: "Incubation" },
+    { to: "/education",         label: "Formation professionnelle" },
+    { to: "/expertise",         label: "Expertise" },
   ] },
-  { to: "/club",              label: "Réseau",           Icon: Users          },
-  { to: "/blog",              label: "Blog",             Icon: BookOpen       },
+  { to: "/club",              label: "Réseau" },
+  { to: "/blog",              label: "Blog" },
   { label: "À propos", children: [
-    { to: "/a-propos",          label: "À propos",         Icon: Info           },
-    { to: "/engagement-rse",    label: "RSE",              Icon: Leaf           },
+    { to: "/a-propos",          label: "À propos" },
+    { to: "/engagement-rse",    label: "RSE" },
   ] },
-  { to: "/contact",           label: "Contact",          Icon: Mail           },
+  { to: "/contact",           label: "Contact" },
 ];
 
 // Mobile : liste à plat, avec "Accueil"
 const navLinks: NavItem[] = [
-  { to: "/",                  label: "Accueil",          Icon: Home           },
+  { to: "/",                  label: "Accueil" },
   ...desktopNav.flatMap((g) => ("children" in g ? g.children : [g])),
 ];
 
@@ -131,11 +131,11 @@ const Header = () => {
                     {/* pt-2 : pont invisible entre le bouton et le panneau, le survol ne se coupe pas */}
                     <div className={`absolute left-0 top-full pt-2 transition-opacity duration-150 ${open ? "visible opacity-100" : "invisible opacity-0"}`}>
                       <ul className="min-w-[240px] mn-card shadow-[var(--shadow-medium)] p-2">
-                        {item.children.map(({ to, label, Icon, external }) => {
+                        {item.children.map(({ to, label, external }) => {
                           const cls = `flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
                             !external && isActive(to) ? "bg-primary/10 text-primary" : "text-foreground/80 hover:bg-muted hover:text-foreground"
                           }`;
-                          const content = <><Icon className="h-4 w-4 shrink-0 text-primary/70" aria-hidden="true" />{label}</>;
+                          const content = label;
                           return (
                             <li key={to}>
                               {external
@@ -216,13 +216,12 @@ const Header = () => {
 
         {/* Nav links */}
         <nav aria-label="Pages du site" className="flex-1 overflow-y-auto px-1 py-3 flex flex-col">
-          {navLinks.map(({ to, label, Icon, external }) => {
+          {navLinks.map(({ to, label, external }) => {
             const active = !external && isActive(to);
             const className = `flex flex-1 min-h-14 max-h-20 items-center gap-3.5 px-4 rounded-xl mb-1 transition-colors duration-200 active:scale-[0.98] motion-reduce:active:scale-100 ${
               active ? "bg-[hsl(var(--mn-voile)/0.07)] text-foreground font-semibold" : "text-foreground/75 hover:bg-muted hover:text-foreground"
             }`;
             const content = <>
-              <Icon className={`h-4.5 w-4.5 shrink-0 ${active ? "text-turquoise" : "text-foreground/60"}`} />
               <span className="text-lg">{label}</span>
               {active && <span className="ml-auto w-1.5 h-1.5 rounded-full bg-turquoise" />}
             </>;

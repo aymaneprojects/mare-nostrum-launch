@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Globe, Users, Rocket, CheckCircle2, ArrowRight, Sparkles, Target } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Header from "@/components/Header";
 import PageHero from "@/components/PageHero";
 import Footer from "@/components/Footer";
@@ -110,14 +110,11 @@ const AccompagnementFrancophonie = () => {
 
           <div className="mn-grille-filets md:grid-cols-3">
             {[
-              { Icon: Globe, titre: "Réseau francophone", texte: "Accédez à un écosystème d'entrepreneurs, mentors et partenaires à travers la francophonie" },
-              { Icon: Users, titre: "Accompagnement humain", texte: "Des mentors expérimentés qui comprennent vos défis et vous guident à chaque étape" },
-              { Icon: Target, titre: "Impact mesurable", texte: "Des méthodologies éprouvées pour mesurer et maximiser l'impact de votre projet" },
-            ].map(({ Icon, titre, texte }) => (
+              { titre: "Réseau francophone", texte: "Accédez à un écosystème d'entrepreneurs, mentors et partenaires à travers la francophonie" },
+              { titre: "Accompagnement humain", texte: "Des mentors expérimentés qui comprennent vos défis et vous guident à chaque étape" },
+              { titre: "Impact mesurable", texte: "Des méthodologies éprouvées pour mesurer et maximiser l'impact de votre projet" },
+            ].map(({ titre, texte }) => (
               <div key={titre} className="group p-6 md:p-8 transition-colors hover:bg-foreground/[0.03]" data-r>
-                <span className="mn-picto mb-6">
-                  <Icon className="h-6 w-6" aria-hidden="true" />
-                </span>
                 <h3 className="text-xl font-bold tracking-tight text-foreground mb-3">{titre}</h3>
                 <p className="text-muted-foreground">{texte}</p>
               </div>
@@ -138,26 +135,22 @@ const AccompagnementFrancophonie = () => {
 
           <div className="grid items-stretch gap-4 md:grid-cols-3 md:gap-6">
             {[
-              { Icon: Sparkles, nom: "Tremplin", pour: "Pour les porteurs d'idées", texte: "Validez votre idée et structurez les bases de votre projet entrepreneurial.", points: ["Ateliers de validation d'idée", "Sessions de groupe", "Accès à la communauté"], vedette: false },
-              { Icon: Rocket, nom: "Ascension", pour: "Pour les projets validés", texte: "Structurez votre croissance avec un accompagnement régulier et des outils professionnels.", points: ["Mentorat mensuel", "Ateliers thématiques", "Accès au réseau partenaires", "Outils de pilotage"], vedette: true },
-              { Icon: Users, nom: "Élite", pour: "Accompagnement premium", texte: "Un accompagnement intensif et personnalisé pour accélérer votre développement.", points: ["Mentorat hebdomadaire", "Accès VIP aux événements", "Mise en relation investisseurs", "Support prioritaire"], vedette: false },
-            ].map(({ Icon, nom, pour, texte, points, vedette }) => (
+              { nom: "Tremplin", pour: "Pour les porteurs d'idées", texte: "Validez votre idée et structurez les bases de votre projet entrepreneurial.", points: ["Ateliers de validation d'idée", "Sessions de groupe", "Accès à la communauté"], vedette: false },
+              { nom: "Ascension", pour: "Pour les projets validés", texte: "Structurez votre croissance avec un accompagnement régulier et des outils professionnels.", points: ["Mentorat mensuel", "Ateliers thématiques", "Accès au réseau partenaires", "Outils de pilotage"], vedette: true },
+              { nom: "Élite", pour: "Accompagnement premium", texte: "Un accompagnement intensif et personnalisé pour accélérer votre développement.", points: ["Mentorat hebdomadaire", "Accès VIP aux événements", "Mise en relation investisseurs", "Support prioritaire"], vedette: false },
+            ].map(({ nom, pour, texte, points, vedette }) => (
               <article key={nom} className={`mn-spot group relative flex flex-col p-6 md:p-8 ${vedette ? "mn-bord-vivant rounded-[18px] md:-my-4 md:py-12" : "mn-bento"}`} data-r>
                 {vedette && (
                   <div className="absolute right-6 top-6 rounded-md bg-turquoise px-3 py-1 text-sm font-bold text-nuit md:right-8 md:top-8">
                     Populaire
                   </div>
                 )}
-                <span className="mn-picto mb-6">
-                  <Icon className="h-6 w-6" aria-hidden="true" />
-                </span>
                 <h3 className="mn-titre-section !text-[clamp(28px,22px+1.2vw,38px)] text-foreground mb-2">{nom}</h3>
                 <p className="text-turquoise font-medium mb-4">{pour}</p>
                 <p className="text-muted-foreground mb-6">{texte}</p>
                 <ul className="mt-auto space-y-3 border-t border-border pt-6">
                   {points.map((p) => (
-                    <li key={p} className="flex items-start">
-                      <CheckCircle2 className="h-5 w-5 text-turquoise mr-3 flex-shrink-0 mt-0.5" aria-hidden="true" />
+                    <li key={p}>
                       <span className="text-foreground/85">{p}</span>
                     </li>
                   ))}

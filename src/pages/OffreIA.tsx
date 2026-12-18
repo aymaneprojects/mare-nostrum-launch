@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Brain, BarChart3, Bot, Lightbulb, GraduationCap, Cog, TrendingUp, Users, ArrowRight, Check } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Header from "@/components/Header";
 import PageHero from "@/components/PageHero";
 import formationWorkshop from "@/assets/formation-workshop.jpg";
@@ -15,37 +15,31 @@ import { photoPour } from "@/data/photos";
 const OffreIA = () => {
   const services = [
     {
-      icon: GraduationCap,
       title: "Formation en IA",
       description: "Formez vos équipes aux fondamentaux de l'intelligence artificielle et du machine learning. Programmes adaptés à tous niveaux.",
       features: ["Cours pratiques", "Tous niveaux", "Certification"]
     },
     {
-      icon: Users,
       title: "Ateliers IA",
       description: "Ateliers pratiques pour découvrir et expérimenter les outils d'IA appliqués à votre secteur d'activité.",
       features: ["Hands-on", "Cas concrets", "Interactif"]
     },
     {
-      icon: Cog,
       title: "Automatisations",
       description: "Automatisez vos processus métiers grâce à l'IA : gain de temps, réduction des erreurs, efficacité accrue.",
       features: ["Workflows", "Intégrations", "ROI mesurable"]
     },
     {
-      icon: Bot,
       title: "Agents IA",
       description: "Développement d'agents intelligents sur mesure : chatbots, assistants virtuels, systèmes de recommandation.",
       features: ["Sur mesure", "24/7", "Multi-canal"]
     },
     {
-      icon: BarChart3,
       title: "Études de marché IA",
       description: "Analyses prédictives et études de marché augmentées par l'IA et les statistiques avancées.",
       features: ["Data-driven", "Prédictif", "Actionnable"]
     },
     {
-      icon: TrendingUp,
       title: "Machine Learning",
       description: "Modèles statistiques et algorithmes de machine learning pour optimiser vos décisions business.",
       features: ["Modèles custom", "Optimisation", "Scalable"]
@@ -110,12 +104,11 @@ const OffreIA = () => {
           </h2>
           <div className="mn-grille-filets md:grid-cols-3" data-r>
             {[
-              { Icon: Lightbulb, title: "Avantage compétitif", text: "Différenciez-vous en exploitant les technologies les plus avancées pour résoudre les problèmes de vos clients" },
-              { Icon: TrendingUp, title: "Scalabilité", text: "L'IA vous permet d'automatiser et de scaler vos opérations sans multiplier les ressources humaines" },
-              { Icon: BarChart3, title: "Décisions data-driven", text: "Prenez des décisions éclairées basées sur l'analyse de données et les prédictions de vos modèles" },
-            ].map(({ Icon, title, text }) => (
+              { title: "Avantage compétitif", text: "Différenciez-vous en exploitant les technologies les plus avancées pour résoudre les problèmes de vos clients" },
+              { title: "Scalabilité", text: "L'IA vous permet d'automatiser et de scaler vos opérations sans multiplier les ressources humaines" },
+              { title: "Décisions data-driven", text: "Prenez des décisions éclairées basées sur l'analyse de données et les prédictions de vos modèles" },
+            ].map(({ title, text }) => (
               <article key={title} className="group p-6 md:p-10 transition-colors duration-300 hover:!bg-[hsl(var(--mn-voile)/0.04)]">
-                <Icon className="mb-8 h-7 w-7 text-turquoise transition-transform duration-300 group-hover:-translate-y-1 motion-reduce:transition-none" aria-hidden="true" />
                 <h3 className="mn-titre-carte mb-3 text-foreground">{title}</h3>
                 <p className="text-muted-foreground">{text}</p>
               </article>
@@ -136,9 +129,6 @@ const OffreIA = () => {
           <div className="grid gap-4 md:grid-cols-6">
             {services.map((service, index) => (
               <article key={index} className={`mn-spot group relative flex flex-col p-6 md:p-8 ${index === 0 ? "mn-panneau mn-bord-vivant md:col-span-4 md:row-span-2" : "mn-bento md:col-span-2"}`} data-r>
-                <span className="mn-picto mb-8">
-                  <service.icon className="h-6 w-6" aria-hidden="true" />
-                </span>
                 <h3 className={`mb-3 text-foreground ${index === 0 ? "mn-titre-carte md:!text-3xl" : "mn-titre-carte"}`}>{service.title}</h3>
                 <p className="mb-8 max-w-xl text-muted-foreground">{service.description}</p>
                 {index === 0 && (
@@ -148,8 +138,7 @@ const OffreIA = () => {
                 )}
                 <ul className="mt-auto flex flex-wrap gap-2">
                   {service.features.map((feature, idx) => (
-                    <li key={idx} className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-[hsl(var(--mn-voile)/0.04)] px-3 py-1.5 text-sm text-foreground/85 transition-colors group-hover:border-turquoise/40">
-                      <Check className="h-3.5 w-3.5 text-turquoise" aria-hidden="true" />
+                    <li key={idx} className="inline-flex items-center rounded-lg border border-border bg-[hsl(var(--mn-voile)/0.04)] px-3 py-1.5 text-sm text-foreground/85 transition-colors group-hover:border-turquoise/40">
                       <span>{feature}</span>
                     </li>
                   ))}
@@ -169,7 +158,6 @@ const OffreIA = () => {
               Une méthodologie éprouvée qui combine expertise technique et vision entrepreneuriale pour maximiser l'impact de l'IA sur votre activité.
             </p>
             <div className="mn-panneau mn-bord-vivant p-6 md:p-8" data-r>
-              <span className="mn-picto mb-6"><Brain className="h-6 w-6" aria-hidden="true" /></span>
               <h3 className="mn-titre-carte text-foreground mb-4">Dimension entrepreneuriale intégrée</h3>
               <p className="text-muted-foreground mb-6">
                 Notre expertise unique combine la maîtrise des technologies IA avec une compréhension profonde des enjeux entrepreneuriaux. 
@@ -177,8 +165,7 @@ const OffreIA = () => {
               </p>
               <ul className="space-y-3">
                 {["ROI mesurable sur chaque projet", "Solutions adaptées à votre stade de développement", "Accompagnement stratégique et opérationnel"].map((t) => (
-                  <li key={t} className="flex items-start gap-3 text-foreground/85">
-                    <span className="mn-picto mt-1 flex-none"><Check className="h-3.5 w-3.5" aria-hidden="true" /></span>
+                  <li key={t} className="text-foreground/85">
                     {t}
                   </li>
                 ))}
@@ -226,7 +213,7 @@ const OffreIA = () => {
           </p>
           <div data-r>
             <Button asChild size="lg" variant="secondary" style={{ boxShadow: 'var(--shadow-cta)' }}>
-              <a href="https://meet.marenostrum.tech/rdv-equipe" target="_blank" rel="noopener noreferrer">
+              <a href="https://meet.marenostrum.tech/aymane/30min" target="_blank" rel="noopener noreferrer">
                 Prendre rendez-vous
                 <ArrowRight aria-hidden="true" />
               </a>

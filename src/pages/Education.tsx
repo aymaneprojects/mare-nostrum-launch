@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { GraduationCap, Users, Lightbulb, Trophy, BookOpen, Network, Monitor, BrainCircuit, Bot, Target, ArrowRight, CheckCircle2, ShieldCheck, Award } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Header from "@/components/Header";
 import FondPhoto from "@/components/FondPhoto";
 import atelierRose from "@/assets/atelier-rose.jpg";
@@ -169,18 +169,18 @@ const Education = () => {
     answer: "Oui, Mare Nostrum est un organisme de formation déclaré en France et enregistré sous le numéro 76311216831 : cet enregistrement ne vaut pas agrément de l'Etat."
   }];
   const offres = [
-    { badge: "NUMÉRIQUE / IA", Icon: BrainCircuit, title: "Initiation à l'intelligence artificielle", desc: "Une journée d'initiation pour comprendre l'IA, démêler le vrai du faux et apprendre à l'utiliser utilement, prudemment et sans jargon technique.", points: ["Tout public · 12 participants maximum", "7 h · classe virtuelle synchrone", "Pratique, usage responsable et premiers cas d'usage"], href: "/initiation-ia", vedette: true },
-    { badge: "NUMÉRIQUE / IA", Icon: Bot, title: "Concevoir son agent IA marketing", desc: "En deux modules, concevez, construisez et mettez en service un agent IA pour votre marketing, appliqué à votre propre cas.", points: ["Marketing, communication et dirigeants de TPE-PME", "44 h · 100 % à distance", "Un agent fonctionnel, avec validation humaine"], href: "/agent-ia-marketing" },
-    { badge: "NUMÉRIQUE / IA", Icon: BrainCircuit, title: "Les enjeux de l'intelligence artificielle pour les dirigeants", desc: "Une formation pour comprendre ce que l'IA change pour votre organisation, en peser les opportunités et les risques, et poser les bases d'une charte IA responsable.", points: ["Dirigeants, COMEX, CODIR · 12 participants maximum", "10 h · 1 journée + ½ journée, avec intersession", "Gouvernance, cadre réglementaire et charte IA co-construite"], href: "/enjeux-ia" },
-    { badge: "NUMÉRIQUE / IA", Icon: Target, title: "Utiliser l'IA dans la conduite de projets", desc: "Une formation en situation de travail pour intégrer l'IA dans vos projets réels : produire vos livrables, les vérifier et capitaliser vos usages, de façon fiable et responsable.", points: ["Chefs de projet · formation individuelle", "35 h · en situation de travail (AFEST) sur 3 à 5 semaines", "Sur votre projet réel, avec vos outils d'IA"], href: "/utiliser-ia-conduite-projets" },
-    { badge: "ENTREPRENEURIAT", Icon: Users, title: "Mastermind néo-entrepreneurs", desc: "Parcours de 12 mois en petit groupe pour résoudre ses problématiques de jeune dirigeant par le codéveloppement, avec un entrepreneur invité à chaque session.", points: ["Créateurs et repreneurs d'entreprise", "56 h · 10 participants max · Toulouse", "Codéveloppement et mentorat individuel"], href: "/mastermind" },
-    { badge: "ENTREPRENEURIAT", Icon: Monitor, title: "Mastermind digital", desc: "La version 100 % en ligne du Mastermind pour les jeunes créateurs de l'espace francophone, avec des groupes constitués par fuseau horaire.", points: ["Étudiants et jeunes diplômés ayant créé leur entreprise", "39 h · 100 % à distance", "Tarif adapté au pays de résidence"], href: "/mastermind-digital" },
-    { badge: "GESTION DE PROJET", Icon: Users, title: "L'Atelier des Alliés", desc: "Session d'intelligence collective pour développer la créativité et l'esprit d'équipe autour de projets entrepreneuriaux concrets.", points: ["Co-création et collaboration", "Méthodes d'innovation", "15-25 participants"] },
-    { badge: "ENTREPRENEURIAT", Icon: GraduationCap, title: "Programme Niteo", desc: "Accompagnement complet sur 2 mois pour faciliter l'insertion de vos étudiants dans l'écosystème entrepreneuriat.", points: ["Programme clé en main", "Pédagogie éprouvée", "Écosystème de partenaires mobilisées"] },
-    { badge: "PÉDAGOGIE", Icon: Lightbulb, title: "La Fresque de l'esprit d'entreprendre", desc: "Atelier collaboratif de 3h pour découvrir l'entrepreneuriat de manière ludique et engageante. Idéal pour sensibiliser un grand nombre d'étudiants.", points: ["Tous niveaux (licence, master, doctorat)", "10 à 80 participants", "Réseaux de formateurs agrées"] },
-    { badge: "PEDAGOGIE", Icon: Network, title: "Matinale de la pédagogie entrepreneuriale", desc: "Intégrez un réseau d'établissements et partagez les meilleures pratiques en pédagogie entrepreneuriale avec vos pairs.", points: ["Veille nationale et francophone", "Partage d'expériences entre pairs", "Sur invitation"] },
-    { badge: "INNOVATION", Icon: Trophy, title: "Hackathons & Challenges", desc: "Événements sur-mesure pour stimuler l'innovation et développer des projets entrepreneuriaux en équipe sur 1 à 5 jours.", points: ["Format intensif et structuré", "Mobilisation d'intervenants et de jury", "Projets concrets (fictifs ou réels)"] },
-    { badge: "TOUTES DISCIPLINES", Icon: BookOpen, title: "Cours professionnalisants", desc: "Interventions pédagogiques personnalisées sur des thématiques entrepreneuriales spécifiques (stratégie d'entreprise, business plan...).", points: ["Contenu adapté à votre syllabus", "Portage d'intervenants professionnels", "Organisme de formation déclaré"] },
+    { badge: "NUMÉRIQUE / IA", title: "Initiation à l'intelligence artificielle", desc: "Une journée d'initiation pour comprendre l'IA, démêler le vrai du faux et apprendre à l'utiliser utilement, prudemment et sans jargon technique.", points: ["Tout public · 12 participants maximum", "7 h · classe virtuelle synchrone", "Pratique, usage responsable et premiers cas d'usage"], href: "/initiation-ia", vedette: true },
+    { badge: "NUMÉRIQUE / IA", title: "Concevoir son agent IA marketing", desc: "En deux modules, concevez, construisez et mettez en service un agent IA pour votre marketing, appliqué à votre propre cas.", points: ["Marketing, communication et dirigeants de TPE-PME", "44 h · 100 % à distance", "Un agent fonctionnel, avec validation humaine"], href: "/agent-ia-marketing" },
+    { badge: "NUMÉRIQUE / IA", title: "Les enjeux de l'intelligence artificielle pour les dirigeants", desc: "Une formation pour comprendre ce que l'IA change pour votre organisation, en peser les opportunités et les risques, et poser les bases d'une charte IA responsable.", points: ["Dirigeants, COMEX, CODIR · 12 participants maximum", "10 h · 1 journée + ½ journée, avec intersession", "Gouvernance, cadre réglementaire et charte IA co-construite"], href: "/enjeux-ia" },
+    { badge: "NUMÉRIQUE / IA", title: "Utiliser l'IA dans la conduite de projets", desc: "Une formation en situation de travail pour intégrer l'IA dans vos projets réels : produire vos livrables, les vérifier et capitaliser vos usages, de façon fiable et responsable.", points: ["Chefs de projet · formation individuelle", "35 h · en situation de travail (AFEST) sur 3 à 5 semaines", "Sur votre projet réel, avec vos outils d'IA"], href: "/utiliser-ia-conduite-projets" },
+    { badge: "ENTREPRENEURIAT", title: "Mastermind néo-entrepreneurs", desc: "Parcours de 12 mois en petit groupe pour résoudre ses problématiques de jeune dirigeant par le codéveloppement, avec un entrepreneur invité à chaque session.", points: ["Créateurs et repreneurs d'entreprise", "56 h · 10 participants max · Toulouse", "Codéveloppement et mentorat individuel"], href: "/mastermind" },
+    { badge: "ENTREPRENEURIAT", title: "Mastermind digital", desc: "La version 100 % en ligne du Mastermind pour les jeunes créateurs de l'espace francophone, avec des groupes constitués par fuseau horaire.", points: ["Étudiants et jeunes diplômés ayant créé leur entreprise", "39 h · 100 % à distance", "Tarif adapté au pays de résidence"], href: "/mastermind-digital" },
+    { badge: "GESTION DE PROJET", title: "L'Atelier des Alliés", desc: "Session d'intelligence collective pour développer la créativité et l'esprit d'équipe autour de projets entrepreneuriaux concrets.", points: ["Co-création et collaboration", "Méthodes d'innovation", "15-25 participants"] },
+    { badge: "ENTREPRENEURIAT", title: "Programme Niteo", desc: "Accompagnement complet sur 2 mois pour faciliter l'insertion de vos étudiants dans l'écosystème entrepreneuriat.", points: ["Programme clé en main", "Pédagogie éprouvée", "Écosystème de partenaires mobilisées"] },
+    { badge: "PÉDAGOGIE", title: "La Fresque de l'esprit d'entreprendre", desc: "Atelier collaboratif de 3h pour découvrir l'entrepreneuriat de manière ludique et engageante. Idéal pour sensibiliser un grand nombre d'étudiants.", points: ["Tous niveaux (licence, master, doctorat)", "10 à 80 participants", "Réseaux de formateurs agrées"] },
+    { badge: "PEDAGOGIE", title: "Matinale de la pédagogie entrepreneuriale", desc: "Intégrez un réseau d'établissements et partagez les meilleures pratiques en pédagogie entrepreneuriale avec vos pairs.", points: ["Veille nationale et francophone", "Partage d'expériences entre pairs", "Sur invitation"] },
+    { badge: "INNOVATION", title: "Hackathons & Challenges", desc: "Événements sur-mesure pour stimuler l'innovation et développer des projets entrepreneuriaux en équipe sur 1 à 5 jours.", points: ["Format intensif et structuré", "Mobilisation d'intervenants et de jury", "Projets concrets (fictifs ou réels)"] },
+    { badge: "TOUTES DISCIPLINES", title: "Cours professionnalisants", desc: "Interventions pédagogiques personnalisées sur des thématiques entrepreneuriales spécifiques (stratégie d'entreprise, business plan...).", points: ["Contenu adapté à votre syllabus", "Portage d'intervenants professionnels", "Organisme de formation déclaré"] },
   ];
   const ecoles = [
     { src: schoolIpstCnam, alt: "IPST CNAM" },
@@ -235,12 +235,10 @@ const Education = () => {
       {/* ── 2. Mentions de certification : bandeau à filets ── */}
       <section className="border-y border-border bg-[hsl(var(--mn-ink))]">
         <div className="mn-cadre grid gap-3 py-6 md:grid-cols-2 md:gap-10">
-          <p className="flex items-start gap-3 text-sm md:text-[15px] font-medium text-foreground/85" data-r>
-            <ShieldCheck className="mt-0.5 h-5 w-5 flex-none text-turquoise" aria-hidden="true" />
+          <p className="text-sm md:text-[15px] font-medium text-foreground/85" data-r>
             <span>Organisme de formation enregistré sous le numéro 76311216831 : cet enregistrement ne vaut pas agrément de l'État.</span>
           </p>
-          <p className="flex items-start gap-3 text-sm md:text-[15px] font-medium text-foreground/85 md:border-l md:border-border md:pl-10" data-r>
-            <Award className="mt-0.5 h-5 w-5 flex-none text-turquoise" aria-hidden="true" />
+          <p className="text-sm md:text-[15px] font-medium text-foreground/85 md:border-l md:border-border md:pl-10" data-r>
             <span>La certification qualité Qualiopi a été délivrée au titre de la catégorie d'action suivante : actions de formation.</span>
           </p>
         </div>
@@ -258,14 +256,11 @@ const Education = () => {
           </div>
           <div className="lg:col-span-7 divide-y divide-border border-y border-border">
             {[
-              { Icon: Lightbulb, titre: "Je veux me former", texte: "Demandeurs d'emploi, salariés, personnes en reconversion : Vous voulez acquérir une compétence qui compte sur le marché du travail, ou préparer un changement de trajectoire. Nos formations courtes vous donnent des acquis immédiatement mobilisables." },
-              { Icon: Users, titre: "Je crée ou je dirige mon entreprise", texte: "Porteurs de projet, créateurs, dirigeants de TPE : Vous portez un projet ou vous dirigez une entreprise, souvent seul·e face aux décisions. Nos formats vous apportent une méthode, un cadre et un collectif de pairs." },
-              { Icon: Trophy, titre: "Je forme mes équipes ou des publics divers", texte: "Entreprises, collectivités, universités, écoles, associations : Vous voulez développer les compétences entrepreneuriales ou managériales de vos collaborateurs, vos publics ou vos adhérents. Nous concevons et animons des dispositifs sur mesure." },
-            ].map(({ Icon, titre, texte }) => (
-              <div key={titre} className="group flex gap-5 py-8 md:gap-8 md:py-10" data-r>
-                <span className="mn-picto flex-none mt-1">
-                  <Icon className="h-6 w-6" aria-hidden="true" />
-                </span>
+              { titre: "Je veux me former", texte: "Demandeurs d'emploi, salariés, personnes en reconversion : Vous voulez acquérir une compétence qui compte sur le marché du travail, ou préparer un changement de trajectoire. Nos formations courtes vous donnent des acquis immédiatement mobilisables." },
+              { titre: "Je crée ou je dirige mon entreprise", texte: "Porteurs de projet, créateurs, dirigeants de TPE : Vous portez un projet ou vous dirigez une entreprise, souvent seul·e face aux décisions. Nos formats vous apportent une méthode, un cadre et un collectif de pairs." },
+              { titre: "Je forme mes équipes ou des publics divers", texte: "Entreprises, collectivités, universités, écoles, associations : Vous voulez développer les compétences entrepreneuriales ou managériales de vos collaborateurs, vos publics ou vos adhérents. Nous concevons et animons des dispositifs sur mesure." },
+            ].map(({ titre, texte }) => (
+              <div key={titre} className="group py-8 md:py-10" data-r>
                 <div>
                   <h3 className="mn-titre-carte text-foreground mb-3">{titre}</h3>
                   <p className="text-muted-foreground leading-relaxed">{texte}</p>
@@ -289,9 +284,6 @@ const Education = () => {
               />
             </figure>
             <div className="mn-bord-vivant flex flex-col justify-center rounded-[20px] p-8 md:p-10 lg:col-span-2" data-r>
-              <span className="mn-picto mb-6">
-                <Users className="h-6 w-6" aria-hidden="true" />
-              </span>
               <h3 className="mn-titre-carte text-foreground mb-4">L'équipe pédagogique</h3>
               <p className="text-muted-foreground mb-6 leading-relaxed">
                 Derrière chaque formation, des praticiens. Nos formateurs dirigent, accompagnent et enseignent : ils transmettent ce qu'ils font. Ils ont été soigneusement sélectionnés par notre entreprise-école.
@@ -333,16 +325,13 @@ const Education = () => {
           </div>
 
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {offres.map(({ badge, Icon, title, desc, points, href, vedette }) => (
+            {offres.map(({ badge, title, desc, points, href, vedette }) => (
               <article
                 key={title}
                 className={`${vedette ? "mn-bord-vivant rounded-[18px]" : "mn-bento"} mn-spot group flex flex-col p-7 md:p-8`}
                 data-r
               >
-                <div className="mb-8 flex items-start justify-between gap-4">
-                  <span className="mn-picto flex-none mt-1">
-                    <Icon className="h-6 w-6" aria-hidden="true" />
-                  </span>
+                <div className="mb-8">
                   <span className="rounded-md border border-border bg-[hsl(var(--mn-voile)/0.05)] px-2.5 py-1 text-xs font-bold tracking-wide text-foreground/80">
                     {badge}
                   </span>
@@ -351,8 +340,7 @@ const Education = () => {
                 <p className="text-muted-foreground mb-6 leading-relaxed">{desc}</p>
                 <ul className="space-y-2.5 mb-8">
                   {points.map((p) => (
-                    <li key={p} className="flex items-start gap-2.5">
-                      <CheckCircle2 className="mt-0.5 h-5 w-5 flex-none text-turquoise" aria-hidden="true" />
+                    <li key={p}>
                       <span className="text-sm text-muted-foreground">{p}</span>
                     </li>
                   ))}
@@ -426,8 +414,7 @@ const Education = () => {
                 { t: "Attractivité et engagement :", d: " différencier votre offre et engager vos publics dans des projets concrets." },
                 { t: "Soutenabilité budgétaire :", d: " optimiser vos ressources dans le respect de vos contraintes réglementaires." },
               ].map(({ t, d }) => (
-                <div key={t} className="flex items-start gap-4 py-7 md:py-8" data-r>
-                  <CheckCircle2 className="mt-1 h-5 w-5 flex-none text-turquoise" aria-hidden="true" />
+                <div key={t} className="py-7 md:py-8" data-r>
                   <p className="text-muted-foreground text-lg leading-relaxed"><strong className="text-foreground">{t}</strong>{d}</p>
                 </div>
               ))}
@@ -557,7 +544,7 @@ const Education = () => {
                 Planifions un rendez-vous pour discuter de vos besoins
               </p>
               <Button asChild variant="secondary" className="mt-auto w-full">
-                <a href="https://meet.marenostrum.tech/rdv-equipe" target="_blank" rel="noopener noreferrer">
+                <a href="https://meet.marenostrum.tech/aymane/30min" target="_blank" rel="noopener noreferrer">
                   Planifier un rendez-vous
                 </a>
               </Button>

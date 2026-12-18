@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
-import { X, Cookie, Settings, Check } from "lucide-react";
+import { X } from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -98,9 +98,6 @@ const CookieBanner = () => {
         <div className="max-w-4xl mx-auto overflow-hidden rounded-2xl border border-foreground/15 bg-background/80 backdrop-blur-2xl backdrop-saturate-150 shadow-[0_24px_80px_-20px_hsl(var(--mn-ink)/0.95)]">
           <div className="p-3 sm:p-4 md:p-6">
             <div className="flex items-start gap-4">
-              <div className="hidden sm:flex w-12 h-12 bg-turquoise/15 rounded-xl items-center justify-center flex-shrink-0">
-                <Cookie className="h-6 w-6 text-turquoise" />
-              </div>
               <div className="flex-1">
                 <p className="font-semibold text-foreground text-sm sm:text-lg mb-1 sm:mb-2">
                   Gestion des cookies
@@ -118,7 +115,6 @@ const CookieBanner = () => {
                     onClick={acceptAll}
                     className="w-full sm:w-auto px-1 sm:px-6 whitespace-nowrap"
                   >
-                    <Check className="hidden sm:inline mr-2 h-4 w-4" />
                     Tout accepter
                   </Button>
                   <Button 
@@ -133,7 +129,6 @@ const CookieBanner = () => {
                     onClick={() => setShowSettings(true)}
                     className="w-full sm:w-auto px-1 sm:px-6 whitespace-nowrap"
                   >
-                    <Settings className="hidden sm:inline mr-2 h-4 w-4" />
                     Personnaliser
                   </Button>
                 </div>
@@ -168,8 +163,7 @@ const CookieBanner = () => {
       <Dialog open={showSettings} onOpenChange={setShowSettings}>
         <DialogContent className="sm:max-w-[500px]">
           <DialogHeader>
-            <DialogTitle className="flex items-center gap-2">
-              <Settings className="h-5 w-5 text-turquoise" />
+            <DialogTitle>
               Préférences des cookies
             </DialogTitle>
             <DialogDescription>

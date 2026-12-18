@@ -1,7 +1,7 @@
 import { useState, useMemo, useRef, useCallback, useEffect } from "react";
 import photoFond from "@/assets/ylook-programme.jpg";
 import { Link } from "react-router-dom";
-import { Calendar, User, ArrowRight, Search, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowRight, Search, ChevronLeft, ChevronRight } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import PageHero from "@/components/PageHero";
@@ -238,8 +238,8 @@ const Blog = () => {
                     </p>
                     <div className="mt-auto flex items-end justify-between gap-4">
                       <div className="flex flex-col gap-1.5 text-sm text-foreground/60">
-                        <span className="flex items-center gap-2"><User className="h-4 w-4" aria-hidden="true" />{featured.author}</span>
-                        <span className="flex items-center gap-2"><Calendar className="h-4 w-4" aria-hidden="true" />{new Date(featured.published_at).toLocaleDateString('fr-FR')}</span>
+                        <span>{featured.author}</span>
+                        <span>{new Date(featured.published_at).toLocaleDateString('fr-FR')}</span>
                       </div>
                       <span className="inline-flex items-center gap-3 font-medium text-foreground">
                         Lire l'article
@@ -282,8 +282,8 @@ const Blog = () => {
                       </p>
                       <div className="mt-auto flex items-center justify-between gap-4 text-sm text-foreground/60">
                         <div className="flex flex-col gap-1">
-                          <span className="flex items-center gap-2"><User className="h-4 w-4" aria-hidden="true" />{article.author}</span>
-                          <span className="flex items-center gap-2"><Calendar className="h-4 w-4" aria-hidden="true" />{new Date(article.published_at).toLocaleDateString('fr-FR')}</span>
+                          <span>{article.author}</span>
+                          <span>{new Date(article.published_at).toLocaleDateString('fr-FR')}</span>
                         </div>
                         <span className="inline-flex items-center gap-3 font-medium text-foreground">
                           Lire l'article

@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
-import { ArrowRight, CheckCircle2, GraduationCap, Users, Lightbulb, Trophy, BookOpen, Calendar, Target, Clock, Award, Mic, Rocket, Globe, Briefcase, Star, ChevronRight, Loader2 } from "lucide-react";
+import { ArrowRight, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import StructuredData from "@/components/StructuredData";
@@ -94,8 +94,7 @@ function NiteoNotify() {
         </p>
 
         {status === "done" ? (
-          <div role="status" aria-live="polite" className="flex items-center justify-center gap-2 text-sm font-medium" style={{ color: "hsl(var(--mn-turquoise))" }}>
-            <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
+          <div role="status" aria-live="polite" className="text-sm font-medium" style={{ color: "hsl(var(--mn-turquoise))" }}>
             C'est noté - on vous prévient en premier !
           </div>
         ) : (
@@ -154,7 +153,6 @@ const CountdownTimer = ({ targetDate }: { targetDate: Date }) => {
 
   return (
     <div className="flex items-center gap-1.5 text-primary-foreground/80 text-xs font-mono">
-      <Clock className="h-3.5 w-3.5" />
       <span className="text-primary-foreground/60">Il reste</span>
       <span className="tabular-nums">{timeLeft.days}j {String(timeLeft.hours).padStart(2, "0")}:{String(timeLeft.mins).padStart(2, "0")}:{String(timeLeft.secs).padStart(2, "0")}</span>
     </div>
@@ -229,18 +227,18 @@ const NiteoCandidature = () => {
   };
 
   const profiles = [
-    { icon: <GraduationCap className="h-7 w-7" />, label: "Licence", desc: "Tu es en cycle licence et tu veux entreprendre" },
-    { icon: <BookOpen className="h-7 w-7" />, label: "Master", desc: "Tu es en master et tu veux lancer ton projet" },
-    { icon: <Award className="h-7 w-7" />, label: "Jeune diplômé", desc: "Diplômé depuis moins de 2 ans, tu veux te lancer" },
-    { icon: <Lightbulb className="h-7 w-7" />, label: "Porteur d'idée", desc: "Tu as une idée mais tu ne sais pas par où commencer" },
-    { icon: <Rocket className="h-7 w-7" />, label: "Motivé", desc: "Tu n'as pas encore d'idée mais l'entrepreneuriat t'attire" },
+    { label: "Licence", desc: "Tu es en cycle licence et tu veux entreprendre" },
+    { label: "Master", desc: "Tu es en master et tu veux lancer ton projet" },
+    { label: "Jeune diplômé", desc: "Diplômé depuis moins de 2 ans, tu veux te lancer" },
+    { label: "Porteur d'idée", desc: "Tu as une idée mais tu ne sais pas par où commencer" },
+    { label: "Motivé", desc: "Tu n'as pas encore d'idée mais l'entrepreneuriat t'attire" },
   ];
 
   const parcours = [
-    { icon: <BookOpen className="h-7 w-7 text-primary-foreground" />, hours: "19h", title: "E-learning", desc: "Plateforme e-learning dédiée, accessible à ton rythme, où tu veux" },
-    { icon: <Users className="h-7 w-7 text-primary-foreground" />, hours: "24h", title: "Ateliers collectifs", desc: "4 samedis en présentiel avec d'autres étudiants entrepreneurs" },
-    { icon: <Target className="h-7 w-7 text-primary-foreground" />, hours: "2h", title: "Coaching individuel sur mesure", desc: "Accompagnement personnalisé avec un coach dédié à ton projet" },
-    { icon: <Trophy className="h-7 w-7 text-primary-foreground" />, hours: "1 jour", title: "Demo Day", desc: "Pitch final devant 30 décideurs toulousains · test marché en conditions réelles" },
+    { hours: "19h", title: "E-learning", desc: "Plateforme e-learning dédiée, accessible à ton rythme, où tu veux" },
+    { hours: "24h", title: "Ateliers collectifs", desc: "4 samedis en présentiel avec d'autres étudiants entrepreneurs" },
+    { hours: "2h", title: "Coaching individuel sur mesure", desc: "Accompagnement personnalisé avec un coach dédié à ton projet" },
+    { hours: "1 jour", title: "Demo Day", desc: "Pitch final devant 30 décideurs toulousains · test marché en conditions réelles" },
   ];
 
   const benefices = [
@@ -257,13 +255,13 @@ const NiteoCandidature = () => {
   ];
 
   const timeline = [
-    { date: "Hors délai", label: "Liste d'attente ouverte", icon: <Mic className="h-5 w-5" />, active: true },
-    { date: "1-3 avril", label: "Sélection des participants", icon: <Target className="h-5 w-5" /> },
-    { date: "11 avril", label: "Atelier collectif 1", icon: <Users className="h-5 w-5" /> },
-    { date: "2 mai", label: "Atelier collectif 2", icon: <Users className="h-5 w-5" /> },
-    { date: "30 mai", label: "Atelier collectif 3", icon: <Users className="h-5 w-5" /> },
-    { date: "13 juin", label: "Atelier collectif 4", icon: <Users className="h-5 w-5" /> },
-    { date: "16 juin", label: "Demo Day", icon: <Trophy className="h-5 w-5" /> },
+    { date: "Hors délai", label: "Liste d'attente ouverte", active: true },
+    { date: "1-3 avril", label: "Sélection des participants" },
+    { date: "11 avril", label: "Atelier collectif 1" },
+    { date: "2 mai", label: "Atelier collectif 2" },
+    { date: "30 mai", label: "Atelier collectif 3" },
+    { date: "13 juin", label: "Atelier collectif 4" },
+    { date: "16 juin", label: "Demo Day" },
   ];
 
   const teamMareNostrum = [
@@ -404,9 +402,6 @@ const NiteoCandidature = () => {
           <div className="grid gap-4 sm:grid-cols-2 lg:col-span-8 lg:grid-cols-3">
             {profiles.map((p, i) => (
               <div key={i} className="mn-bento mn-spot group p-6" data-r>
-                <span className="mn-picto mb-5">
-                  {p.icon}
-                </span>
                 <h3 className="font-bold text-foreground mb-2">{p.label}</h3>
                 <p className="text-sm text-muted-foreground">{p.desc}</p>
               </div>
@@ -429,9 +424,6 @@ const NiteoCandidature = () => {
           <div className="mn-grille-filets md:grid-cols-2 lg:grid-cols-4" data-r>
             {parcours.map((item, i) => (
               <div key={i} className="group p-8 md:p-10">
-                <span className="mn-picto mb-8">
-                  {item.icon}
-                </span>
                 <div className="mn-chiffre mb-5" data-compte>{item.hours}</div>
                 <h3 className="mn-titre-carte text-foreground mb-3">{item.title}</h3>
                 <p className="text-muted-foreground text-sm">{item.desc}</p>
@@ -449,15 +441,12 @@ const NiteoCandidature = () => {
           </h2>
           <div className="grid gap-4 md:grid-cols-2">
             {[
-              { icon: <Users className="h-6 w-6" aria-hidden="true" />, title: "Ateliers collectifs", desc: "Travaille avec d'autres étudiants entrepreneurs motivés. Échanges, entraide et dynamique de groupe pour avancer plus vite." },
-              { icon: <Target className="h-6 w-6" aria-hidden="true" />, title: "Coaching individuel sur mesure", desc: "Un coach dédié t'accompagne sur les défis spécifiques de ton projet. 2h de face-à-face pour débloquer les points clés." },
-              { icon: <BookOpen className="h-6 w-6" aria-hidden="true" />, title: "Plateforme e-learning", desc: "19h de contenu pédagogique accessible à ton rythme. Business model, marketing, finance, pitch : tout ce qu'il faut pour entreprendre." },
-              { icon: <Mic className="h-6 w-6" aria-hidden="true" />, title: "Pitcher devant des décideurs", desc: "Le Demo Day : ta chance de présenter ton projet devant 30 entrepreneurs, investisseurs et institutionnels toulousains." },
+              { title: "Ateliers collectifs", desc: "Travaille avec d'autres étudiants entrepreneurs motivés. Échanges, entraide et dynamique de groupe pour avancer plus vite." },
+              { title: "Coaching individuel sur mesure", desc: "Un coach dédié t'accompagne sur les défis spécifiques de ton projet. 2h de face-à-face pour débloquer les points clés." },
+              { title: "Plateforme e-learning", desc: "19h de contenu pédagogique accessible à ton rythme. Business model, marketing, finance, pitch : tout ce qu'il faut pour entreprendre." },
+              { title: "Pitcher devant des décideurs", desc: "Le Demo Day : ta chance de présenter ton projet devant 30 entrepreneurs, investisseurs et institutionnels toulousains." },
             ].map((item, i) => (
-              <div key={i} className="mn-bento mn-spot group flex gap-5 p-7 md:p-8" data-r>
-                <span className="mn-picto flex-none mt-1">
-                  {item.icon}
-                </span>
+              <div key={i} className="mn-bento mn-spot group p-7 md:p-8" data-r>
                 <div>
                   <h3 className="mn-titre-carte text-foreground mb-2">{item.title}</h3>
                   <p className="text-muted-foreground">{item.desc}</p>
@@ -476,20 +465,17 @@ const NiteoCandidature = () => {
           </h2>
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4 mb-4">
             {benefices.map((b, i) => (
-              <div key={i} className="mn-panneau flex items-start gap-3 p-5" data-r>
-                <CheckCircle2 className="mt-0.5 h-5 w-5 flex-none text-turquoise" aria-hidden="true" />
-                <span className="text-sm text-foreground">{b}</span>
+              <div key={i} className="mn-panneau p-5" data-r>
+                <p className="text-sm text-foreground">{b}</p>
               </div>
             ))}
           </div>
           <div className="grid gap-4 md:grid-cols-2">
             <div className="mn-bord-vivant rounded-[20px] p-8 md:p-10" data-r>
-              <Trophy className="mb-6 h-10 w-10 text-turquoise" aria-hidden="true" />
               <div className="mn-chiffre mb-3 !text-[clamp(36px,3vw+20px,56px)]">+10 000 EUR</div>
               <p className="text-muted-foreground">de dotations pour les meilleurs projets</p>
             </div>
             <div className="mn-bento mn-spot p-8 md:p-10" data-r>
-              <Globe className="mb-6 h-10 w-10 text-turquoise" aria-hidden="true" />
               <div className="mn-titre-carte text-foreground mb-3">Club Mare Nostrum</div>
               <p className="text-muted-foreground">Intégration dans le réseau des entrepreneurs francophones à impact</p>
             </div>
@@ -514,16 +500,10 @@ const NiteoCandidature = () => {
             <div className="space-y-3">
               {timeline.map((t, i) => (
                 <div key={i} className={`group flex items-center gap-4 rounded-2xl border p-4 transition-colors ${t.active ? "border-turquoise/60 bg-turquoise/10" : "border-border bg-[hsl(var(--mn-voile)/0.03)] hover:border-turquoise/30"}`} data-r>
-                  <span className={`flex h-10 w-10 flex-none items-center justify-center rounded-lg ${t.active ? "bg-turquoise text-[hsl(var(--mn-nuit))]" : "bg-turquoise/10 text-turquoise"}`}>
-                    {t.icon}
-                  </span>
                   <div className="flex-1">
                     <span className="font-bold text-foreground">{t.date}</span>
                     <span className="text-muted-foreground ml-2">{t.label}</span>
                   </div>
-                  {i < timeline.length - 1 && (
-                    <ChevronRight className="h-4 w-4 text-muted-foreground hidden md:block transition-transform group-hover:translate-x-1" aria-hidden="true" />
-                  )}
                 </div>
               ))}
             </div>

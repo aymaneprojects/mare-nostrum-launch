@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useLocation, Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { TrendingUp, Users, Award, Zap, MessageSquare, Calendar, FileText, CheckCircle2, ArrowRight, Info, Lock } from "lucide-react";
+import { ArrowRight, Info } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { useToast } from "@/hooks/use-toast";
 import Header from "@/components/Header";
@@ -46,8 +46,7 @@ const InfoBulle = ({ feature }: { feature: OfferFeature }) => (
 );
 
 const FeatureWithTooltip = ({ feature }: { feature: OfferFeature }) => (
-  <li className="flex items-start gap-3">
-    <CheckCircle2 aria-hidden="true" className="h-5 w-5 text-turquoise flex-shrink-0 mt-0.5" />
+  <li>
     <span className="text-sm text-foreground/90 flex items-center gap-1.5 flex-wrap">
       {feature.label}
       <InfoBulle feature={feature} />
@@ -467,8 +466,7 @@ const Croissance = () => {
                 <p className="text-sm font-semibold text-foreground/70 mb-3">Avec Premium</p>
                 <ul className="space-y-3">
                   {premiumFeatures.slice(1).map((feature) => (
-                    <li key={feature.label} className="flex items-start gap-3 text-sm text-foreground/70">
-                      <Lock aria-hidden="true" className="h-4 w-4 flex-shrink-0 mt-0.5" />
+                    <li key={feature.label} className="text-sm text-foreground/70">
                       <span>{feature.label}</span>
                     </li>
                   ))}
@@ -589,7 +587,7 @@ const Croissance = () => {
                   ].map(({ feature, f, c, g }) => {
                     const cellule = (val: boolean | string, accent = false) => (
                       <td className={`py-3.5 px-1 md:px-4 text-center ${accent ? "bg-turquoise/[0.06]" : ""}`}>
-                        {val === true ? <><CheckCircle2 aria-hidden="true" className="h-4 w-4 mx-auto text-turquoise" /><span className="sr-only">Inclus</span></> :
+                        {val === true ? <><span aria-hidden="true" className="mx-auto block h-1.5 w-1.5 rounded-full bg-turquoise" /><span className="sr-only">Inclus</span></> :
                          val === false ? <><span aria-hidden="true" className="text-foreground/60 font-bold text-lg leading-none">-</span><span className="sr-only">Non inclus</span></> :
                          <span className="font-semibold text-turquoise">{val}</span>}
                       </td>
@@ -729,12 +727,10 @@ const Croissance = () => {
               style={{ boxShadow: "var(--shadow-cta)" }}
               onClick={() => document.getElementById("offres")?.scrollIntoView({ behavior: "smooth", block: "start" })}
             >
-              <MessageSquare aria-hidden="true" />
               Essayer 30 jours gratuits
             </Button>
             <Button asChild size="lg" variant="verre" className="w-full sm:w-auto">
               <Link to="/contact">
-                <Calendar aria-hidden="true" />
                 Réserver une session découverte
               </Link>
             </Button>

@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Users, Lightbulb, Trophy, Route, Handshake, SlidersHorizontal, ShieldCheck, Compass, ArrowRight, Check } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import PageHero from "@/components/PageHero";
@@ -173,12 +173,11 @@ const Expertise = () => {
 
           <div className="mn-grille-filets lg:grid-cols-3" data-r>
             {[
-              { Icon: Lightbulb, title: "Du projet au programme : ingénierie de projets et de financement", question: "Comment structurer nos projets, fédérer nos partenaires et démontrer notre impact ?", avez: "Une idée, une priorité ou un guichet de financement, mais pas encore le programme complet.", faisons: ["Note d'opportunité", "Architecture du programme", "Consortium et parties prenantes", "Plan de financement et rédaction du dossier", "Feuille de route et suivi-évaluation"], obtenez: "un dossier solide, un consortium qui tient et un modèle économique pensé pour durer au-delà du premier financement." },
-              { Icon: Users, title: "Campus entrepreneurial : entrepreneuriat étudiant et écosystème d'innovation", question: "Comment passer d'initiatives dispersées à une politique d'établissement cohérente ?", avez: "Des initiatives, un FabLab ou un incubateur, mais pas encore de politique d'établissement.", faisons: ["Diagnostic de maturité", "Parcours et dispositifs", "Formation des équipes", "Mesure d'impact", "Partenariats privés et écosystème"], obtenez: "un écosystème entrepreneurial durable, porté par vos équipes." },
-              { Icon: Trophy, title: "Démarche qualité : accréditation et reconnaissance des formations", question: "Comment prouver la qualité de nos formations, et la maintenir dans la durée ?", avez: "Des formations et des résultats, mais pas encore la reconnaissance officielle qui les rend visibles, comparables et finançables.", faisons: ["Diagnostic d'écart au référentiel", "Plan d'action qualité", "Ingénierie des formations", "Audit blanc", "Préparation à l'évaluation"], obtenez: "une documentation qualité à jour, des preuves prêtes et des équipes qui abordent l'évaluation sereinement." },
-            ].map(({ Icon, title, question, avez, faisons, obtenez }) => (
+              { title: "Du projet au programme : ingénierie de projets et de financement", question: "Comment structurer nos projets, fédérer nos partenaires et démontrer notre impact ?", avez: "Une idée, une priorité ou un guichet de financement, mais pas encore le programme complet.", faisons: ["Note d'opportunité", "Architecture du programme", "Consortium et parties prenantes", "Plan de financement et rédaction du dossier", "Feuille de route et suivi-évaluation"], obtenez: "un dossier solide, un consortium qui tient et un modèle économique pensé pour durer au-delà du premier financement." },
+              { title: "Campus entrepreneurial : entrepreneuriat étudiant et écosystème d'innovation", question: "Comment passer d'initiatives dispersées à une politique d'établissement cohérente ?", avez: "Des initiatives, un FabLab ou un incubateur, mais pas encore de politique d'établissement.", faisons: ["Diagnostic de maturité", "Parcours et dispositifs", "Formation des équipes", "Mesure d'impact", "Partenariats privés et écosystème"], obtenez: "un écosystème entrepreneurial durable, porté par vos équipes." },
+              { title: "Démarche qualité : accréditation et reconnaissance des formations", question: "Comment prouver la qualité de nos formations, et la maintenir dans la durée ?", avez: "Des formations et des résultats, mais pas encore la reconnaissance officielle qui les rend visibles, comparables et finançables.", faisons: ["Diagnostic d'écart au référentiel", "Plan d'action qualité", "Ingénierie des formations", "Audit blanc", "Préparation à l'évaluation"], obtenez: "une documentation qualité à jour, des preuves prêtes et des équipes qui abordent l'évaluation sereinement." },
+            ].map(({ title, question, avez, faisons, obtenez }) => (
               <article key={title} className="mn-spot group flex flex-col p-6 md:p-10">
-                <Icon className="mb-8 h-7 w-7 text-turquoise transition-transform duration-300 group-hover:-translate-y-1 motion-reduce:transition-none" aria-hidden="true" />
                 <h3 className="mn-titre-carte mb-4 text-foreground">{title}</h3>
                 <p className="mb-8 text-muted-foreground">{question}</p>
                 <div className="mb-6 border-t border-border pt-5">
@@ -189,8 +188,7 @@ const Expertise = () => {
                   <p className="mb-3 text-sm font-semibold text-foreground">Ce que nous faisons</p>
                   <ul className="space-y-2.5">
                     {faisons.map((item) => (
-                      <li key={item} className="flex items-start gap-2.5">
-                        <Check className="mt-0.5 h-4 w-4 flex-none text-turquoise" aria-hidden="true" />
+                      <li key={item}>
                         <span className="text-sm text-muted-foreground">{item}</span>
                       </li>
                     ))}
@@ -263,13 +261,12 @@ const Expertise = () => {
           <div>
             <div className="mn-grille-filets md:grid-cols-2" data-r>
               {[
-                { Icon: Route, title: "Un interlocuteur unique, de l'idée à l'impact", text: "Diagnostic, conception, financement, consortium, déploiement et suivi-évaluation : nous couvrons toute la chaîne. La stratégie validée au départ est celle qui est mise en œuvre." },
-                { Icon: Handshake, title: "Un binôme expert international / expert local", text: "Chaque mission combine une expertise métier et une connaissance fine du contexte. Les coopérations Sud-Sud comptent autant que Nord-Sud." },
-                { Icon: SlidersHorizontal, title: "Des méthodes éprouvées, adaptées", text: "Nous ne plaquons pas de modèle : nos dispositifs sont ajustés à vos réglementations, vos ressources et vos priorités, et co-construits avec vos équipes." },
-                { Icon: ShieldCheck, title: "Un résultat qui vous appartient", text: "Outils documentés, équipes formées, appropriation vérifiée : l'objectif est votre autonomie, sans dépendance aux experts externes." },
-              ].map(({ Icon, title, text }) => (
+                { title: "Un interlocuteur unique, de l'idée à l'impact", text: "Diagnostic, conception, financement, consortium, déploiement et suivi-évaluation : nous couvrons toute la chaîne. La stratégie validée au départ est celle qui est mise en œuvre." },
+                { title: "Un binôme expert international / expert local", text: "Chaque mission combine une expertise métier et une connaissance fine du contexte. Les coopérations Sud-Sud comptent autant que Nord-Sud." },
+                { title: "Des méthodes éprouvées, adaptées", text: "Nous ne plaquons pas de modèle : nos dispositifs sont ajustés à vos réglementations, vos ressources et vos priorités, et co-construits avec vos équipes." },
+                { title: "Un résultat qui vous appartient", text: "Outils documentés, équipes formées, appropriation vérifiée : l'objectif est votre autonomie, sans dépendance aux experts externes." },
+              ].map(({ title, text }) => (
                 <article key={title} className="group p-6 md:p-8 transition-colors duration-300 hover:!bg-[hsl(var(--mn-voile)/0.04)]">
-                  <span className="mn-picto mb-6"><Icon className="h-6 w-6" aria-hidden="true" /></span>
                   <h3 className="mn-titre-carte mb-3 text-foreground">{title}</h3>
                   <p className="text-muted-foreground">{text}</p>
                 </article>

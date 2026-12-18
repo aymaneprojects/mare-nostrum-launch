@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Users, CheckCircle2, ArrowRight, Calendar, MessageSquare, Target, Clock } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import PageHero from "@/components/PageHero";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -139,17 +139,14 @@ const MentoratIndividuel = () => {
 
           <div className="grid gap-4 sm:grid-cols-2">
             {[
-              { Icon: Target, titre: "Clarté stratégique", texte: "Prenez du recul sur votre projet et clarifiez votre vision et vos priorités" },
-              { Icon: MessageSquare, titre: "Retour d'expérience", texte: "Bénéficiez de l'expérience d'entrepreneurs qui sont passés par les mêmes étapes" },
-              { Icon: Users, titre: "Réseau qualifié", texte: "Accédez à notre réseau de partenaires, investisseurs et experts" },
-              { Icon: Calendar, titre: "Flexibilité totale", texte: "Des séances adaptées à votre emploi du temps, en présentiel ou à distance" },
-              { Icon: Clock, titre: "Gain de temps", texte: "Évitez les erreurs classiques et accélérez votre progression" },
-              { Icon: CheckCircle2, titre: "Responsabilisation", texte: "Un cadre régulier qui vous pousse à avancer et à tenir vos engagements" },
-            ].map(({ Icon, titre, texte }) => (
+              { titre: "Clarté stratégique", texte: "Prenez du recul sur votre projet et clarifiez votre vision et vos priorités" },
+              { titre: "Retour d'expérience", texte: "Bénéficiez de l'expérience d'entrepreneurs qui sont passés par les mêmes étapes" },
+              { titre: "Réseau qualifié", texte: "Accédez à notre réseau de partenaires, investisseurs et experts" },
+              { titre: "Flexibilité totale", texte: "Des séances adaptées à votre emploi du temps, en présentiel ou à distance" },
+              { titre: "Gain de temps", texte: "Évitez les erreurs classiques et accélérez votre progression" },
+              { titre: "Responsabilisation", texte: "Un cadre régulier qui vous pousse à avancer et à tenir vos engagements" },
+            ].map(({ titre, texte }) => (
               <div key={titre} className="mn-bento mn-spot group p-6" data-r>
-                <span className="mn-picto mb-5">
-                  <Icon className="h-5 w-5" aria-hidden="true" />
-                </span>
                 <h3 className="font-bold text-lg tracking-tight text-foreground mb-2">{titre}</h3>
                 <p className="text-muted-foreground text-sm">{texte}</p>
               </div>

@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { ChatGPTLogo, ClaudeLogo, PerplexityLogo, GoogleLogo } from "@/components/AiLogos";
 import { useParams, Link } from "react-router-dom";
-import { ArrowLeft, Calendar, Clock, Share2, RefreshCw, Linkedin, Facebook, Twitter, Mail, MessageCircle, Link2 } from "lucide-react";
+import { ArrowLeft, Linkedin, Facebook, Twitter, Mail, MessageCircle, Link2 } from "lucide-react";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -366,7 +366,6 @@ const BlogArticle = () => {
                   });
                 }
               }}>
-                <Share2 className="mr-2 h-4 w-4" />
                 Partager
               </Button>
             </div>
@@ -382,18 +381,15 @@ const BlogArticle = () => {
                   <p>Relu par {reviewedBy}{reviewedByTitle ? `, ${reviewedByTitle}` : ""}</p>
                 )}
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mt-1">
-                  <span className="flex items-center gap-1">
-                    <Calendar className="h-4 w-4" aria-hidden="true" />
+                  <span>
                     <span>Publié le <time dateTime={article.published_at}>{fmtDate(article.published_at)}</time></span>
                   </span>
                   {showUpdated && (
-                    <span className="flex items-center gap-1">
-                      <RefreshCw className="h-4 w-4" aria-hidden="true" />
+                    <span>
                       <span>Mis à jour le <time dateTime={article.updated_at}>{fmtDate(article.updated_at)}</time></span>
                     </span>
                   )}
-                  <span className="flex items-center gap-1">
-                    <Clock className="h-4 w-4" aria-hidden="true" />
+                  <span>
                     <span>{readingTime} min de lecture</span>
                   </span>
                 </div>

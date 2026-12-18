@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { GraduationCap, Users, Lightbulb, CheckCircle2, ArrowRight, Clock, Target, Zap } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Header from "@/components/Header";
 import PageHero from "@/components/PageHero";
 import Footer from "@/components/Footer";
@@ -102,14 +102,11 @@ const TransformationEntrepreneuriale = () => {
           </div>
           <div className="mn-grille-filets">
             {[
-              { Icon: Clock, titre: "Manque de temps", texte: "Les programmes existants sont souvent lourds à mettre en place et difficiles à intégrer dans le calendrier académique" },
-              { Icon: Target, titre: "Ressources limitées", texte: "Les contraintes budgétaires et le manque d'expertise interne freinent le développement de programmes ambitieux" },
-              { Icon: Zap, titre: "Besoin de flexibilité", texte: "Les dispositifs institutionnels ne s'adaptent pas toujours aux spécificités de votre établissement" },
-            ].map(({ Icon, titre, texte }) => (
-              <div key={titre} className="group flex gap-5 p-6 md:p-8 transition-colors hover:bg-foreground/[0.03]" data-r>
-                <span className="mn-picto flex-none mt-1">
-                  <Icon className="h-6 w-6" aria-hidden="true" />
-                </span>
+              { titre: "Manque de temps", texte: "Les programmes existants sont souvent lourds à mettre en place et difficiles à intégrer dans le calendrier académique" },
+              { titre: "Ressources limitées", texte: "Les contraintes budgétaires et le manque d'expertise interne freinent le développement de programmes ambitieux" },
+              { titre: "Besoin de flexibilité", texte: "Les dispositifs institutionnels ne s'adaptent pas toujours aux spécificités de votre établissement" },
+            ].map(({ titre, texte }) => (
+              <div key={titre} className="group p-6 md:p-8 transition-colors hover:bg-foreground/[0.03]" data-r>
                 <div>
                   <h3 className="text-xl font-bold tracking-tight text-foreground mb-2">{titre}</h3>
                   <p className="text-muted-foreground">{texte}</p>
@@ -163,10 +160,10 @@ const TransformationEntrepreneuriale = () => {
 
           <div className="grid gap-4 md:grid-cols-6">
             {[
-              { Icon: Lightbulb, titre: "La Fresque de l'esprit d'entreprendre", texte: "Atelier collaboratif de 3h pour sensibiliser un grand nombre d'étudiants de manière ludique.", points: ["30-50 participants", "Format participatif"], place: "md:col-span-4 md:min-h-[420px]", photo: photoFresque },
-              { Icon: Users, titre: "Ateliers & Hackathons", texte: "Sessions intensives sur 1 à 3 jours pour développer des projets concrets en équipe.", points: ["Projets concrets", "Jury d'experts"], place: "md:col-span-2" },
-              { Icon: GraduationCap, titre: "Programme Premium", texte: "Accompagnement complet sur plusieurs mois pour structurer les projets entrepreneuriaux.", points: ["Suivi personnalisé", "Réseau d'experts"], place: "md:col-span-6 md:min-h-[320px]", photo: photoAtelier },
-            ].map(({ Icon, titre, texte, points, place, photo }) => (
+              { titre: "La Fresque de l'esprit d'entreprendre", texte: "Atelier collaboratif de 3h pour sensibiliser un grand nombre d'étudiants de manière ludique.", points: ["30-50 participants", "Format participatif"], place: "md:col-span-4 md:min-h-[420px]", photo: photoFresque },
+              { titre: "Ateliers & Hackathons", texte: "Sessions intensives sur 1 à 3 jours pour développer des projets concrets en équipe.", points: ["Projets concrets", "Jury d'experts"], place: "md:col-span-2" },
+              { titre: "Programme Premium", texte: "Accompagnement complet sur plusieurs mois pour structurer les projets entrepreneuriaux.", points: ["Suivi personnalisé", "Réseau d'experts"], place: "md:col-span-6 md:min-h-[320px]", photo: photoAtelier },
+            ].map(({ titre, texte, points, place, photo }) => (
               <article key={titre} className={`mn-bento mn-spot group relative flex flex-col overflow-hidden p-6 md:p-8 ${photo ? "mn-zone-sombre" : ""} ${place}`} data-r>
                 {photo && (
                   <>
@@ -174,16 +171,12 @@ const TransformationEntrepreneuriale = () => {
                     <div aria-hidden="true" className="absolute inset-0" style={{ background: "linear-gradient(180deg, hsl(var(--mn-ink) / 0.1) 0.0%, hsl(var(--mn-ink) / 0.163) 16.7%, hsl(var(--mn-ink) / 0.32) 33.3%, hsl(var(--mn-ink) / 0.525) 50.0%, hsl(var(--mn-ink) / 0.73) 66.7%, hsl(var(--mn-ink) / 0.887) 83.3%, hsl(var(--mn-ink) / 0.95) 100.0%)" }} />
                   </>
                 )}
-                <span className="mn-picto relative">
-                  <Icon className="h-6 w-6" aria-hidden="true" />
-                </span>
                 <div className="relative mt-auto pt-12">
                   <h3 className={`font-bold tracking-tight text-foreground mb-3 ${photo ? "text-2xl md:text-3xl" : "text-xl"}`}>{titre}</h3>
                   <p className="text-muted-foreground mb-5 max-w-xl">{texte}</p>
                   <ul className="flex flex-wrap gap-2">
                     {points.map((p) => (
-                      <li key={p} className="inline-flex items-center gap-2 rounded-full border border-border bg-foreground/[0.05] px-3 py-1.5 text-sm text-foreground/85">
-                        <CheckCircle2 className="h-4 w-4 flex-shrink-0 text-turquoise" aria-hidden="true" />
+                      <li key={p} className="inline-flex items-center rounded-full border border-border bg-foreground/[0.05] px-3 py-1.5 text-sm text-foreground/85">
                         {p}
                       </li>
                     ))}

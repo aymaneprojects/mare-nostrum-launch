@@ -1,5 +1,4 @@
 import { Link } from "react-router-dom";
-import { Download } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import EnhancedSEOHead from "@/components/EnhancedSEOHead";
@@ -13,7 +12,7 @@ import ylookProgramme from "@/assets/ylook-programme.jpg";
 const MastermindNeoEntrepreneurs = () => {
   const brochureButton = (
     <Button asChild size="lg" variant="secondary">
-      <Link to="/contact">Demander de recevoir la fiche formation détaillée<Download className="ml-2 h-5 w-5" /></Link>
+      <Link to="/contact">Demander de recevoir la fiche formation détaillée</Link>
     </Button>
   );
 

@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Mail, Linkedin, MapPin } from "lucide-react";
+import { Linkedin } from "lucide-react";
 import logo from "@/assets/logo.png";
 import logoSurSombre from "@/assets/logo-sur-sombre.png";
 import qualiopiOfficialLogo from "@/assets/qualiopi-logo-officiel.jpg";
@@ -92,12 +92,10 @@ const Footer = () => {
           <div>
             <h3 className="mn-eyebrow-turquoise text-turquoise mb-5">Contact</h3>
             <ul className="space-y-1 text-[15px]">
-              <li className="flex items-center space-x-2.5">
-                <MapPin className="h-4 w-4 text-accent shrink-0" />
+              <li className="flex min-h-11 items-center">
                 <span className="text-primary-foreground/75">Dans tout l'espace francophone</span>
               </li>
-              <li className="flex items-center space-x-2.5">
-                <Mail className="h-4 w-4 text-accent shrink-0" />
+              <li className="flex items-center">
                 <a
                   href="mailto:contact@marenostrum.tech"
                   className="mn-link-u [--mn-u-bottom:0.4rem] inline-flex min-h-11 items-center text-primary-foreground/75 hover:text-accent transition-colors"

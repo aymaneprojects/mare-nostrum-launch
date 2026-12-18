@@ -25,7 +25,7 @@ export default class ErrorBoundary extends Component<Props, { erreur: boolean }>
       <div className="flex min-h-dvh items-center justify-center bg-background px-4">
         <a
           href="/"
-          className="mn-btn inline-flex h-11 items-center justify-center rounded-[10px] bg-primary px-6 text-[15px] font-semibold text-primary-foreground shadow-soft hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+          className="mn-btn inline-flex h-11 items-center justify-center rounded-full bg-primary px-6 text-[15px] font-semibold text-primary-foreground shadow-soft hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
         >
           Accueil
         </a>

@@ -391,24 +391,48 @@ All colors MUST be HSL.
     .mn-page { animation: none; }
   }
 
+  /* Boutons, façon Stripe / Linear / Vercel.
+     - Plein : reflet clair en haut, ombre interne en bas, comme une touche ;
+       au survol il s'éclaircit (pas de saut, pas de halo) ; à l'appui il
+       s'enfonce : reflet éteint, ombre interne en haut, 97 %.
+     - Flèche Stripe : ArrowRight au repos = chevron seul ; au survol le trait
+       se dessine et le chevron avance de 3 px. */
   .mn-btn {
-    transition: background-color 0.15s var(--ease-mn), color 0.15s var(--ease-mn),
+    transition: background-color 0.15s var(--ease-mn), color 0.15s var(--ease-mn), filter 0.15s var(--ease-mn),
       border-color 0.15s var(--ease-mn), box-shadow 0.15s var(--ease-mn), transform 0.15s var(--ease-mn);
   }
+  .mn-btn-plein {
+    box-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.32), inset 0 -1px 0 hsl(var(--mn-ink) / 0.22);
+  }
+  .mn-btn .lucide-arrow-right, a .lucide-arrow-right { overflow: visible; }
+  .mn-btn .lucide-arrow-right path, a .lucide-arrow-right path {
+    transition: transform 0.2s var(--ease-mn), opacity 0.2s var(--ease-mn);
+  }
+  .mn-btn .lucide-arrow-right path:first-child, a .lucide-arrow-right path:first-child {
+    opacity: 0; transform: scaleX(0); transform-origin: 5px 12px; transform-box: view-box;
+  }
+  .mn-btn .lucide-arrow-right path:last-child, a .lucide-arrow-right path:last-child { transform: translateX(-3px); }
   @media (hover: hover) and (pointer: fine) {
-    .mn-btn-lift:not(:disabled):hover { transform: translateY(-1px); box-shadow: var(--shadow-btn-hover); }
-    /* Flèche d'un bouton : elle glisse de 2 px, le bouton ne bouge pas de plus. */
-    .mn-btn svg { transition: transform 0.2s var(--ease-mn); }
-    .mn-btn:not(:disabled):hover svg:last-child:not(:first-child) { transform: translateX(2px); }
+    .mn-btn-plein:not(:disabled):hover { filter: brightness(1.04) saturate(0.92); }
+    :is(.mn-btn, a):hover .lucide-arrow-right path:first-child,
+    :is(.mn-btn, a):focus-visible .lucide-arrow-right path:first-child { opacity: 1; transform: scaleX(1); }
+    :is(.mn-btn, a):hover .lucide-arrow-right path:last-child,
+    :is(.mn-btn, a):focus-visible .lucide-arrow-right path:last-child { transform: translateX(0); }
+  }
+  @media (hover: none) {
+    .mn-btn .lucide-arrow-right path:first-child, a .lucide-arrow-right path:first-child { opacity: 1; transform: none; }
+    .mn-btn .lucide-arrow-right path:last-child, a .lucide-arrow-right path:last-child { transform: none; }
   }
 
-  /* Retour IMMÉDIAT à l'appui, au doigt comme à la souris. Sans lui, un bouton
-     ne réagit qu'au relâchement et paraît mort : le retour doit vivre sur le
-     contact, pas sur la fin du geste (principe « response » de apple-design).
-     Prioritaire sur le survol, et très court : 100 ms. */
+  /* Retour IMMÉDIAT à l'appui, au doigt comme à la souris : le retour vit sur
+     le contact, pas sur la fin du geste (principe « response » de apple-design). */
   .mn-btn:not(:disabled):active {
     transform: scale(0.97);
-    transition-duration: 0.1s;
+    transition-duration: 0.08s;
+  }
+  .mn-btn-plein:not(:disabled):active {
+    filter: brightness(0.94);
+    box-shadow: inset 0 2px 4px hsl(var(--mn-ink) / 0.28);
   }
   .card-interactive:active { transform: scale(0.99); transition-duration: 0.1s; }
 
@@ -436,7 +460,7 @@ All colors MUST be HSL.
     background: hsl(var(--mn-voile) / 0.35); transform: scale(0); opacity: 1;
     animation: mn-onde-bouton 0.55s var(--ease-mn) forwards;
   }
-  .mn-btn-lift .mn-onde-bouton { background: hsl(0 0% 100% / 0.45); }
+  .mn-btn-plein .mn-onde-bouton { background: hsl(0 0% 100% / 0.4); }
   @keyframes mn-onde-bouton { to { transform: scale(1); opacity: 0; } }
   .mn-onde-ecran {
     position: fixed; z-index: 9999; width: 44px; height: 44px; margin: -22px 0 0 -22px;
@@ -915,7 +939,8 @@ All colors MUST be HSL.
 
   @media (prefers-reduced-motion: reduce) {
     .mn-hero-halo, .mn-marquee-track { animation: none !important; }
-    .mn-btn-lift:hover { transform: none; }
+    .mn-btn:active { transform: none; }
+    .mn-btn .lucide-arrow-right path { transition: none; }
     .mn-btn:hover svg { transform: none !important; }
     .mn-link-u::after { transition: none; }
   }
@@ -1101,9 +1126,6 @@ code, kbd, samp, pre, .font-mono { font-variant-numeric: slashed-zero; }
    Seul un libellé plus long que l'écran passe sur deux lignes équilibrées. */
 .mn-btn { flex-shrink: 0; max-width: 100%; white-space: nowrap; }
 .mn-btn.mn-btn-2l { white-space: normal; text-wrap: balance; }
-@media (hover: hover) and (pointer: fine) {
-  .mn-btn-lift.bg-destructive:not(:disabled):hover { box-shadow: 0 10px 22px -10px hsl(var(--destructive) / 0.55); }
-}
 
 /* Photo de fond des en-têtes de page : pleine largeur, faible opacité, fondue vers le bas. */
 .mn-fond-photo--heros { -webkit-mask-image: linear-gradient(180deg, rgb(0 0 0 / 1.0) 45.0%, rgb(0 0 0 / 0.926) 54.2%, rgb(0 0 0 / 0.741) 63.3%, rgb(0 0 0 / 0.5) 72.5%, rgb(0 0 0 / 0.259) 81.7%, rgb(0 0 0 / 0.074) 90.8%, rgb(0 0 0 / 0.0) 100.0%); mask-image: linear-gradient(180deg, rgb(0 0 0 / 1.0) 45.0%, rgb(0 0 0 / 0.926) 54.2%, rgb(0 0 0 / 0.741) 63.3%, rgb(0 0 0 / 0.5) 72.5%, rgb(0 0 0 / 0.259) 81.7%, rgb(0 0 0 / 0.074) 90.8%, rgb(0 0 0 / 0.0) 100.0%); }

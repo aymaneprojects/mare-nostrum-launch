@@ -1,5 +1,4 @@
 import { Link } from "react-router-dom";
-import { Download } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import EnhancedSEOHead from "@/components/EnhancedSEOHead";
@@ -11,7 +10,7 @@ import FicheFormation, { ContactFiche } from "@/components/FicheFormation";
 import ylookProgramme from "@/assets/ylook-programme.jpg";
 
 const MastermindDigital = () => {
-  const brochureButton = <Button asChild size="lg" variant="secondary"><Link to="/contact">Demander de recevoir la fiche formation détaillée<Download className="ml-2 h-5 w-5" /></Link></Button>;
+  const brochureButton = <Button asChild size="lg" variant="secondary"><Link to="/contact">Demander de recevoir la fiche formation détaillée</Link></Button>;
 
   return (
     <div className="min-h-dvh flex flex-col bg-background">
