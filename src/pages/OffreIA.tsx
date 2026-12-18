@@ -136,7 +136,7 @@ const OffreIA = () => {
           <div className="grid gap-4 md:grid-cols-6">
             {services.map((service, index) => (
               <article key={index} className={`mn-spot group relative flex flex-col p-6 md:p-8 ${index === 0 ? "mn-panneau mn-bord-vivant md:col-span-4 md:row-span-2" : "mn-bento md:col-span-2"}`} data-r>
-                <span className="mb-8 flex h-12 w-12 items-center justify-center rounded-xl bg-turquoise/10 text-turquoise ring-1 ring-turquoise/25 transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none">
+                <span className="mn-picto mb-8">
                   <service.icon className="h-6 w-6" aria-hidden="true" />
                 </span>
                 <h3 className={`mb-3 text-foreground ${index === 0 ? "mn-titre-carte md:!text-3xl" : "mn-titre-carte"}`}>{service.title}</h3>
@@ -169,7 +169,7 @@ const OffreIA = () => {
               Une méthodologie éprouvée qui combine expertise technique et vision entrepreneuriale pour maximiser l'impact de l'IA sur votre activité.
             </p>
             <div className="mn-panneau mn-bord-vivant p-6 md:p-8" data-r>
-              <span className="mb-6 flex h-12 w-12 items-center justify-center rounded-xl bg-turquoise/10 text-turquoise ring-1 ring-turquoise/25"><Brain className="h-6 w-6" aria-hidden="true" /></span>
+              <span className="mn-picto mb-6"><Brain className="h-6 w-6" aria-hidden="true" /></span>
               <h3 className="mn-titre-carte text-foreground mb-4">Dimension entrepreneuriale intégrée</h3>
               <p className="text-muted-foreground mb-6">
                 Notre expertise unique combine la maîtrise des technologies IA avec une compréhension profonde des enjeux entrepreneuriaux. 
@@ -178,7 +178,7 @@ const OffreIA = () => {
               <ul className="space-y-3">
                 {["ROI mesurable sur chaque projet", "Solutions adaptées à votre stade de développement", "Accompagnement stratégique et opérationnel"].map((t) => (
                   <li key={t} className="flex items-start gap-3 text-foreground/85">
-                    <span className="mt-1 flex h-5 w-5 flex-none items-center justify-center rounded-md bg-turquoise/15 text-turquoise"><Check className="h-3.5 w-3.5" aria-hidden="true" /></span>
+                    <span className="mn-picto mt-1 flex-none"><Check className="h-3.5 w-3.5" aria-hidden="true" /></span>
                     {t}
                   </li>
                 ))}

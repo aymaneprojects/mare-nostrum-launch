@@ -14,7 +14,7 @@ export const Bloc = ({ title, icon: Icon, children, className = "", vivant = fal
 }) => (
   <article className={`${vivant ? "mn-panneau mn-bord-vivant" : "mn-bento"} mn-spot group p-6 md:p-8 ${className}`} data-r>
     <div className="mb-5 flex items-center gap-3">
-      <span className="flex h-11 w-11 flex-none items-center justify-center rounded-xl bg-turquoise/10 text-turquoise ring-1 ring-turquoise/25 transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none">
+      <span className="mn-picto flex-none mt-1">
         <Icon className="h-5 w-5" aria-hidden="true" />
       </span>
       <h2 className="mn-titre-carte text-foreground">{title}</h2>
@@ -35,7 +35,7 @@ export const Fait = ({ title, icon: Icon, children }: { title: string; icon: Ele
 /** Puce d'une liste d'objectifs : coche turquoise. */
 export const Coche = ({ children }: { children: ReactNode }) => (
   <li className="flex items-start gap-3 text-foreground/85">
-    <span className="mt-1 flex h-5 w-5 flex-none items-center justify-center rounded-md bg-turquoise/15 text-turquoise"><Check className="h-3.5 w-3.5" aria-hidden="true" /></span>
+    <span className="mn-picto mt-1 flex-none"><Check className="h-3.5 w-3.5" aria-hidden="true" /></span>
     <span>{children}</span>
   </li>
 );

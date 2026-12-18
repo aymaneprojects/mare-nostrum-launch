@@ -263,7 +263,7 @@ const Education = () => {
               { Icon: Trophy, titre: "Je forme mes équipes ou des publics divers", texte: "Entreprises, collectivités, universités, écoles, associations : Vous voulez développer les compétences entrepreneuriales ou managériales de vos collaborateurs, vos publics ou vos adhérents. Nous concevons et animons des dispositifs sur mesure." },
             ].map(({ Icon, titre, texte }) => (
               <div key={titre} className="group flex gap-5 py-8 md:gap-8 md:py-10" data-r>
-                <span className="flex h-14 w-14 flex-none items-center justify-center rounded-xl bg-turquoise/10 text-turquoise ring-1 ring-turquoise/25 transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none">
+                <span className="mn-picto flex-none mt-1">
                   <Icon className="h-6 w-6" aria-hidden="true" />
                 </span>
                 <div>
@@ -289,7 +289,7 @@ const Education = () => {
               />
             </figure>
             <div className="mn-bord-vivant flex flex-col justify-center rounded-[20px] p-8 md:p-10 lg:col-span-2" data-r>
-              <span className="mb-6 flex h-12 w-12 items-center justify-center rounded-xl bg-turquoise/10 text-turquoise ring-1 ring-turquoise/25">
+              <span className="mn-picto mb-6">
                 <Users className="h-6 w-6" aria-hidden="true" />
               </span>
               <h3 className="mn-titre-carte text-foreground mb-4">L'équipe pédagogique</h3>
@@ -340,7 +340,7 @@ const Education = () => {
                 data-r
               >
                 <div className="mb-8 flex items-start justify-between gap-4">
-                  <span className="flex h-12 w-12 flex-none items-center justify-center rounded-xl bg-turquoise/10 text-turquoise ring-1 ring-turquoise/25 transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none">
+                  <span className="mn-picto flex-none mt-1">
                     <Icon className="h-6 w-6" aria-hidden="true" />
                   </span>
                   <span className="rounded-md border border-border bg-[hsl(var(--mn-voile)/0.05)] px-2.5 py-1 text-xs font-bold tracking-wide text-foreground/80">

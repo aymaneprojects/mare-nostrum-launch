@@ -147,7 +147,7 @@ const MentoratIndividuel = () => {
               { Icon: CheckCircle2, titre: "Responsabilisation", texte: "Un cadre régulier qui vous pousse à avancer et à tenir vos engagements" },
             ].map(({ Icon, titre, texte }) => (
               <div key={titre} className="mn-bento mn-spot group p-6" data-r>
-                <span className="mb-5 flex h-11 w-11 items-center justify-center rounded-xl bg-turquoise/10 text-turquoise ring-1 ring-turquoise/25 transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none">
+                <span className="mn-picto mb-5">
                   <Icon className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <h3 className="font-bold text-lg tracking-tight text-foreground mb-2">{titre}</h3>

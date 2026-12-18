@@ -194,7 +194,7 @@ const Index = () => {
                       <div aria-hidden="true" className="absolute inset-0" style={{ background: "linear-gradient(180deg, hsl(var(--mn-ink) / 0.05) 0.0%, hsl(var(--mn-ink) / 0.117) 16.7%, hsl(var(--mn-ink) / 0.283) 33.3%, hsl(var(--mn-ink) / 0.5) 50.0%, hsl(var(--mn-ink) / 0.717) 66.7%, hsl(var(--mn-ink) / 0.883) 83.3%, hsl(var(--mn-ink) / 0.95) 100.0%)" }} />
                     </>
                   )}
-                  <span className="relative flex h-12 w-12 items-center justify-center rounded-xl bg-turquoise/10 text-turquoise ring-1 ring-turquoise/25 transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none">
+                  <span className="mn-picto relative">
                     <Icon className="h-6 w-6" aria-hidden="true" />
                   </span>
                   <span className="relative mt-auto flex items-end justify-between gap-6 pt-12">

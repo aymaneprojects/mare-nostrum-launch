@@ -359,7 +359,7 @@ const LivreEntrepreneuriat = () => {
                 { Icon: Users, t: "Résultats Mesurables", d: "L'impact de la pédagogie entrepreneuriale sur vos étudiants et votre établissement" },
               ].map(({ Icon, t, d }) => (
                 <div key={t} className="group flex gap-5 py-8 md:gap-8 md:py-10" data-r>
-                  <span className="flex h-14 w-14 flex-none items-center justify-center rounded-xl bg-turquoise/10 text-turquoise ring-1 ring-turquoise/25 transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none">
+                  <span className="mn-picto flex-none mt-1">
                     <Icon className="h-6 w-6" aria-hidden="true" />
                   </span>
                   <div>
