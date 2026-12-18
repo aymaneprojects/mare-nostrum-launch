@@ -237,7 +237,7 @@ const NiteoToulouse = () => {
               { icon: <Trophy className="h-6 w-6" aria-hidden="true" />, title: "Image d'insertion", desc: "Renforcer votre positionnement en matière d'insertion professionnelle et d'employabilité" },
             ].map((item, i) => (
               <div key={i} className="group p-8 md:p-10">
-                <span className="mb-8 flex h-12 w-12 items-center justify-center rounded-xl bg-turquoise/10 text-turquoise ring-1 ring-turquoise/25 transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none">
+                <span className="mn-picto mb-8">
                   {item.icon}
                 </span>
                 <h3 className="mn-titre-carte text-foreground mb-3">{item.title}</h3>
@@ -268,7 +268,7 @@ const NiteoToulouse = () => {
               { icon: <Award className="h-6 w-6" aria-hidden="true" />, title: "Valoriser l'enseignement", desc: "Renforcez l'image de l'enseignement supérieur toulousain à travers l'entrepreneuriat" },
             ].map((item, i) => (
               <div key={i} className="mn-bento mn-spot group flex items-start gap-6 p-7 md:p-8" data-r>
-                <span className="flex h-12 w-12 flex-none items-center justify-center rounded-xl bg-turquoise/10 text-turquoise ring-1 ring-turquoise/25 transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none">
+                <span className="mn-picto flex-none mt-1">
                   {item.icon}
                 </span>
                 <div>
@@ -301,7 +301,7 @@ const NiteoToulouse = () => {
             ].map((item, i) => (
               <div key={i} className="mn-bento mn-spot group flex flex-col p-7 md:p-8" data-r>
                 <div className="mb-10 flex items-center justify-between">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-turquoise/10 text-turquoise ring-1 ring-turquoise/25 transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none">{item.icon}</span>
+                  <span className="mn-picto">{item.icon}</span>
                 </div>
                 <div className="mn-chiffre mb-6" data-compte>{item.hours}</div>
                 <h3 className="mn-titre-carte text-foreground mb-2">{item.title}</h3>
@@ -325,7 +325,7 @@ const NiteoToulouse = () => {
               { Icon: Briefcase, titre: "Structure optimisée", pts: ["Programme clé en main", "Mutualisation inter-écoles", "Plateforme numérique dédiée"] },
             ].map(({ Icon, titre, pts }) => (
               <div key={titre} className="group p-8 md:p-10">
-                <span className="mb-6 flex h-12 w-12 items-center justify-center rounded-xl bg-turquoise/10 text-turquoise ring-1 ring-turquoise/25 transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none"><Icon className="h-6 w-6" aria-hidden="true" /></span>
+                <span className="mn-picto mb-6"><Icon className="h-6 w-6" aria-hidden="true" /></span>
                 <h3 className="mn-titre-carte text-foreground mb-5">{titre}</h3>
                 <ul className="space-y-3 text-muted-foreground text-sm md:text-base">
                   {pts.map((p) => (

@@ -96,7 +96,7 @@ const BienvenuClub = () => {
                 {steps.map(({ icon: Icon, title, desc }, i) => (
                   <li key={i} className="mn-spot group flex flex-col gap-5 p-6 md:p-8" data-r>
                     <div className="flex items-center justify-between">
-                      <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-turquoise/10 text-turquoise ring-1 ring-turquoise/25 transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none">
+                      <span className="mn-picto">
                         <Icon className="h-6 w-6" aria-hidden="true" />
                       </span>
                       <span className="text-sm font-bold text-foreground/65" aria-hidden="true">0{i + 1}</span>
@@ -138,7 +138,7 @@ const BienvenuClub = () => {
                   className="mn-bento mn-spot group flex items-center gap-4 p-6 md:p-8"
                   data-r
                 >
-                  <span className="flex h-12 w-12 flex-none items-center justify-center rounded-xl bg-turquoise/10 text-turquoise ring-1 ring-turquoise/25">
+                  <span className="mn-picto flex-none mt-1">
                     <Download className="h-6 w-6" aria-hidden="true" />
                   </span>
                   <span className="flex-1 text-left">

@@ -281,7 +281,7 @@ const About = () => {
           </div>
           <div className="grid gap-4 md:gap-5 md:grid-cols-3">
             <div className="mn-bento mn-spot group p-8 flex flex-col gap-6 mn-bord-vivant" data-r>
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-turquoise/15 text-turquoise transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6">
+              <div className="mn-picto">
                 <Target className="h-6 w-6" aria-hidden="true" />
               </div>
               <div>
@@ -292,7 +292,7 @@ const About = () => {
               </div>
             </div>
             <div className="mn-bento mn-spot group p-8 flex flex-col gap-6" data-r>
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-turquoise/15 text-turquoise transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6">
+              <div className="mn-picto">
                 <Users className="h-6 w-6" aria-hidden="true" />
               </div>
               <div>
@@ -303,7 +303,7 @@ const About = () => {
               </div>
             </div>
             <div className="mn-bento mn-spot group p-8 flex flex-col gap-6" data-r>
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-turquoise/15 text-turquoise transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6">
+              <div className="mn-picto">
                 <Heart className="h-6 w-6" aria-hidden="true" />
               </div>
               <div>
@@ -420,7 +420,7 @@ const About = () => {
           <div className="mn-panneau mn-bord-vivant p-8 md:p-14 lg:p-16" data-r>
             <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
               <div className="lg:col-span-6">
-                <div className="mb-8 flex h-14 w-14 items-center justify-center rounded-xl bg-turquoise/15 text-turquoise">
+                <div className="mn-picto mb-8">
                   <Globe className="h-7 w-7" aria-hidden="true" />
                 </div>
                 <h2 className="mn-titre-section mb-6">

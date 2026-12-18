@@ -279,6 +279,11 @@ All colors MUST be HSL.
     border-radius: 14px;
     transition: border-color 0.2s var(--ease-mn), transform 0.2s var(--ease-mn), box-shadow 0.2s var(--ease-mn);
   }
+  /* Pictogramme nu, sans tuile teintée (façon Stripe, Linear, Apple) :
+     trait fin, couleur de marque, aucun mouvement au survol. */
+  .mn-picto { display: inline-flex; color: hsl(var(--mn-turquoise-texte)); line-height: 0; }
+  .mn-picto.text-ocre { color: hsl(var(--mn-ocre)); }
+  .mn-picto svg { stroke-width: 1.5; }
   .mn-card-accent { border-color: hsl(var(--mn-turquoise)); }
   /* Filet d'accent : turquoise en tête de carte (grilles de domaines, de publics) ou à
      gauche (encadré d'information). Après .mn-card, sinon sa bordure l'écrase. */

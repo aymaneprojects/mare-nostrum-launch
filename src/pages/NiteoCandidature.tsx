@@ -404,7 +404,7 @@ const NiteoCandidature = () => {
           <div className="grid gap-4 sm:grid-cols-2 lg:col-span-8 lg:grid-cols-3">
             {profiles.map((p, i) => (
               <div key={i} className="mn-bento mn-spot group p-6" data-r>
-                <span className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-turquoise/10 text-turquoise ring-1 ring-turquoise/25 transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none">
+                <span className="mn-picto mb-5">
                   {p.icon}
                 </span>
                 <h3 className="font-bold text-foreground mb-2">{p.label}</h3>
@@ -429,7 +429,7 @@ const NiteoCandidature = () => {
           <div className="mn-grille-filets md:grid-cols-2 lg:grid-cols-4" data-r>
             {parcours.map((item, i) => (
               <div key={i} className="group p-8 md:p-10">
-                <span className="mb-8 flex h-10 w-10 items-center justify-center rounded-lg bg-turquoise/10 text-turquoise ring-1 ring-turquoise/25 transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none [&_svg]:h-5 [&_svg]:w-5 [&_svg]:text-turquoise">
+                <span className="mn-picto mb-8">
                   {item.icon}
                 </span>
                 <div className="mn-chiffre mb-5" data-compte>{item.hours}</div>
@@ -455,7 +455,7 @@ const NiteoCandidature = () => {
               { icon: <Mic className="h-6 w-6" aria-hidden="true" />, title: "Pitcher devant des décideurs", desc: "Le Demo Day : ta chance de présenter ton projet devant 30 entrepreneurs, investisseurs et institutionnels toulousains." },
             ].map((item, i) => (
               <div key={i} className="mn-bento mn-spot group flex gap-5 p-7 md:p-8" data-r>
-                <span className="flex h-12 w-12 flex-none items-center justify-center rounded-xl bg-turquoise/10 text-turquoise ring-1 ring-turquoise/25 transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none">
+                <span className="mn-picto flex-none mt-1">
                   {item.icon}
                 </span>
                 <div>

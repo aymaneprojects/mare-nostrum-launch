@@ -226,7 +226,7 @@ const Contact = () => {
                 
 
                 <div className="mn-bento mn-spot flex items-start gap-4 p-5 md:p-6" data-r>
-                  <div className="bg-turquoise/15 text-turquoise w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0">
+                  <div className="mn-picto flex-shrink-0">
                     <Calendar className="h-5 w-5 md:h-6 md:w-6 text-turquoise" />
                   </div>
                   <div className="flex-1">

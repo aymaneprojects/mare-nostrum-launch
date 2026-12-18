@@ -55,7 +55,7 @@ const PainPoints = () => (
       <div className="mn-grille-filets md:grid-cols-2">
         {FREINS.map(({ Icon, ton, titre, texte }) => (
           <div key={titre} className="mn-spot group p-7 md:p-10" data-r>
-            <span className={`mb-8 flex h-11 w-11 items-center justify-center rounded-xl ${ton === "ocre" ? "bg-ocre/15 text-ocre ring-ocre/30" : "bg-turquoise/10 text-turquoise ring-turquoise/25"} ring-1 transition-transform duration-300 group-hover:-rotate-6 motion-reduce:transition-none`}>
+            <span className={`mn-picto mb-8 ${ton === "ocre" ? "text-ocre" : ""}`}>
               <Icon className="h-5 w-5" aria-hidden="true" />
             </span>
             <h3 className="mn-titre-carte mb-3 text-foreground">{titre}</h3>

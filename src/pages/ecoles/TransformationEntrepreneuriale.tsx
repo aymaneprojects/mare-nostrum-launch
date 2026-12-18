@@ -107,7 +107,7 @@ const TransformationEntrepreneuriale = () => {
               { Icon: Zap, titre: "Besoin de flexibilité", texte: "Les dispositifs institutionnels ne s'adaptent pas toujours aux spécificités de votre établissement" },
             ].map(({ Icon, titre, texte }) => (
               <div key={titre} className="group flex gap-5 p-6 md:p-8 transition-colors hover:bg-foreground/[0.03]" data-r>
-                <span className="flex h-12 w-12 flex-none items-center justify-center rounded-xl bg-turquoise/10 text-turquoise ring-1 ring-turquoise/25 transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none">
+                <span className="mn-picto flex-none mt-1">
                   <Icon className="h-6 w-6" aria-hidden="true" />
                 </span>
                 <div>
@@ -174,7 +174,7 @@ const TransformationEntrepreneuriale = () => {
                     <div aria-hidden="true" className="absolute inset-0" style={{ background: "linear-gradient(180deg, hsl(var(--mn-ink) / 0.1) 0.0%, hsl(var(--mn-ink) / 0.163) 16.7%, hsl(var(--mn-ink) / 0.32) 33.3%, hsl(var(--mn-ink) / 0.525) 50.0%, hsl(var(--mn-ink) / 0.73) 66.7%, hsl(var(--mn-ink) / 0.887) 83.3%, hsl(var(--mn-ink) / 0.95) 100.0%)" }} />
                   </>
                 )}
-                <span className="relative flex h-12 w-12 items-center justify-center rounded-xl bg-turquoise/10 text-turquoise ring-1 ring-turquoise/25 transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none">
+                <span className="mn-picto relative">
                   <Icon className="h-6 w-6" aria-hidden="true" />
                 </span>
                 <div className="relative mt-auto pt-12">

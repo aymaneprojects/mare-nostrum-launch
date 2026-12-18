@@ -115,7 +115,7 @@ const AccompagnementFrancophonie = () => {
               { Icon: Target, titre: "Impact mesurable", texte: "Des méthodologies éprouvées pour mesurer et maximiser l'impact de votre projet" },
             ].map(({ Icon, titre, texte }) => (
               <div key={titre} className="group p-6 md:p-8 transition-colors hover:bg-foreground/[0.03]" data-r>
-                <span className="mb-6 flex h-12 w-12 items-center justify-center rounded-xl bg-turquoise/10 text-turquoise ring-1 ring-turquoise/25 transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none">
+                <span className="mn-picto mb-6">
                   <Icon className="h-6 w-6" aria-hidden="true" />
                 </span>
                 <h3 className="text-xl font-bold tracking-tight text-foreground mb-3">{titre}</h3>
@@ -148,7 +148,7 @@ const AccompagnementFrancophonie = () => {
                     Populaire
                   </div>
                 )}
-                <span className="mb-6 flex h-12 w-12 items-center justify-center rounded-xl bg-turquoise/10 text-turquoise ring-1 ring-turquoise/25 transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none">
+                <span className="mn-picto mb-6">
                   <Icon className="h-6 w-6" aria-hidden="true" />
                 </span>
                 <h3 className="mn-titre-section !text-[clamp(28px,22px+1.2vw,38px)] text-foreground mb-2">{nom}</h3>
