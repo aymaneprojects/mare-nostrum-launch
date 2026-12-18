@@ -136,9 +136,9 @@ const OffreIA = () => {
                     <img src={photoPour(formationWorkshop).src} srcSet={photoPour(formationWorkshop).srcSet || undefined} sizes="(min-width: 1024px) 50vw, 100vw" alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" />
                   </div>
                 )}
-                <ul className="mt-auto flex flex-wrap gap-2">
+                <ul className="mt-auto flex flex-wrap gap-x-2 gap-y-1 text-sm text-foreground/80">
                   {service.features.map((feature, idx) => (
-                    <li key={idx} className="inline-flex items-center rounded-lg border border-border bg-[hsl(var(--mn-voile)/0.04)] px-3 py-1.5 text-sm text-foreground/85 transition-colors group-hover:border-turquoise/40">
+                    <li key={idx} className="after:ml-2 after:text-foreground/40 after:content-['·'] last:after:content-none">
                       <span>{feature}</span>
                     </li>
                   ))}

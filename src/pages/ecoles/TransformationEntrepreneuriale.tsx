@@ -174,9 +174,9 @@ const TransformationEntrepreneuriale = () => {
                 <div className="relative mt-auto pt-12">
                   <h3 className={`font-bold tracking-tight text-foreground mb-3 ${photo ? "text-2xl md:text-3xl" : "text-xl"}`}>{titre}</h3>
                   <p className="text-muted-foreground mb-5 max-w-xl">{texte}</p>
-                  <ul className="flex flex-wrap gap-2">
+                  <ul className="flex flex-wrap gap-x-2 gap-y-1 text-sm text-foreground/80">
                     {points.map((p) => (
-                      <li key={p} className="inline-flex items-center rounded-full border border-border bg-foreground/[0.05] px-3 py-1.5 text-sm text-foreground/85">
+                      <li key={p} className="after:ml-2 after:text-foreground/40 after:content-['·'] last:after:content-none">
                         {p}
                       </li>
                     ))}

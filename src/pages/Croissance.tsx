@@ -431,7 +431,7 @@ const Croissance = () => {
                 className={`min-h-11 px-5 py-2 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center gap-2 ${selectedBilling === "annual" ? "bg-foreground text-background shadow-sm" : "text-foreground/70 hover:text-foreground"}`}
               >
                 Annuel
-                <span className={`text-[13px] font-bold px-2 py-0.5 rounded-md ${selectedBilling === "annual" ? "bg-turquoise text-nuit" : "bg-turquoise/15 text-turquoise"}`}>
+                <span className={`text-[13px] font-bold ${selectedBilling === "annual" ? "text-[hsl(var(--mn-turquoise))]" : "text-[hsl(var(--mn-turquoise-texte))]"}`}>
                   {selectedLocation === "france" ? "-20%" : "2 mois offerts"}
                 </span>
               </button>
@@ -487,7 +487,7 @@ const Croissance = () => {
               </div>
               {getPriceDetail("communaute") && (
                 <div className="mb-2">
-                  <span className="inline-block bg-turquoise/15 text-turquoise text-sm font-bold px-2 py-0.5 rounded-md mr-2">{getPriceDetail("communaute")!.badge}</span>
+                  <span className="mr-2 text-sm font-bold text-[hsl(var(--mn-turquoise-texte))]">{getPriceDetail("communaute")!.badge}</span>
                   <span className="text-sm text-foreground/70">{getPriceDetail("communaute")!.equiv}</span>
                   {getPriceDetail("communaute")!.saving && <p className="text-sm text-turquoise font-medium mt-0.5">{getPriceDetail("communaute")!.saving}</p>}
                 </div>
@@ -520,7 +520,7 @@ const Croissance = () => {
                 <div aria-hidden="true" className="pointer-events-none absolute -top-24 left-1/2 h-48 w-[120%] -translate-x-1/2" style={{ background: "radial-gradient(ellipse at 50% 0%, hsl(var(--mn-turquoise) / 0.22) 0%, transparent 70%)" }} />
                 <div className="relative mb-4 flex items-center justify-between gap-3">
                   <h3 className="text-xl font-bold text-foreground">Individualisé</h3>
-                  <span className="bg-turquoise text-nuit px-3 py-1 rounded-full text-[13px] font-bold uppercase tracking-wide">
+                  <span className="text-sm font-medium text-[hsl(var(--mn-turquoise-texte))]">
                     Recommandé
                   </span>
                 </div>
@@ -530,7 +530,7 @@ const Croissance = () => {
                 </div>
                 {getPriceDetail("groupe") && (
                   <div className="relative mb-2">
-                    <span className="inline-block bg-turquoise/15 text-turquoise text-sm font-bold px-2 py-0.5 rounded-md mr-2">{getPriceDetail("groupe")!.badge}</span>
+                    <span className="mr-2 text-sm font-bold text-[hsl(var(--mn-turquoise-texte))]">{getPriceDetail("groupe")!.badge}</span>
                     <span className="text-sm text-foreground/75">{getPriceDetail("groupe")!.equiv}</span>
                     {getPriceDetail("groupe")!.saving && <p className="text-sm font-semibold text-turquoise mt-0.5">{getPriceDetail("groupe")!.saving}</p>}
                   </div>

@@ -6,7 +6,6 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import PageHero from "@/components/PageHero";
 import { Input } from "@/components/ui/input";
-import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import EnhancedSEOHead from "@/components/EnhancedSEOHead";
@@ -225,11 +224,9 @@ const Blog = () => {
                       decoding="async"
                       className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105 motion-reduce:transition-none"
                     />
-                    <Badge className="absolute top-4 left-4">
-                      {featured.category}
-                    </Badge>
                   </div>
                   <div className="flex flex-col p-6 md:p-10">
+                    <p className="mb-3 text-sm font-medium text-[hsl(var(--mn-turquoise-texte))]">{featured.category}</p>
                     <h2 className="text-2xl md:text-4xl font-bold tracking-tight text-foreground mb-4 line-clamp-4">
                       {featured.title}
                     </h2>
@@ -269,11 +266,9 @@ const Blog = () => {
                         height={400}
                         className="w-full h-full object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105 motion-reduce:transition-none"
                       />
-                      <Badge className="absolute top-4 left-4">
-                        {article.category}
-                      </Badge>
                     </div>
                     <div className="flex flex-1 flex-col p-6">
+                      <p className="mb-2 text-sm font-medium text-[hsl(var(--mn-turquoise-texte))]">{article.category}</p>
                       <h2 className="text-xl font-bold tracking-tight text-foreground mb-3 line-clamp-2">
                         {article.title}
                       </h2>

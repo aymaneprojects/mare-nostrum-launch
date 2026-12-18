@@ -551,16 +551,8 @@ All colors MUST be HSL.
   .mn-ton-2 { color: hsl(var(--mn-voile) / 0.55); }
   .mn-chapo { font-size: clamp(18px, 16px + 0.45vw, 21px); line-height: 1.5; color: hsl(var(--muted-foreground)); max-width: 62ch; }
 
-  /* Pastille d'annonce (Vercel, Linear). */
-  .mn-annonce {
-    display: inline-flex; align-items: center; gap: 10px;
-    padding: 6px 14px 6px 6px; border-radius: 10px;
-    font-size: 14px; font-weight: 500; color: hsl(var(--mn-voile) / 0.85);
-    background: hsl(var(--mn-voile) / 0.06); border: 1px solid hsl(var(--mn-voile) / 0.12);
-    transition: background-color .25s var(--ease-mn), border-color .25s var(--ease-mn);
-  }
-  .mn-annonce > :first-child:not([aria-hidden]) { padding: 3px 8px; border-radius: 6px; background: hsl(var(--mn-turquoise) / 0.16); color: hsl(var(--mn-turquoise-texte)); font-weight: 700; }
-  a.mn-annonce:hover { background: hsl(var(--mn-voile) / 0.1); border-color: hsl(var(--mn-turquoise) / 0.4); }
+  /* Annonce : simple ligne de texte, sans pastille (Apple, Stripe). */
+  .mn-annonce { font-size: 15px; font-weight: 500; color: hsl(var(--mn-turquoise-texte)); }
 
   /* Fond de héros : halo turquoise qui respire, faisceaux en diagonale, grille fine. */
   .mn-fond-heros { position: absolute; inset: 0; overflow: hidden; pointer-events: none; isolation: isolate; }
@@ -1094,8 +1086,6 @@ html[data-theme="clair"] .mn-bord-vivant {
     conic-gradient(from var(--mn-angle), hsl(var(--mn-turquoise) / 0.2), hsl(var(--mn-turquoise)), hsl(var(--mn-nuit) / 0.35), hsl(var(--mn-turquoise) / 0.2) 40%) border-box;
 }
 html[data-theme="clair"] .mn-grain { opacity: 0.05; }
-html[data-theme="clair"] .mn-annonce { background: hsl(var(--card) / 0.8); border-color: hsl(var(--mn-nuit) / 0.14); color: hsl(var(--mn-voile) / 0.85); }
-html[data-theme="clair"] .mn-annonce > :first-child:not([aria-hidden]) { background: hsl(var(--mn-turquoise) / 0.2); }
 html[data-theme="clair"] .mn-header-surface { border-color: hsl(var(--mn-nuit) / 0.12); }
 html[data-theme="clair"] .blog-article-content blockquote { background: hsl(var(--mn-nuit) / 0.05); }
 @media (hover: hover) and (pointer: fine) {

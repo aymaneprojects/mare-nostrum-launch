@@ -332,7 +332,7 @@ const Education = () => {
                 data-r
               >
                 <div className="mb-8">
-                  <span className="rounded-md border border-border bg-[hsl(var(--mn-voile)/0.05)] px-2.5 py-1 text-xs font-bold tracking-wide text-foreground/80">
+                  <span className="text-sm font-medium text-[hsl(var(--mn-turquoise-texte))]">
                     {badge}
                   </span>
                 </div>
