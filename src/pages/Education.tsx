@@ -324,40 +324,37 @@ const Education = () => {
             </p>
           </div>
 
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {offres.map(({ badge, title, desc, points, href, vedette }) => (
-              <article
+          {/* Catalogue en liste ouverte (Apple, Stripe) : une ligne par formation, pas de cartes. */}
+          <ul>
+            {offres.map(({ badge, title, desc, points, href }) => (
+              <li
                 key={title}
-                className={`${vedette ? "mn-bord-vivant rounded-[18px]" : "mn-bento"} mn-spot group flex flex-col p-7 md:p-8`}
+                className="group grid gap-4 border-t border-foreground/10 py-8 md:py-10 lg:grid-cols-12 lg:gap-10"
                 data-r
               >
-                <div className="mb-8">
-                  <span className="text-sm font-medium text-[hsl(var(--mn-turquoise-texte))]">
-                    {badge}
-                  </span>
+                <div className="lg:col-span-4">
+                  <p className="mb-2 text-sm font-medium text-[hsl(var(--mn-turquoise-texte))]">{badge}</p>
+                  <h3 className="mn-titre-carte text-foreground">{title}</h3>
                 </div>
-                <h3 className="mn-titre-carte text-foreground mb-3">{title}</h3>
-                <p className="text-muted-foreground mb-6 leading-relaxed">{desc}</p>
-                <ul className="space-y-2.5 mb-8">
-                  {points.map((p) => (
-                    <li key={p}>
-                      <span className="text-sm text-muted-foreground">{p}</span>
-                    </li>
-                  ))}
-                </ul>
+                <div className="lg:col-span-5">
+                  <p className="text-foreground/80 leading-relaxed mb-3">{desc}</p>
+                  <ul className="flex flex-wrap gap-x-2 gap-y-1 text-sm text-muted-foreground">
+                    {points.map((p) => (
+                      <li key={p} className="after:ml-2 after:text-foreground/40 after:content-['·'] last:after:content-none">{p}</li>
+                    ))}
+                  </ul>
+                </div>
                 {href && (
-                  <div className="mt-auto">
-                    <Button asChild variant="verre" className="w-full">
-                      <Link to={href}>
-                        Accéder à la fiche détaillée
-                        <ArrowRight aria-hidden="true" />
-                      </Link>
-                    </Button>
+                  <div className="lg:col-span-3 lg:text-right">
+                    <Link to={href} className="mn-link-u inline-flex items-center gap-1.5 font-semibold text-[hsl(var(--mn-turquoise-texte))]">
+                      Accéder à la fiche détaillée
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </Link>
                   </div>
                 )}
-              </article>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 

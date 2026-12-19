@@ -274,8 +274,8 @@ All colors MUST be HSL.
   .mn-card {
     /* Le fond vient du token de carte : un blanc brut était écrit ici, en
        contradiction avec la première règle du design system. */
-    background: hsl(var(--card));
-    border: 1px solid hsl(var(--mn-voile) / 0.1);
+    background: hsl(var(--mn-voile) / 0.045);
+    border: 1px solid transparent;
     border-radius: 14px;
     transition: border-color 0.2s var(--ease-mn), transform 0.2s var(--ease-mn), box-shadow 0.2s var(--ease-mn);
   }
@@ -289,7 +289,6 @@ All colors MUST be HSL.
      gauche (encadré d'information). Après .mn-card, sinon sa bordure l'écrase. */
   .mn-card.mn-card-top  { border-top: 3px solid hsl(var(--mn-turquoise)); }
   .mn-card.mn-card-left { border-left: 4px solid hsl(var(--mn-turquoise)); }
-  .mn-card:hover { border-color: hsl(var(--mn-turquoise) / 0.4); }
 
   /* Plain hairline */
   .mn-hairline { border-top: 1px solid hsl(var(--mn-voile) / 0.1); }
@@ -613,27 +612,28 @@ All colors MUST be HSL.
     opacity: 0; transition: opacity .35s var(--ease-mn);
   }
   .mn-spot:hover::before { opacity: 1; }
+  /* 19 déc. : plus de halo qui suit la souris (Apple, Stripe n'en mettent pas). */
+  .mn-spot::before { display: none; }
 
-  /* Carte « bento » : verre sombre, filet clair qui s'allume au survol. */
+  /* Blocs (19 déc., façon Apple / Stripe) : une surface = un ton plein, sans
+     bordure, sans ombre, sans bord animé ; l'information simple n'a pas de boîte. */
   .mn-bento {
     border-radius: 18px;
-    background: linear-gradient(160deg, hsl(var(--mn-nuit) / 0.5), hsl(var(--mn-ink) / 0.55));
-    border: 1px solid hsl(var(--mn-voile) / 0.09);
-    transition: border-color .3s var(--ease-mn), transform .3s var(--ease-mn), box-shadow .3s var(--ease-mn);
+    background: hsl(var(--mn-voile) / 0.045);
+    border: 1px solid transparent;
+    transition: background-color .25s var(--ease-mn), transform .25s var(--ease-mn);
   }
   @media (hover: hover) and (pointer: fine) {
-    .mn-bento:hover { border-color: hsl(var(--mn-turquoise) / 0.4); transform: translateY(-3px); box-shadow: 0 24px 60px -24px hsl(var(--mn-turquoise) / 0.3); }
+    a.mn-bento:hover, .mn-bento:has(> a:only-child):hover { background: hsl(var(--mn-voile) / 0.075); }
   }
   .mn-bento:active { transform: scale(0.99); }
   /* Panneau plein (Linear) : grande surface, sans survol. */
-  .mn-panneau { border-radius: 20px; background: hsl(var(--mn-voile) / 0.03); border: 1px solid hsl(var(--mn-voile) / 0.08); }
+  .mn-panneau { border-radius: 20px; background: hsl(var(--mn-voile) / 0.045); border: 1px solid transparent; }
 
   /* Bordure dégradée qui tourne : réservée à LA carte mise en avant d'une section. */
   @property --mn-angle { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
-  .mn-bord-vivant { position: relative; border: 1px solid transparent; background:
-      linear-gradient(hsl(var(--card)), hsl(var(--card))) padding-box,
-      conic-gradient(from var(--mn-angle), hsl(var(--mn-turquoise) / 0.15), hsl(var(--mn-turquoise)), hsl(var(--mn-voile) / 0.6), hsl(var(--mn-turquoise) / 0.15) 40%) border-box;
-    animation: mn-tourne 6s linear infinite; }
+  /* 19 déc. : la carte mise en avant n'a plus de bord qui tourne, seulement un ton turquoise. */
+  .mn-bord-vivant { position: relative; border: 1px solid transparent; background: hsl(var(--mn-turquoise) / 0.08); }
   @keyframes mn-tourne { to { --mn-angle: 360deg; } }
 
   /* Bouton rond à flèche en bas de carte (Linear). */
@@ -653,8 +653,9 @@ All colors MUST be HSL.
   }
 
   /* Filets de grille entre cartes (Vercel) : la grille a un fond filet, les cases le fond de page. */
-  .mn-grille-filets { display: grid; gap: 1px; background: hsl(var(--mn-voile) / 0.08); border: 1px solid hsl(var(--mn-voile) / 0.08); border-radius: 20px; overflow: hidden; }
-  .mn-grille-filets > * { background: hsl(var(--background)); }
+  /* 19 déc. : colonnes ouvertes (Stripe) : ni filets ni cases, l'espace sépare. */
+  .mn-grille-filets { display: grid; gap: 2.5rem 3rem; }
+  .mn-grille-filets > * { padding: 0 !important; }
 
   /* Fondu en bas d'un mur (témoignages). */
   .mn-fondu-bas { -webkit-mask-image: linear-gradient(180deg, rgb(0 0 0 / 1.0) 70.0%, rgb(0 0 0 / 0.926) 75.0%, rgb(0 0 0 / 0.741) 80.0%, rgb(0 0 0 / 0.5) 85.0%, rgb(0 0 0 / 0.259) 90.0%, rgb(0 0 0 / 0.074) 95.0%, rgb(0 0 0 / 0.0) 100.0%); mask-image: linear-gradient(180deg, rgb(0 0 0 / 1.0) 70.0%, rgb(0 0 0 / 0.926) 75.0%, rgb(0 0 0 / 0.741) 80.0%, rgb(0 0 0 / 0.5) 85.0%, rgb(0 0 0 / 0.259) 90.0%, rgb(0 0 0 / 0.074) 95.0%, rgb(0 0 0 / 0.0) 100.0%); }
@@ -1070,21 +1071,14 @@ html[data-theme="clair"] .mn-faisceau {
   background: linear-gradient(180deg, transparent, hsl(var(--mn-turquoise) / 0.8) 50%, transparent);
   box-shadow: 0 0 24px 4px hsl(var(--mn-turquoise) / 0.2);
 }
-html[data-theme="clair"] .mn-bento {
-  background: linear-gradient(160deg, hsl(var(--card)), hsl(var(--secondary) / 0.7));
-  border-color: hsl(var(--mn-nuit) / 0.1);
-  box-shadow: var(--shadow-soft);
+html[data-theme="clair"] .mn-bento { background: hsl(var(--mn-nuit) / 0.045); }
+@media (hover: hover) and (pointer: fine) {
+  html[data-theme="clair"] a.mn-bento:hover, html[data-theme="clair"] .mn-bento:has(> a:only-child):hover { background: hsl(var(--mn-nuit) / 0.075); }
 }
-html[data-theme="clair"] .mn-bento:hover { box-shadow: 0 24px 60px -28px hsl(var(--mn-nuit) / 0.3); }
-html[data-theme="clair"] .mn-panneau { background: hsl(var(--card) / 0.7); border-color: hsl(var(--mn-nuit) / 0.1); }
-html[data-theme="clair"] .mn-card { border-color: hsl(var(--mn-nuit) / 0.12); }
-html[data-theme="clair"] .mn-card:hover { border-color: hsl(var(--mn-turquoise-texte) / 0.5); }
-html[data-theme="clair"] .mn-grille-filets { background: hsl(var(--mn-nuit) / 0.12); border-color: hsl(var(--mn-nuit) / 0.12); }
-html[data-theme="clair"] .mn-bord-vivant {
-  background:
-    linear-gradient(hsl(var(--card)), hsl(var(--card))) padding-box,
-    conic-gradient(from var(--mn-angle), hsl(var(--mn-turquoise) / 0.2), hsl(var(--mn-turquoise)), hsl(var(--mn-nuit) / 0.35), hsl(var(--mn-turquoise) / 0.2) 40%) border-box;
-}
+html[data-theme="clair"] .mn-panneau, html[data-theme="clair"] .mn-card { background: hsl(var(--mn-nuit) / 0.045); }
+html[data-theme="clair"] .mn-bord-vivant { background: hsl(var(--mn-turquoise) / 0.1); }
+/* Zones sombres en thème clair : surfaces claires sur nuit. */
+html[data-theme="clair"] :is(.mn-zone-sombre, .bg-ink) :is(.mn-bento, .mn-panneau, .mn-card) { background: hsl(var(--mn-voile) / 0.06); }
 html[data-theme="clair"] .mn-grain { opacity: 0.05; }
 html[data-theme="clair"] .mn-header-surface { border-color: hsl(var(--mn-nuit) / 0.12); }
 html[data-theme="clair"] .blog-article-content blockquote { background: hsl(var(--mn-nuit) / 0.05); }

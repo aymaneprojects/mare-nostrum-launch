@@ -293,7 +293,7 @@ const BlogArticle = () => {
 
       {/* Image de couverture : s'ouvre au défilement */}
       <div className="mn-cadre -mt-4 md:-mt-8">
-        <div className="mx-auto max-w-5xl overflow-hidden rounded-[18px] border border-border" data-r="masque">
+        <div className="mx-auto max-w-5xl overflow-hidden rounded-[18px]" data-r="masque">
           <img
             src={optimizeImageUrl(article.image, 1200)}
             alt={article.title}
@@ -435,7 +435,7 @@ const BlogArticle = () => {
             {aiRow}
             <article className={articleClass} dangerouslySetInnerHTML={{ __html: partB }} />
             {hasCta && (
-              <div className="my-10 p-6 rounded-[18px] border border-turquoise/30 bg-turquoise/5">
+              <div className="my-10 p-6 rounded-[18px] bg-turquoise/[0.08]">
                 <p className="text-lg font-semibold text-foreground mb-4">Où en est vraiment votre projet ?</p>
                 <Button asChild variant="secondary">
                   <Link to="/diagnostic">Démarrer mon diagnostic</Link>

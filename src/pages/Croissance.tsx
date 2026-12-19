@@ -516,8 +516,7 @@ const Croissance = () => {
 
             {/* Individualisé : LA carte recommandée, bordure vivante, texte ivoire sur fond carte */}
             <div className="relative lg:-my-4" data-r="echelle">
-              <div className="mn-bord-vivant mn-spot relative flex h-full flex-col overflow-hidden rounded-[20px] p-6 md:p-8 text-foreground shadow-[0_30px_80px_-30px_hsl(var(--mn-turquoise)/0.45)]">
-                <div aria-hidden="true" className="pointer-events-none absolute -top-24 left-1/2 h-48 w-[120%] -translate-x-1/2" style={{ background: "radial-gradient(ellipse at 50% 0%, hsl(var(--mn-turquoise) / 0.22) 0%, transparent 70%)" }} />
+              <div className="mn-bord-vivant mn-spot relative flex h-full flex-col overflow-hidden rounded-[20px] p-6 md:p-8 text-foreground">
                 <div className="relative mb-4 flex items-center justify-between gap-3">
                   <h3 className="text-xl font-bold text-foreground">Individualisé</h3>
                   <span className="text-sm font-medium text-[hsl(var(--mn-turquoise-texte))]">
@@ -538,7 +537,7 @@ const Croissance = () => {
                 <p className="relative text-sm font-semibold text-turquoise">Pré-diagnostic offert - valeur 300€</p>
                 <p className="relative text-sm text-foreground/60 mt-1">Pas de frais d'entrée · Sans engagement</p>
 
-                <div className="relative my-6 rounded-lg border border-turquoise/25 bg-turquoise/10 p-3">
+                <div className="relative my-6 rounded-lg bg-turquoise/10 p-3">
                   <p className="text-sm text-foreground/90">
                     Tu as tes premiers clients et veux accélérer (1K-10K€ MRR)
                   </p>
@@ -620,7 +619,7 @@ const Croissance = () => {
             </div>
           </div>
 
-          <div className="mt-12 flex flex-col items-start gap-4 rounded-[20px] border border-border bg-[hsl(var(--mn-voile)/0.03)] p-6 md:flex-row md:items-center md:justify-between md:p-8" data-r>
+          <div className="mt-12 flex flex-col items-start gap-4 rounded-[20px] bg-[hsl(var(--mn-voile)/0.045)] p-6 md:flex-row md:items-center md:justify-between md:p-8" data-r>
             <p className="text-lg font-semibold text-foreground">Pas sûr de quelle offre choisir ?</p>
             <Button asChild variant="verre" size="lg" className="w-full md:w-auto">
               <Link to="/contact">
@@ -688,7 +687,7 @@ const Croissance = () => {
               Sessions de travail collaboratives avec les entrepreneurs à Toulouse et en Afrique francophone
             </p>
           </div>
-          <div className="group relative overflow-hidden rounded-[18px] border border-border" data-r="masque">
+          <div className="group relative overflow-hidden rounded-[18px]" data-r="masque">
             <img src={atelierRose} alt="Atelier d'accompagnement entrepreneur Mare Nostrum à Toulouse avec experts et participants" loading="lazy" width="600" height="400" className="w-full h-[280px] md:h-[460px] object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105 motion-reduce:transition-none" />
             <div className="absolute inset-0 flex items-end" style={{ background: "linear-gradient(180deg, hsl(var(--mn-ink) / 0.0) 40.0%, hsl(var(--mn-ink) / 0.068) 50.0%, hsl(var(--mn-ink) / 0.239) 60.0%, hsl(var(--mn-ink) / 0.46) 70.0%, hsl(var(--mn-ink) / 0.681) 80.0%, hsl(var(--mn-ink) / 0.852) 90.0%, hsl(var(--mn-ink) / 0.92) 100.0%)" }}>
               <div className="p-6 md:p-8 text-foreground">
