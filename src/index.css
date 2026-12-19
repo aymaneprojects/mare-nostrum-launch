@@ -604,6 +604,38 @@ All colors MUST be HSL.
   }
   [data-r="masque"] { clip-path: inset(0 0 0 0 round 18px); }
 
+  /* Blocs (19 déc., façon Apple) : ils passent du flou au net en se posant, en
+     cascade, sans monter. Animation (et non transition) pour laisser le survol libre ;
+     « backwards » rend la main au survol une fois arrivés. */
+  .mn-anim :is(.mn-bento, .mn-panneau, .mn-card, .mn-bord-vivant)[data-r]:not([data-r="masque"]):not([data-in]) { opacity: 0; }
+  .mn-anim :is(.mn-bento, .mn-panneau, .mn-card, .mn-bord-vivant)[data-r]:not([data-r="masque"])[data-in] {
+    animation: mn-bloc-entree .9s var(--ease-out-expo) backwards;
+    animation-delay: calc(var(--i, 0) * 70ms);
+  }
+  @keyframes mn-bloc-entree {
+    from { opacity: 0; transform: scale(0.98); filter: blur(8px); }
+    60% { filter: blur(0); }
+    to { opacity: 1; transform: none; filter: none; }
+  }
+  /* Survol des blocs cliquables : il se rapproche à peine, la photo zoome dedans. */
+  :is(a.mn-bento, .mn-bento:has(> a:only-child), a.mn-panneau, a.mn-card, a.mn-bord-vivant) {
+    transition: background-color .3s var(--ease-mn), transform .5s var(--ease-out-expo);
+  }
+  :is(a.mn-bento, .mn-bento:has(> a:only-child), a.mn-panneau, a.mn-card, a.mn-bord-vivant) img {
+    transition: transform 1.1s var(--ease-out-expo);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    :is(a.mn-bento, .mn-bento:has(> a:only-child), a.mn-panneau, a.mn-card, a.mn-bord-vivant):hover { transform: scale(1.012); }
+    :is(a.mn-bento, .mn-bento:has(> a:only-child), a.mn-panneau, a.mn-card, a.mn-bord-vivant):hover img { transform: scale(1.05); }
+  }
+  /* Appui : il s'enfonce, même pendant le survol. */
+  :is(a.mn-bento, .mn-bento:has(> a:only-child), a.mn-panneau, a.mn-card, a.mn-bord-vivant):active { transform: scale(0.985); transition-duration: .12s; }
+  @media (prefers-reduced-motion: reduce) {
+    .mn-anim :is(.mn-bento, .mn-panneau, .mn-card, .mn-bord-vivant)[data-r] { animation: none !important; }
+    :is(a.mn-bento, .mn-bento:has(> a:only-child), a.mn-panneau, a.mn-card, a.mn-bord-vivant):hover,
+    :is(a.mn-bento, .mn-bento:has(> a:only-child), a.mn-panneau, a.mn-card, a.mn-bord-vivant):hover img { transform: none; }
+  }
+
   /* Carte à halo qui suit la souris (useSpotlight pose --mx / --my). */
   .mn-spot { position: relative; isolation: isolate; }
   .mn-spot::before {
