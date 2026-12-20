@@ -1103,11 +1103,15 @@ html[data-theme="clair"] .mn-faisceau {
   background: linear-gradient(180deg, transparent, hsl(var(--mn-turquoise) / 0.8) 50%, transparent);
   box-shadow: 0 0 24px 4px hsl(var(--mn-turquoise) / 0.2);
 }
-html[data-theme="clair"] .mn-bento { background: hsl(var(--mn-nuit) / 0.045); }
+/* 20 déc., façon Apple Store : en thème clair, les blocs sont blancs sur le fond ivoire ;
+   l'ombre n'apparaît qu'au survol, quand le bloc « se soulève ». */
+html[data-theme="clair"] :is(.mn-bento, .mn-panneau, .mn-card):not(.mn-bord-vivant) { background: hsl(0 0% 100%); }
 @media (hover: hover) and (pointer: fine) {
-  html[data-theme="clair"] a.mn-bento:hover, html[data-theme="clair"] .mn-bento:has(> a:only-child):hover { background: hsl(var(--mn-nuit) / 0.075); }
+  html[data-theme="clair"] :is(a.mn-bento, .mn-bento:has(> a:only-child), a.mn-panneau, a.mn-card):hover {
+    background: hsl(0 0% 100%);
+    box-shadow: 0 2px 4px hsl(var(--mn-nuit) / 0.04), 0 12px 32px -8px hsl(var(--mn-nuit) / 0.16);
+  }
 }
-html[data-theme="clair"] .mn-panneau, html[data-theme="clair"] .mn-card { background: hsl(var(--mn-nuit) / 0.045); }
 html[data-theme="clair"] .mn-bord-vivant { background: hsl(var(--mn-turquoise) / 0.1); }
 /* Zones sombres en thème clair : surfaces claires sur nuit. */
 html[data-theme="clair"] :is(.mn-zone-sombre, .bg-ink) :is(.mn-bento, .mn-panneau, .mn-card) { background: hsl(var(--mn-voile) / 0.06); }
@@ -1158,3 +1162,45 @@ code, kbd, samp, pre, .font-mono { font-variant-numeric: slashed-zero; }
 .mn-fond-photo--heros { -webkit-mask-image: linear-gradient(180deg, rgb(0 0 0 / 1.0) 45.0%, rgb(0 0 0 / 0.926) 54.2%, rgb(0 0 0 / 0.741) 63.3%, rgb(0 0 0 / 0.5) 72.5%, rgb(0 0 0 / 0.259) 81.7%, rgb(0 0 0 / 0.074) 90.8%, rgb(0 0 0 / 0.0) 100.0%); mask-image: linear-gradient(180deg, rgb(0 0 0 / 1.0) 45.0%, rgb(0 0 0 / 0.926) 54.2%, rgb(0 0 0 / 0.741) 63.3%, rgb(0 0 0 / 0.5) 72.5%, rgb(0 0 0 / 0.259) 81.7%, rgb(0 0 0 / 0.074) 90.8%, rgb(0 0 0 / 0.0) 100.0%); }
 .mn-fond-photo--heros img { opacity: 0.2; }
 html[data-theme="clair"] .mn-fond-photo--heros img { opacity: 0.13; }
+
+/* ── Blocs façon Apple (20 déc.) ──────────────────────────────────────────
+   Grands coins (28 px), marges intérieures généreuses, titres plus présents,
+   surface un cran plus nette en sombre, et la photo d'un bloc qui « se pose »
+   (léger dézoom) quand il entre à l'écran. Les petits blocs (p-2 à p-4) gardent
+   leur forme : ce sont des cases de formulaire ou des étiquettes. */
+:is(.mn-bento, .mn-panneau, .mn-bord-vivant):not(.p-2, .p-3, .p-4) { border-radius: 22px; }
+.mn-card:not(.p-2, .p-3, .p-4) { border-radius: 18px; }
+@media (min-width: 768px) {
+  :is(.mn-bento, .mn-panneau, .mn-bord-vivant):not(.p-2, .p-3, .p-4) { border-radius: 28px; }
+  .mn-card:not(.p-2, .p-3, .p-4) { border-radius: 22px; }
+  :is(.mn-bento, .mn-panneau, .mn-card, .mn-bord-vivant).p-6:not([class*="md:p-"]) { padding: 2rem; }
+  :is(.mn-bento, .mn-panneau, .mn-card, .mn-bord-vivant).p-5:not([class*="md:p-"]) { padding: 1.75rem; }
+  :is(.mn-bento, .mn-panneau, .mn-bord-vivant) :is(h3, h4):is(.text-base, .text-lg) { font-size: 1.3125rem; line-height: 1.25; letter-spacing: -0.02em; }
+}
+:is(.mn-bento, .mn-panneau, .mn-bord-vivant) :is(h3, h4) { letter-spacing: -0.015em; }
+:is(.mn-bento, .mn-panneau, .mn-bord-vivant) .mn-titre-carte { font-size: clamp(21px, 16px + 0.85vw, 28px); letter-spacing: -0.022em; line-height: 1.15; }
+:is(.mn-bento, .mn-panneau, .mn-card):not(.mn-bord-vivant) { background: hsl(var(--mn-voile) / 0.06); }
+@media (hover: hover) and (pointer: fine) {
+  :is(a.mn-bento, .mn-bento:has(> a:only-child), a.mn-panneau, a.mn-card):hover { background: hsl(var(--mn-voile) / 0.095); }
+}
+/* L'ordre compte : ces trois règles reprennent la main après celles ci-dessus. */
+html[data-theme="clair"] :is(.mn-bento, .mn-panneau, .mn-card):not(.mn-bord-vivant) { background: hsl(0 0% 100%); }
+html[data-theme="clair"] :is(.mn-zone-sombre, .bg-ink) :is(.mn-bento, .mn-panneau, .mn-card):not(.mn-bord-vivant) { background: hsl(var(--mn-voile) / 0.06); }
+@media (hover: hover) and (pointer: fine) {
+  html[data-theme="clair"] :is(a.mn-bento, .mn-bento:has(> a:only-child), a.mn-panneau, a.mn-card):hover { background: hsl(0 0% 100%); }
+}
+/* Focus clavier : un anneau net autour du bloc, comme sur apple.com. */
+:is(a.mn-bento, a.mn-panneau, a.mn-card, a.mn-bord-vivant):focus-visible { outline: 2px solid hsl(var(--mn-turquoise)); outline-offset: 4px; }
+/* La photo se pose : elle arrive légèrement agrandie et revient à sa taille. */
+.mn-anim :is(.mn-bento, .mn-panneau, .mn-card, .mn-bord-vivant)[data-r]:not([data-r="masque"])[data-in] img:not([src$=".svg"]) {
+  animation: mn-photo-pose 1.6s var(--ease-out-expo) backwards;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+@keyframes mn-photo-pose { from { transform: scale(1.08); } to { transform: none; } }
+/* Bouton rond à flèche : plein et discret (Apple), turquoise au survol. */
+.mn-fleche-ronde { border-color: transparent; background: hsl(var(--mn-voile) / 0.1); }
+html[data-theme="clair"] .mn-fleche-ronde { background: hsl(var(--mn-nuit) / 0.06); color: hsl(var(--mn-nuit)); }
+.group:hover .mn-fleche-ronde { background: hsl(var(--mn-turquoise)); color: hsl(var(--mn-nuit)); }
+@media (prefers-reduced-motion: reduce) {
+  .mn-anim :is(.mn-bento, .mn-panneau, .mn-card, .mn-bord-vivant)[data-r] img { animation: none !important; }
+}
