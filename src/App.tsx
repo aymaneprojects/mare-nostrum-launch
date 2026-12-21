@@ -13,7 +13,8 @@ import { useAnalyticsPageView } from "@/hooks/useAnalyticsPageView";
 // Éléments flottants : chargés à la demande, hors du script d'entrée (le client Supabase
 // du chat n'est plus préchargé sur toutes les pages).
 const ChatBot = lazy(() => import("@/components/ChatBot"));
-const ExitIntentPopup = lazy(() => import("@/components/ExitIntentPopup"));
+// Fenêtre de sortie archivée le 21 déc. à la demande d'Aymane : le composant
+// reste dans src/components/ExitIntentPopup.tsx pour pouvoir la remettre.
 const BottomNav = lazy(() => import("@/components/BottomNav"));
 const EffetsClic = lazy(() => import("@/components/EffetsClic"));
 const BoutonsUneLigne = lazy(() => import("@/components/BoutonsUneLigne"));
@@ -190,7 +191,6 @@ const AppContent = () => {
         <TransitionsPage />
         <ErrorBoundary fallback={null}><EffetsClic /></ErrorBoundary>
         <ErrorBoundary fallback={null}><BoutonsUneLigne /></ErrorBoundary>
-        {!quiet && auRepos && <ErrorBoundary fallback={null}><ExitIntentPopup /></ErrorBoundary>}
       </Suspense>
 
       {/* Compense la barre de navigation mobile fixe (BottomNav) en bas de page.
